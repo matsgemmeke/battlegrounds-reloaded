@@ -2,13 +2,10 @@ package nl.matsgemmeke.battlegrounds.item.representation;
 
 import nl.matsgemmeke.battlegrounds.configuration.item.DataSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.util.NamespacedKeyCreator;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemFlag;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.AfterEach;
@@ -31,7 +28,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class ItemTemplateFactoryTest {
 
-    private static final String DISPLAY_NAME = "My test item";
+    private static final String DISPLAY_NAME = "<gold>My test item";
     private static final int DAMAGE = 3;
 
     private Plugin plugin;
@@ -45,10 +42,6 @@ class ItemTemplateFactoryTest {
     void setUp() {
         MockBukkit.mock();
         plugin = MockBukkit.createMockPlugin("Battlegrounds");
-
-        NamespacedKey key = new NamespacedKey(plugin, "template-id");
-
-        when(namespacedKeyCreator.create("template-id")).thenReturn(key);
     }
 
     @AfterEach
@@ -57,8 +50,10 @@ class ItemTemplateFactoryTest {
     }
 
     @Test
-    @DisplayName("create throws ItemTemplateDefinitionException when given spec has integer data with invalid value")
-    void create_invalidIntegerData() {
+    @DisplayName("createNew throws ItemTemplateDefinitionException when given spec has integer data with invalid value")
+    void createNew_invalidIntegerData() {
+        NamespacedKey integerDataKey = new NamespacedKey(plugin, "integer-data");
+
         DataSpec integerDataSpec = new DataSpec();
         integerDataSpec.key = "integer-data";
         integerDataSpec.type = "INTEGER";
@@ -69,14 +64,16 @@ class ItemTemplateFactoryTest {
         spec.data = Map.of("integer-data", integerDataSpec);
         spec.unbreakable = true;
 
-        assertThatThrownBy(() -> itemTemplateFactory.create(spec))
+        when(namespacedKeyCreator.create("integer-data")).thenReturn(integerDataKey);
+
+        assertThatThrownBy(() -> itemTemplateFactory.createNew(spec))
                 .isInstanceOf(ItemTemplateDefinitionException.class)
                 .hasMessage("Data entry was defined as an integer, but the value \"invalid\" is invalid");
     }
 
     @Test
-    @DisplayName("create throws ItemTemplateDefinitionException when given spec has data with invalid type")
-    void create_invalidDataType() {
+    @DisplayName("createNew throws ItemTemplateDefinitionException when given spec has data with invalid type")
+    void createNew_invalidDataType() {
         DataSpec invalidDataSpec = new DataSpec();
         invalidDataSpec.key = "invalid-data";
         invalidDataSpec.type = "INVALID";
@@ -87,14 +84,14 @@ class ItemTemplateFactoryTest {
         spec.data = Map.of("invalid-data", invalidDataSpec);
         spec.unbreakable = true;
 
-        assertThatThrownBy(() -> itemTemplateFactory.create(spec))
+        assertThatThrownBy(() -> itemTemplateFactory.createNew(spec))
                 .isInstanceOf(ItemTemplateDefinitionException.class)
                 .hasMessage("Unsupported data type: INVALID");
     }
 
     @Test
-    @DisplayName("create returns ItemTemplate instance with ItemSpec properties")
-    void create_returnsItemTemplate() {
+    @DisplayName("createNew returns ItemTemplate instance with ItemSpec properties")
+    void createNew_returnsItemTemplate() {
         NamespacedKey stringDataKey = new NamespacedKey(plugin, "string-data");
         NamespacedKey integerDataKey = new NamespacedKey(plugin, "integer-data");
 
@@ -119,19 +116,20 @@ class ItemTemplateFactoryTest {
         when(namespacedKeyCreator.create("string-data")).thenReturn(stringDataKey);
         when(namespacedKeyCreator.create("integer-data")).thenReturn(integerDataKey);
 
-        ItemTemplate itemTemplate = itemTemplateFactory.create(spec);
-        ItemStack itemStack = itemTemplate.createItemStack();
+        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec);
 
-        assertThat(itemStack.getType()).isEqualTo(Material.IRON_HOE);
-        assertThat(itemStack.getItemMeta()).isInstanceOfSatisfying(Damageable.class, itemMeta -> {
-            assertThat(itemMeta.getDamage()).isEqualTo(DAMAGE);
-            assertThat(itemMeta.getDisplayName()).isEqualTo(DISPLAY_NAME);
-            assertThat(itemMeta.getItemFlags()).containsExactly(ItemFlag.HIDE_ATTRIBUTES);
-            assertThat(itemMeta.isUnbreakable()).isTrue();
-            assertThat(itemMeta.getPersistentDataContainer()).satisfies(persistentDataContainer -> {
-                assertThat(persistentDataContainer.get(stringDataKey, PersistentDataType.STRING)).isEqualTo("test");
-                assertThat(persistentDataContainer.get(integerDataKey, PersistentDataType.INTEGER)).isEqualTo(5);
-            });
+        assertThat(itemTemplate.id()).isNotNull();
+        assertThat(itemTemplate.material()).isEqualTo(Material.IRON_HOE);
+        assertThat(itemTemplate.displayName()).isEqualTo(DISPLAY_NAME);
+        assertThat(itemTemplate.damage()).isEqualTo(DAMAGE);
+        assertThat(itemTemplate.itemFlags()).containsExactly(ItemFlag.HIDE_ATTRIBUTES);
+        assertThat(itemTemplate.dataEntries()).satisfiesExactlyInAnyOrder(dataEntry -> {
+            assertThat(dataEntry.type()).isEqualTo(PersistentDataType.STRING);
+            assertThat(dataEntry.value()).isEqualTo("test");
+        }, dataEntry -> {
+            assertThat(dataEntry.type()).isEqualTo(PersistentDataType.INTEGER);
+            assertThat(dataEntry.value()).isEqualTo(5);
         });
+        assertThat(itemTemplate.unbreakable()).isTrue();
     }
 }

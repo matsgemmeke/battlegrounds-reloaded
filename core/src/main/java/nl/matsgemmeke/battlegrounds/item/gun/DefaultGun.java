@@ -1,28 +1,25 @@
 package nl.matsgemmeke.battlegrounds.item.gun;
 
 import nl.matsgemmeke.battlegrounds.item.BaseWeapon;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.RangeProfile;
 import nl.matsgemmeke.battlegrounds.item.recoil.Recoil;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeAttachment;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeUser;
 import nl.matsgemmeke.battlegrounds.item.shoot.ShootHandler;
 import nl.matsgemmeke.battlegrounds.item.shoot.ShotPerformer;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 public class DefaultGun extends BaseWeapon implements Gun {
 
     @Nullable
     private GunUser user;
     @Nullable
-    private ItemTemplate itemTemplate;
+    private ItemPresenter itemPresenter;
     private RangeProfile rangeProfile;
     @Nullable
     private Recoil recoil;
@@ -43,20 +40,19 @@ public class DefaultGun extends BaseWeapon implements Gun {
     }
 
     @Nullable
-    public ItemTemplate getItemTemplate() {
-        return itemTemplate;
+    public ItemPresenter getItemPresenter() {
+        return itemPresenter;
     }
 
-    public void setItemTemplate(@Nullable ItemTemplate itemTemplate) {
-        this.itemTemplate = itemTemplate;
+    public void setItemPresenter(@Nullable ItemPresenter itemPresenter) {
+        this.itemPresenter = itemPresenter;
     }
 
-    @NotNull
     public RangeProfile getRangeProfile() {
         return rangeProfile;
     }
 
-    public void setRangeProfile(@NotNull RangeProfile rangeProfile) {
+    public void setRangeProfile(RangeProfile rangeProfile) {
         this.rangeProfile = rangeProfile;
     }
 
@@ -69,12 +65,11 @@ public class DefaultGun extends BaseWeapon implements Gun {
         this.recoil = recoil;
     }
 
-    @NotNull
     public ReloadSystem getReloadSystem() {
         return reloadSystem;
     }
 
-    public void setReloadSystem(@NotNull ReloadSystem reloadSystem) {
+    public void setReloadSystem(ReloadSystem reloadSystem) {
         this.reloadSystem = reloadSystem;
     }
 
@@ -104,7 +99,7 @@ public class DefaultGun extends BaseWeapon implements Gun {
         this.user = user;
     }
 
-    public boolean applyScope(@NotNull ScopeUser scopeUser) {
+    public boolean applyScope(ScopeUser scopeUser) {
         return scopeAttachment != null && scopeAttachment.applyEffect(scopeUser);
     }
 
@@ -133,7 +128,7 @@ public class DefaultGun extends BaseWeapon implements Gun {
     }
 
     public boolean isMatching(ItemStack itemStack) {
-        return itemTemplate != null && itemTemplate.matchesTemplate(itemStack);
+        return itemPresenter != null && itemPresenter.matches(itemStack);
     }
 
     public boolean isReloadAvailable() {
@@ -168,20 +163,13 @@ public class DefaultGun extends BaseWeapon implements Gun {
     }
 
     public boolean update() {
-        if (itemTemplate == null) {
+        if (itemPresenter == null) {
             return false;
         }
 
-        Map<String, Object> values = this.getTemplateValues();
-        itemStack = itemTemplate.createItemStack(values);
+        itemPresenter.setPlaceholderValue("magazine-ammo", String.valueOf(resourceContainer.getLoadedAmount()));
+        itemPresenter.setPlaceholderValue("reserve-ammo", String.valueOf(resourceContainer.getReserveAmount()));
+        itemStack = itemPresenter.update();
         return true;
-    }
-
-    private Map<String, Object> getTemplateValues() {
-        return Map.of(
-                "name", name,
-                "magazine_ammo", resourceContainer.getLoadedAmount(),
-                "reserve_ammo", resourceContainer.getReserveAmount()
-        );
     }
 }

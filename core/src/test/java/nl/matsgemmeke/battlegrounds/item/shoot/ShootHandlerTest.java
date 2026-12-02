@@ -2,8 +2,7 @@ package nl.matsgemmeke.battlegrounds.item.shoot;
 
 import nl.matsgemmeke.battlegrounds.item.recoil.Recoil;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
-import nl.matsgemmeke.battlegrounds.item.representation.Placeholder;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.FireMode;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.ShotObserver;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.LaunchContext;
@@ -34,7 +33,7 @@ class ShootHandlerTest {
     @Mock
     private FireMode fireMode;
     @Mock
-    private ItemRepresentation itemRepresentation;
+    private ItemPresenter itemPresenter;
     @Mock
     private ProjectileLauncher projectileLauncher;
     @Mock
@@ -48,7 +47,7 @@ class ShootHandlerTest {
     @BeforeEach
     void setUp() {
         resourceContainer = new ResourceContainer(20, 10, 10, 20);
-        shootHandler = new ShootHandler(fireMode, projectileLauncher, spreadPattern, resourceContainer, itemRepresentation, ITEM_NAME, recoil);
+        shootHandler = new ShootHandler(fireMode, projectileLauncher, spreadPattern, resourceContainer, itemPresenter, ITEM_NAME, recoil);
     }
 
     @Test
@@ -70,7 +69,7 @@ class ShootHandlerTest {
         ShotPerformer performer = mock(ShotPerformer.class);
         when(performer.getShootingDirection()).thenReturn(shootingDirection);
 
-        when(itemRepresentation.update()).thenReturn(itemStack);
+        when(itemPresenter.update()).thenReturn(itemStack);
         when(spreadPattern.getShotDirections(shootingDirection)).thenReturn(List.of(shootingDirection));
 
         shootHandler.registerObservers();
@@ -92,13 +91,14 @@ class ShootHandlerTest {
         });
 
         verify(fireMode).startCycle();
-        verify(itemRepresentation).setPlaceholder(Placeholder.MAGAZINE_AMMO, "9");
+        verify(itemPresenter).setPlaceholderValue("magazine-ammo", "9");
         verify(recoil).produceRecoil(performer, shootingDirection);
         verify(performer).setHeldItem(itemStack);
     }
 
     @Test
-    void shootStartsFireModeThatDoesNotActivateShotWhenMagazineIsEmpty() {
+    @DisplayName("shoot starts fire mode that does not activate shot when magazine is empty")
+    void shoot_emptyMagazine() {
         ShotPerformer performer = mock(ShotPerformer.class);
 
         resourceContainer.setLoadedAmount(0);
@@ -112,7 +112,7 @@ class ShootHandlerTest {
         shotObserverCaptor.getValue().onShotFired();
 
         verify(fireMode).startCycle();
-        verifyNoInteractions(itemRepresentation);
+        verifyNoInteractions(itemPresenter);
         verifyNoInteractions(projectileLauncher);
         verifyNoInteractions(performer);
     }

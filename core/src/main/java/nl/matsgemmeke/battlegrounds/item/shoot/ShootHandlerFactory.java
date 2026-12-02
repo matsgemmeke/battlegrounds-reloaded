@@ -6,7 +6,7 @@ import nl.matsgemmeke.battlegrounds.configuration.item.recoil.RecoilSpec;
 import nl.matsgemmeke.battlegrounds.item.recoil.Recoil;
 import nl.matsgemmeke.battlegrounds.item.recoil.RecoilFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.FireMode;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.FireModeFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
@@ -29,7 +29,7 @@ public class ShootHandlerFactory {
         this.spreadPatternFactory = spreadPatternFactory;
     }
 
-    public ShootHandler create(ShootingSpec spec, ResourceContainer resourceContainer, ItemRepresentation itemRepresentation, String itemName) {
+    public ShootHandler create(ShootingSpec spec, ResourceContainer resourceContainer, ItemPresenter itemPresenter, String itemName) {
         FireMode fireMode = fireModeFactory.create(spec.fireMode);
         ProjectileLauncher projectileLauncher = projectileLauncherFactory.create(spec.projectile);
         SpreadPattern spreadPattern = spreadPatternFactory.create(spec.spreadPattern);
@@ -41,7 +41,7 @@ public class ShootHandlerFactory {
             recoil = recoilFactory.create(recoilSpec);
         }
 
-        ShootHandler shootHandler = new ShootHandler(fireMode, projectileLauncher, spreadPattern, resourceContainer, itemRepresentation, itemName, recoil);
+        ShootHandler shootHandler = new ShootHandler(fireMode, projectileLauncher, spreadPattern, resourceContainer, itemPresenter, itemName, recoil);
         shootHandler.registerObservers();
         return shootHandler;
     }

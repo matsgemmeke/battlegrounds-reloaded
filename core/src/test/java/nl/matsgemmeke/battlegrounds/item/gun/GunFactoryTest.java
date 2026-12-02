@@ -6,11 +6,12 @@ import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunFireSimulationInfo;
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunInfoProvider;
 import nl.matsgemmeke.battlegrounds.game.component.item.GunRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.configuration.gun.GunSpec;
 import nl.matsgemmeke.battlegrounds.item.gun.controls.GunControllerFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.*;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.scope.DefaultScopeAttachmentFactory;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeAttachment;
@@ -61,6 +62,8 @@ class GunFactoryTest {
     @Mock
     private GunRegistry gunRegistry;
     @Mock
+    private ItemPresenterFactory itemPresenterFactory;
+    @Mock
     private ItemTemplateFactory itemTemplateFactory;
     @Mock
     private ReloadSystemFactory reloadSystemFactory;
@@ -75,10 +78,11 @@ class GunFactoryTest {
     @DisplayName("create returns simple Gun instance")
     void create_simpleGun() {
         GunSpec spec = this.createGunSpec();
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
         ItemStack itemStack = mock(ItemStack.class);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack(any())).thenReturn(itemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         ReloadSystem reloadSystem = mock(ReloadSystem.class);
         when(reloadSystemFactory.create(eq(spec.reloading), any(ResourceContainer.class))).thenReturn(reloadSystem);
@@ -86,8 +90,9 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
-        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemRepresentation.class), eq("MP5"))).thenReturn(shootHandler);
+        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
+        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemPresenter.class), eq("MP5"))).thenReturn(shootHandler);
         when(soundService.getSoundSequence("submachine-gun-shoot-1")).thenReturn(Optional.of(SHOOT_SOUND_SEQUENCE));
 
         Gun gun = gunFactory.create(spec);
@@ -176,6 +181,8 @@ class GunFactoryTest {
     @DisplayName("creates returns Gun instance with scope attachment")
     void create_withScopeAttachment() {
         ScopeAttachment scopeAttachment = mock(ScopeAttachment.class);
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
 
         ScopeSpec scopeSpec = new ScopeSpec();
         scopeSpec.magnifications = SCOPE_MAGNIFICATIONS;
@@ -192,8 +199,10 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
+        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(scopeAttachmentFactory.create(any(ScopeProperties.class))).thenReturn(scopeAttachment);
-        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemRepresentation.class), eq("MP5"))).thenReturn(shootHandler);
+        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
         when(soundService.getSoundSequence("submachine-gun-shoot-1")).thenReturn(Optional.of(SHOOT_SOUND_SEQUENCE));
         when(soundService.getSoundSequence(SCOPE_USE_SOUND_SEQUENCE_ID)).thenReturn(Optional.of(SCOPE_USE_SOUND_SEQUENCE));
         when(soundService.getSoundSequence(SCOPE_STOP_SOUND_SEQUENCE_ID)).thenReturn(Optional.of(SCOPE_STOP_SOUND_SEQUENCE));
@@ -222,6 +231,8 @@ class GunFactoryTest {
     @DisplayName("creates returns Gun instance with scope attachment without sound sequences")
     void create_withScopeAttachmentWithoutSoundSequence() {
         ScopeAttachment scopeAttachment = mock(ScopeAttachment.class);
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
 
         ScopeSpec scopeSpec = new ScopeSpec();
         scopeSpec.magnifications = SCOPE_MAGNIFICATIONS;
@@ -235,8 +246,10 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
+        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(scopeAttachmentFactory.create(any(ScopeProperties.class))).thenReturn(scopeAttachment);
-        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemRepresentation.class), eq("MP5"))).thenReturn(shootHandler);
+        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
         when(soundService.getSoundSequence("submachine-gun-shoot-1")).thenReturn(Optional.of(SHOOT_SOUND_SEQUENCE));
 
         Gun gun = gunFactory.create(spec);
@@ -261,16 +274,20 @@ class GunFactoryTest {
     @Test
     @DisplayName("create returns Gun without sound sequence")
     void create_withoutSoundSequence() {
+        ReloadSystem reloadSystem = mock(ReloadSystem.class);
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+
         GunSpec spec = this.createGunSpec("src/main/resources/items/submachine_guns/mp5.yml");
         spec.shooting.projectile.soundSequence = null;
-
-        ReloadSystem reloadSystem = mock(ReloadSystem.class);
 
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
+        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(reloadSystemFactory.create(eq(spec.reloading), any(ResourceContainer.class))).thenReturn(reloadSystem);
-        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemRepresentation.class), eq("MP5"))).thenReturn(shootHandler);
+        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
 
         Gun gun = gunFactory.create(spec);
 
@@ -307,8 +324,10 @@ class GunFactoryTest {
     @Test
     @DisplayName("create returns Gun and assigns player")
     void create_withAssignedPlayer() {
-        GamePlayer gamePlayer = mock(GamePlayer.class);
         GunSpec spec = this.createGunSpec();
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        GamePlayer gamePlayer = mock(GamePlayer.class);
 
         ReloadSystem reloadSystem = mock(ReloadSystem.class);
         when(reloadSystemFactory.create(eq(spec.reloading), any(ResourceContainer.class))).thenReturn(reloadSystem);
@@ -316,7 +335,9 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemRepresentation.class), eq("MP5"))).thenReturn(shootHandler);
+        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
+        when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
         when(soundService.getSoundSequence("submachine-gun-shoot-1")).thenReturn(Optional.of(SHOOT_SOUND_SEQUENCE));
 
         Gun gun = gunFactory.create(spec, gamePlayer);

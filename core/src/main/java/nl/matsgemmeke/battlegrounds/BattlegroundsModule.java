@@ -121,6 +121,7 @@ import nl.matsgemmeke.battlegrounds.tools.ToolsCommandExtension;
 import nl.matsgemmeke.battlegrounds.util.BukkitEntityFinder;
 import nl.matsgemmeke.battlegrounds.util.MetadataValueEditor;
 import nl.matsgemmeke.battlegrounds.util.NamespacedKeyCreator;
+import nl.matsgemmeke.battlegrounds.util.UtilModule;
 import nl.matsgemmeke.battlegrounds.util.world.ParticleEffectSpawner;
 import nl.matsgemmeke.battlegrounds.validation.GuiceConstraintValidatorFactory;
 import org.bukkit.plugin.Plugin;
@@ -162,6 +163,7 @@ public class BattlegroundsModule implements Module {
     @Override
     public void configure(Binder binder) {
         binder.install(new I18nModule());
+        binder.install(new UtilModule());
 
         // Instance bindings
         binder.bind(BukkitScheduler.class).toInstance(bukkitScheduler);

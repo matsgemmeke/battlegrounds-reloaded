@@ -4,7 +4,6 @@ import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.configuration.item.DataSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
 import nl.matsgemmeke.battlegrounds.i18n.TextTemplate;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.PersistentDataEntry;
 import nl.matsgemmeke.battlegrounds.util.NamespacedKeyCreator;
 import org.bukkit.Material;
@@ -12,6 +11,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemFlag;
 import org.bukkit.persistence.PersistentDataType;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -27,7 +27,25 @@ public class ItemTemplateFactory {
         this.namespacedKeyCreator = namespacedKeyCreator;
     }
 
-    public ItemTemplate create(ItemSpec spec) {
+    public ItemTemplate createNew(ItemSpec spec) {
+        UUID id = UUID.randomUUID();
+        Material material = Material.valueOf(spec.material);
+        String displayName = spec.displayName;
+        int damage = spec.damage;
+        boolean unbreakable = spec.unbreakable;
+
+        List<ItemFlag> itemFlags = spec.itemFlags.stream()
+                .map(ItemFlag::valueOf)
+                .toList();
+
+        List<PersistentDataEntry<?, ?>> dataEntries = spec.data.values().stream()
+                .map(this::createPersistentDataEntry)
+                .collect(Collectors.toUnmodifiableList());
+
+        return new ItemTemplate(id, material, displayName, damage, itemFlags, dataEntries, unbreakable);
+    }
+
+    public nl.matsgemmeke.battlegrounds.item.ItemTemplate create(ItemSpec spec) {
         NamespacedKey templateKey = namespacedKeyCreator.create(TEMPLATE_ID_KEY);
         UUID templateId = UUID.randomUUID();
         Material material = Material.valueOf(spec.material);
@@ -47,7 +65,7 @@ public class ItemTemplateFactory {
                 .map(this::createPersistentDataEntry)
                 .collect(Collectors.toUnmodifiableSet());
 
-        return ItemTemplate.builder(templateKey, templateId, material)
+        return nl.matsgemmeke.battlegrounds.item.ItemTemplate.builder(templateKey, templateId, material)
                 .displayNameTemplate(displayNameTemplate)
                 .damage(damage)
                 .itemFlags(itemFlags)
@@ -61,7 +79,7 @@ public class ItemTemplateFactory {
 
         return switch (spec.type) {
             case "INTEGER" -> {
-                int value = this.parseInteger(spec.value);
+                int value = this.parseInt(spec.value);
                 yield new PersistentDataEntry<>(namespacedKey, PersistentDataType.INTEGER, value);
             }
             case "STRING" -> new PersistentDataEntry<>(namespacedKey, PersistentDataType.STRING, spec.value);
@@ -69,7 +87,7 @@ public class ItemTemplateFactory {
         };
     }
 
-    private int parseInteger(String value) {
+    private int parseInt(String value) {
         try {
             return Integer.parseInt(value);
         } catch (NumberFormatException e) {

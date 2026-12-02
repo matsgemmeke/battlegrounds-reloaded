@@ -6,15 +6,12 @@ import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunFireSimulationInfo;
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunInfoProvider;
 import nl.matsgemmeke.battlegrounds.game.component.item.GunRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.configuration.gun.GunSpec;
 import nl.matsgemmeke.battlegrounds.item.gun.controls.*;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
-import nl.matsgemmeke.battlegrounds.item.representation.Placeholder;
+import nl.matsgemmeke.battlegrounds.item.representation.*;
 import nl.matsgemmeke.battlegrounds.item.scope.DefaultScopeAttachmentFactory;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeAttachment;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeProperties;
@@ -34,6 +31,7 @@ public class GunFactory {
     private final GunControllerFactory controllerFactory;
     private final GunInfoProvider gunInfoProvider;
     private final GunRegistry gunRegistry;
+    private final ItemPresenterFactory itemPresenterFactory;
     private final ItemTemplateFactory itemTemplateFactory;
     private final ReloadSystemFactory reloadSystemFactory;
     private final ShootHandlerFactory shootHandlerFactory;
@@ -45,6 +43,7 @@ public class GunFactory {
             GunControllerFactory controllerFactory,
             GunInfoProvider gunInfoProvider,
             GunRegistry gunRegistry,
+            ItemPresenterFactory itemPresenterFactory,
             ItemTemplateFactory itemTemplateFactory,
             ReloadSystemFactory reloadSystemFactory,
             ShootHandlerFactory shootHandlerFactory,
@@ -54,6 +53,7 @@ public class GunFactory {
         this.controllerFactory = controllerFactory;
         this.gunInfoProvider = gunInfoProvider;
         this.gunRegistry = gunRegistry;
+        this.itemPresenterFactory = itemPresenterFactory;
         this.itemTemplateFactory = itemTemplateFactory;
         this.reloadSystemFactory = reloadSystemFactory;
         this.shootHandlerFactory = shootHandlerFactory;
@@ -89,11 +89,10 @@ public class GunFactory {
         gun.setName(name);
         gun.setDescription(description);
 
-        ItemTemplate itemTemplate = itemTemplateFactory.create(spec.item);
-        ItemRepresentation itemRepresentation = new ItemRepresentation(itemTemplate);
-        itemRepresentation.setPlaceholder(Placeholder.ITEM_NAME, spec.name);
+        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.item);
+        ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
-        gun.setItemTemplate(itemTemplate);
+        gun.setItemPresenter(itemPresenter);
 
         int magazineSize = spec.ammo.magazineSize;
         int reserveAmmo = spec.ammo.defaultMagazineAmount * magazineSize;
@@ -105,7 +104,7 @@ public class GunFactory {
         ReloadSystem reloadSystem = reloadSystemFactory.create(spec.reloading, resourceContainer);
         gun.setReloadSystem(reloadSystem);
 
-        ShootHandler shootHandler = shootHandlerFactory.create(spec.shooting, resourceContainer, itemRepresentation, name);
+        ShootHandler shootHandler = shootHandlerFactory.create(spec.shooting, resourceContainer, itemPresenter, name);
         gun.setShootHandler(shootHandler);
 
         ScopeSpec scopeSpec = spec.scope;
