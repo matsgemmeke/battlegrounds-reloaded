@@ -3,19 +3,17 @@ package nl.matsgemmeke.battlegrounds.item.melee;
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.configuration.item.melee.MeleeWeaponSpec;
 import nl.matsgemmeke.battlegrounds.game.component.item.MeleeWeaponRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.melee.controls.MeleeWeaponControllerFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
-import nl.matsgemmeke.battlegrounds.item.representation.Placeholder;
+import nl.matsgemmeke.battlegrounds.item.representation.*;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowHandler;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowHandlerFactory;
 
 public class MeleeWeaponFactory {
 
+    private final ItemPresenterFactory itemPresenterFactory;
     private final ItemTemplateFactory itemTemplateFactory;
     private final MeleeWeaponControllerFactory controllerFactory;
     private final MeleeWeaponRegistry meleeWeaponRegistry;
@@ -24,12 +22,14 @@ public class MeleeWeaponFactory {
 
     @Inject
     public MeleeWeaponFactory(
+            ItemPresenterFactory itemPresenterFactory,
             ItemTemplateFactory itemTemplateFactory,
             MeleeWeaponControllerFactory controllerFactory,
             MeleeWeaponRegistry meleeWeaponRegistry,
             ReloadSystemFactory reloadSystemFactory,
             ThrowHandlerFactory throwHandlerFactory
     ) {
+        this.itemPresenterFactory = itemPresenterFactory;
         this.itemTemplateFactory = itemTemplateFactory;
         this.controllerFactory = controllerFactory;
         this.meleeWeaponRegistry = meleeWeaponRegistry;
@@ -55,11 +55,10 @@ public class MeleeWeaponFactory {
         meleeWeapon.setDescription(description);
         meleeWeapon.setAttackDamage(attackDamage);
 
-        ItemTemplate displayItemTemplate = itemTemplateFactory.create(spec.item);
-        meleeWeapon.setDisplayItemTemplate(displayItemTemplate);
+        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.item);
+        ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
-        ItemRepresentation itemRepresentation = new ItemRepresentation(displayItemTemplate);
-        itemRepresentation.setPlaceholder(Placeholder.ITEM_NAME, spec.name);
+        meleeWeapon.setItemPresenter(itemPresenter);
 
         int loadedAmount = spec.ammo.loadedAmount;
         int maxLoadedAmount = spec.ammo.maxLoadedAmount;
@@ -75,7 +74,7 @@ public class MeleeWeaponFactory {
         }
 
         if (spec.throwing != null) {
-            ThrowHandler throwHandler = throwHandlerFactory.create(spec.throwing, itemRepresentation, resourceContainer, name);
+            ThrowHandler throwHandler = throwHandlerFactory.create(spec.throwing, itemPresenter, resourceContainer, name);
             meleeWeapon.configureThrowHandler(throwHandler);
         }
 

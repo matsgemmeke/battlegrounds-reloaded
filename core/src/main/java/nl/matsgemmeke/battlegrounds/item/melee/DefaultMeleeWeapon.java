@@ -1,27 +1,22 @@
 package nl.matsgemmeke.battlegrounds.item.melee;
 
 import nl.matsgemmeke.battlegrounds.item.BaseWeapon;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowHandler;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowPerformer;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Optional;
 
 public class DefaultMeleeWeapon extends BaseWeapon implements MeleeWeapon {
 
     private double attackDamage;
     @Nullable
-    private ItemTemplate displayItemTemplate;
-    @Nullable
-    private ItemTemplate throwItemTemplate;
+    private ItemPresenter itemPresenter;
     @Nullable
     private MeleeWeaponUser user;
     private ReloadSystem reloadSystem;
@@ -38,12 +33,12 @@ public class DefaultMeleeWeapon extends BaseWeapon implements MeleeWeapon {
         this.attackDamage = attackDamage;
     }
 
-    public Optional<ItemTemplate> getDisplayItemTemplate() {
-        return Optional.ofNullable(displayItemTemplate);
+    public Optional<ItemPresenter> getItemPresenter() {
+        return Optional.ofNullable(itemPresenter);
     }
 
-    public void setDisplayItemTemplate(@Nullable ItemTemplate displayItemTemplate) {
-        this.displayItemTemplate = displayItemTemplate;
+    public void setItemPresenter(@Nullable ItemPresenter itemPresenter) {
+        this.itemPresenter = itemPresenter;
     }
 
     public ReloadSystem getReloadSystem() {
@@ -84,8 +79,8 @@ public class DefaultMeleeWeapon extends BaseWeapon implements MeleeWeapon {
     }
 
     @Override
-    public boolean isMatching(@NotNull ItemStack itemStack) {
-        return displayItemTemplate != null && displayItemTemplate.matchesTemplate(itemStack);
+    public boolean isMatching(ItemStack itemStack) {
+        return itemPresenter != null && itemPresenter.matches(itemStack);
     }
 
     @Override
@@ -134,24 +129,13 @@ public class DefaultMeleeWeapon extends BaseWeapon implements MeleeWeapon {
 
     @Override
     public boolean update() {
-        if (displayItemTemplate == null) {
+        if (itemPresenter == null) {
             return false;
         }
 
-        Map<String, Object> values = this.createTemplateValues();
-        itemStack = displayItemTemplate.createItemStack(values);
+        itemPresenter.setPlaceholderValue("loaded-amount", String.valueOf(resourceContainer.getLoadedAmount()));
+        itemPresenter.setPlaceholderValue("reserve-amount", String.valueOf(resourceContainer.getReserveAmount()));
+        itemStack = itemPresenter.update();
         return true;
-    }
-
-    private Map<String, Object> createTemplateValues() {
-        Map<String, Object> values = new HashMap<>();
-
-        if (name != null) {
-            values.put("name", name);
-            values.put("loaded_amount", resourceContainer.getLoadedAmount());
-            values.put("reserve_amount", resourceContainer.getReserveAmount());
-        }
-
-        return values;
     }
 }

@@ -17,7 +17,7 @@ damage:
   throwing-damage: 150.0
 item:
   material: IRON_SWORD
-  display-name: '&f%name%'
+  display-name: '<white><!italic>Tomahawk'
   damage: 3
   item-flags:
     - HIDE_ATTRIBUTES

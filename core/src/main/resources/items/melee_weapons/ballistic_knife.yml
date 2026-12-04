@@ -21,7 +21,7 @@ damage:
   throwing-damage: 120.0
 item:
   material: IRON_SWORD
-  display-name: '&f%name% %loaded_amount%/%reserve_amount%'
+  display-name: '<white><!italic>Ballistic Knife <loaded-amount>/<reserve-amount>'
   damage: 2
   item-flags:
     - HIDE_ATTRIBUTES

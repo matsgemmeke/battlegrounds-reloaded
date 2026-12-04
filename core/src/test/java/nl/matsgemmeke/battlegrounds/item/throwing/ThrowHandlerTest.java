@@ -1,12 +1,10 @@
 package nl.matsgemmeke.battlegrounds.item.throwing;
 
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
-import nl.matsgemmeke.battlegrounds.item.representation.Placeholder;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.LaunchContext;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,7 +26,7 @@ class ThrowHandlerTest {
     private static final String ITEM_NAME = "Test Item";
 
     @Mock
-    private ItemRepresentation itemRepresentation;
+    private ItemPresenter itemPresenter;
     @Mock
     private ProjectileLauncher projectileLauncher;
     @Mock
@@ -40,7 +38,7 @@ class ThrowHandlerTest {
     @BeforeEach
     void setUp() {
         resourceContainer = new ResourceContainer(0, 0, 0, 0);
-        throwHandler = new ThrowHandler(itemRepresentation, projectileLauncher, resourceContainer, ITEM_NAME);
+        throwHandler = new ThrowHandler(itemPresenter, projectileLauncher, resourceContainer, ITEM_NAME);
     }
 
     @Test
@@ -50,7 +48,7 @@ class ThrowHandlerTest {
 
         throwHandler.performThrow(performer);
 
-        verifyNoInteractions(itemRepresentation);
+        verifyNoInteractions(itemPresenter);
         verifyNoInteractions(projectileLauncher);
     }
 
@@ -60,12 +58,12 @@ class ThrowHandlerTest {
     void performThrow_withLoadedAmount(int loadedAmount, int reserveAmount, int expectedItemStackAmount) {
         World world = mock(World.class);
         Location throwDirection = new Location(world, 1, 1, 1, 0.0f, 0.0f);
-        ItemStack updatedItemStack = new ItemStack(Material.IRON_SWORD);
+        ItemStack updatedItemStack = mock(ItemStack.class);
 
         resourceContainer.setLoadedAmount(loadedAmount);
         resourceContainer.setReserveAmount(reserveAmount);
 
-        when(itemRepresentation.update()).thenReturn(updatedItemStack);
+        when(itemPresenter.update()).thenReturn(updatedItemStack);
         when(performer.getThrowDirection()).thenReturn(throwDirection);
 
         throwHandler.performThrow(performer);
@@ -83,9 +81,9 @@ class ThrowHandlerTest {
 
         assertThat(resourceContainer.getLoadedAmount()).isEqualTo(loadedAmount - 1);
 
-        verify(itemRepresentation).setPlaceholder(Placeholder.LOADED_AMOUNT, String.valueOf(loadedAmount - 1));
-        verify(itemRepresentation).setPlaceholder(Placeholder.RESERVE_AMOUNT, String.valueOf(reserveAmount));
-        verify(itemRepresentation).setAmount(expectedItemStackAmount);
+        verify(itemPresenter).setPlaceholderValue("loaded-amount", String.valueOf(loadedAmount - 1));
+        verify(itemPresenter).setPlaceholderValue("reserve-amount", String.valueOf(reserveAmount));
+        verify(updatedItemStack).setAmount(expectedItemStackAmount);
         verify(performer).setHeldItem(updatedItemStack);
     }
 }
