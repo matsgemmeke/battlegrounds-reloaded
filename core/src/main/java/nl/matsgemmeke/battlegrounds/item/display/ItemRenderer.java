@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.representation;
+package nl.matsgemmeke.battlegrounds.item.display;
 
 import com.google.inject.Inject;
 import net.kyori.adventure.text.Component;

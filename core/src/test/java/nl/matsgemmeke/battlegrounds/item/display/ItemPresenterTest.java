@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.representation;
+package nl.matsgemmeke.battlegrounds.item.display;
 
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.DisplayName;

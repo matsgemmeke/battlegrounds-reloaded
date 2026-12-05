@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.representation;
+package nl.matsgemmeke.battlegrounds.item.display;
 
 public class ItemTemplateDefinitionException extends RuntimeException {
 

@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.representation;
+package nl.matsgemmeke.battlegrounds.item.display;
 
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import nl.matsgemmeke.battlegrounds.TestUtils;

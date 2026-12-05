@@ -7,12 +7,12 @@ import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunFireSimulationInf
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunInfoProvider;
 import nl.matsgemmeke.battlegrounds.game.component.item.GunRegistry;
 import nl.matsgemmeke.battlegrounds.item.configuration.gun.GunSpec;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.gun.controls.GunControllerFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.*;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenterFactory;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplate;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.scope.DefaultScopeAttachmentFactory;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeAttachment;
 import nl.matsgemmeke.battlegrounds.item.scope.ScopeProperties;

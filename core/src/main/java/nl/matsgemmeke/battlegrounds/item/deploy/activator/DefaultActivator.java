@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.deploy.activator;
 
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.Nullable;
 

@@ -8,7 +8,7 @@ import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentResult;
 import nl.matsgemmeke.battlegrounds.item.deploy.DestructionListener;
 import nl.matsgemmeke.battlegrounds.item.deploy.object.ItemDeploymentObject;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Item;

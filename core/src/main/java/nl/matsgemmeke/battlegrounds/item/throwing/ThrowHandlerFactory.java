@@ -2,8 +2,8 @@ package nl.matsgemmeke.battlegrounds.item.throwing;
 
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.configuration.item.melee.ThrowingSpec;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncherFactory;
 

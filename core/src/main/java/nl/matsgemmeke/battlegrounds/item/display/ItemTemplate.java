@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.representation;
+package nl.matsgemmeke.battlegrounds.item.display;
 
 import nl.matsgemmeke.battlegrounds.item.PersistentDataEntry;
 import org.bukkit.Material;
