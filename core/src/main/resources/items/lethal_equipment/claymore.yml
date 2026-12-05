@@ -53,7 +53,7 @@ items:
   display-item:
     material: SHEARS
     damage: 5
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Claymore'
     item-flags:
       - HIDE_ATTRIBUTES
       - HIDE_UNBREAKABLE
@@ -70,4 +70,3 @@ items:
   throw-item:
     material: SHEARS
     damage: 5
-    display-name: '&f%name%'

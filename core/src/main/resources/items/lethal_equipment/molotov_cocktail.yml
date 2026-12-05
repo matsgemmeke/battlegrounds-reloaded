@@ -54,7 +54,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Molotov Cocktail'
     damage: 4
     item-flags:
       - HIDE_ATTRIBUTES
@@ -71,7 +71,6 @@ items:
     unbreakable: true
   throw-item:
     material: SHEARS
-    display-name: '&f%name%'
     damage: 4
 projectile-effects:
   trail:

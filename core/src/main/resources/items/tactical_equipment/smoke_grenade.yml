@@ -55,7 +55,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Smoke Grenade'
     damage: 7
     item-flags:
       - HIDE_ATTRIBUTES
