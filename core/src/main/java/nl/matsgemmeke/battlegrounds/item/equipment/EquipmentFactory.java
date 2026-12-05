@@ -89,7 +89,7 @@ public class EquipmentFactory {
         equipment.setName(name);
         equipment.setDescription(description);
 
-        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.items.displayItem);
+        ItemTemplate itemTemplate = itemTemplateFactory.create(spec.items.displayItem);
         ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
         equipment.setItemPresenter(itemPresenter);
@@ -101,7 +101,7 @@ public class EquipmentFactory {
         ItemSpec activatorItemSpec = spec.items.activatorItem;
 
         if (activatorItemSpec != null) {
-            ItemTemplate activatorItemTemplate = itemTemplateFactory.createNew(activatorItemSpec);
+            ItemTemplate activatorItemTemplate = itemTemplateFactory.create(activatorItemSpec);
             ItemPresenter activatorItemPresenter = itemPresenterFactory.create(activatorItemTemplate);
 
             DefaultActivator activator = new DefaultActivator(activatorItemPresenter);

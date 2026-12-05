@@ -55,7 +55,7 @@ public class MeleeWeaponFactory {
         meleeWeapon.setDescription(description);
         meleeWeapon.setAttackDamage(attackDamage);
 
-        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.item);
+        ItemTemplate itemTemplate = itemTemplateFactory.create(spec.item);
         ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
         meleeWeapon.setItemPresenter(itemPresenter);

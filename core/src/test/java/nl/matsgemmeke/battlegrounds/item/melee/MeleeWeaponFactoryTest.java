@@ -54,7 +54,7 @@ class MeleeWeaponFactoryTest {
         ItemPresenter itemPresenter = mock(ItemPresenter.class);
         when(itemPresenter.update()).thenReturn(itemStack);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
 
         MeleeWeapon result = meleeWeaponFactory.create(spec);
@@ -105,7 +105,7 @@ class MeleeWeaponFactoryTest {
         ReloadSystem reloadSystem = mock(ReloadSystem.class);
         ThrowHandler throwHandler = mock(ThrowHandler.class);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(reloadSystemFactory.create(eq(spec.reloading), any(ResourceContainer.class))).thenReturn(reloadSystem);
         when(throwHandlerFactory.create(eq(spec.throwing), any(ItemPresenter.class), any(ResourceContainer.class), eq("Ballistic Knife"))).thenReturn(throwHandler);
@@ -131,7 +131,7 @@ class MeleeWeaponFactoryTest {
         ItemPresenter itemPresenter = mock(ItemPresenter.class);
         ThrowHandler throwHandler = mock(ThrowHandler.class);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(throwHandlerFactory.create(eq(spec.throwing), any(ItemPresenter.class), any(ResourceContainer.class), eq("Tomahawk"))).thenReturn(throwHandler);
 

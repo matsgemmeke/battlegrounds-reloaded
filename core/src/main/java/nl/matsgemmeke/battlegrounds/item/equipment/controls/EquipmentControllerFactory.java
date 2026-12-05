@@ -96,7 +96,7 @@ public class EquipmentControllerFactory {
             }
 
             Action throwAction = Action.valueOf(throwSpec.action);
-            ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.items.throwItem);
+            ItemTemplate itemTemplate = itemTemplateFactory.create(spec.items.throwItem);
             ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
             String soundSequenceId = spec.deploy.throwing.soundSequence;
@@ -184,7 +184,7 @@ public class EquipmentControllerFactory {
 
             Action dropAction = Action.valueOf(dropSpec.action);
 
-            ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.items.dropItem);
+            ItemTemplate itemTemplate = itemTemplateFactory.create(spec.items.dropItem);
             ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
             Map<DamageType, Double> resistances = this.getResistances(spec.deploy.resistances);
             double health = spec.deploy.health;

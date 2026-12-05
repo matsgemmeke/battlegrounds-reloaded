@@ -23,7 +23,7 @@ public class ItemTemplateFactory {
         this.namespacedKeyCreator = namespacedKeyCreator;
     }
 
-    public ItemTemplate createNew(ItemSpec spec) {
+    public ItemTemplate create(ItemSpec spec) {
         UUID id = UUID.randomUUID();
         Material material = Material.valueOf(spec.material);
         String displayName = spec.displayName;

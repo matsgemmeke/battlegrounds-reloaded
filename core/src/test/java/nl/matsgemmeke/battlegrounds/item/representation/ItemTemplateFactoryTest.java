@@ -66,7 +66,7 @@ class ItemTemplateFactoryTest {
 
         when(namespacedKeyCreator.create("integer-data")).thenReturn(integerDataKey);
 
-        assertThatThrownBy(() -> itemTemplateFactory.createNew(spec))
+        assertThatThrownBy(() -> itemTemplateFactory.create(spec))
                 .isInstanceOf(ItemTemplateDefinitionException.class)
                 .hasMessage("Data entry was defined as an integer, but the value \"invalid\" is invalid");
     }
@@ -84,7 +84,7 @@ class ItemTemplateFactoryTest {
         spec.data = Map.of("invalid-data", invalidDataSpec);
         spec.unbreakable = true;
 
-        assertThatThrownBy(() -> itemTemplateFactory.createNew(spec))
+        assertThatThrownBy(() -> itemTemplateFactory.create(spec))
                 .isInstanceOf(ItemTemplateDefinitionException.class)
                 .hasMessage("Unsupported data type: INVALID");
     }
@@ -116,7 +116,7 @@ class ItemTemplateFactoryTest {
         when(namespacedKeyCreator.create("string-data")).thenReturn(stringDataKey);
         when(namespacedKeyCreator.create("integer-data")).thenReturn(integerDataKey);
 
-        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec);
+        ItemTemplate itemTemplate = itemTemplateFactory.create(spec);
 
         assertThat(itemTemplate.id()).isNotNull();
         assertThat(itemTemplate.material()).isEqualTo(Material.IRON_HOE);

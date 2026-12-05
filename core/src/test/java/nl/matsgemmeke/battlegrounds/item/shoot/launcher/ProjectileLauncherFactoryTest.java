@@ -212,7 +212,7 @@ class ProjectileLauncherFactoryTest {
 
         when(itemEffectFactory.create(itemEffectSpec)).thenReturn(itemEffect);
         when(itemLauncherFactory.create(any(ItemLaunchProperties.class), eq(itemEffect))).thenReturn(itemLauncher);
-        when(itemTemplateFactory.createNew(itemSpec)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(itemSpec)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(soundService.getSoundSequence(SOUND_SEQUENCE_ID)).thenReturn(Optional.of(soundSequence));
         when(triggerExecutorFactory.create(projectileSpec.triggers.get("impact"))).thenReturn(triggerExecutor);

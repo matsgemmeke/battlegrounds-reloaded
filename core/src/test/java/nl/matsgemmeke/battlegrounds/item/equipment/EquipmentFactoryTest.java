@@ -76,7 +76,7 @@ class EquipmentFactoryTest {
 
         when(deploymentFactory.create(eq("Frag Grenade"), any(DeploymentProperties.class), any(DeploymentState.class), eq(itemEffect))).thenReturn(deployment);
         when(itemEffectFactory.create(spec.effect)).thenReturn(itemEffect);
-        when(itemTemplateFactory.createNew(spec.items.displayItem)).thenReturn(displayItemTemplate);
+        when(itemTemplateFactory.create(spec.items.displayItem)).thenReturn(displayItemTemplate);
         when(itemPresenterFactory.create(displayItemTemplate)).thenReturn(displayItemPresenter);
         when(triggerExecutorFactory.create(spec.deploy.triggers.get("scheduled"))).thenReturn(triggerExecutor);
 
@@ -117,9 +117,9 @@ class EquipmentFactoryTest {
 
         when(deploymentFactory.create(eq("C4"), any(DeploymentProperties.class), any(DeploymentState.class), eq(itemEffect))).thenReturn(deployment);
         when(itemEffectFactory.create(spec.effect)).thenReturn(itemEffect);
-        when(itemTemplateFactory.createNew(spec.items.displayItem)).thenReturn(displayItemTemplate);
+        when(itemTemplateFactory.create(spec.items.displayItem)).thenReturn(displayItemTemplate);
         when(itemPresenterFactory.create(displayItemTemplate)).thenReturn(displayItemPresenter);
-        when(itemTemplateFactory.createNew(spec.items.activatorItem)).thenReturn(activatorItemTemplate);
+        when(itemTemplateFactory.create(spec.items.activatorItem)).thenReturn(activatorItemTemplate);
         when(itemPresenterFactory.create(activatorItemTemplate)).thenReturn(activatorItemPresenter);
         when(soundService.getSoundSequence("equipment-manual-activation-1")).thenReturn(Optional.of(MANUAL_ACTIVATION_SOUND_SEQUENCE));
 

@@ -136,7 +136,7 @@ public class ProjectileLauncherFactory {
     private ProjectileLauncher createItemLauncher(ItemProjectileSpec spec) {
         double velocity = spec.velocity;
         int pickupDelay = spec.pickupDelay;
-        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.item);
+        ItemTemplate itemTemplate = itemTemplateFactory.create(spec.item);
         ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
         SoundSequence soundSequence = this.createSoundSequence(spec);
 

@@ -89,7 +89,7 @@ public class GunFactory {
         gun.setName(name);
         gun.setDescription(description);
 
-        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.item);
+        ItemTemplate itemTemplate = itemTemplateFactory.create(spec.item);
         ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
         gun.setItemPresenter(itemPresenter);

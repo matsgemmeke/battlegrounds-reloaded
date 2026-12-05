@@ -90,7 +90,7 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), any(ItemPresenter.class), eq("MP5"))).thenReturn(shootHandler);
         when(soundService.getSoundSequence("submachine-gun-shoot-1")).thenReturn(Optional.of(SHOOT_SOUND_SEQUENCE));
@@ -199,7 +199,7 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(scopeAttachmentFactory.create(any(ScopeProperties.class))).thenReturn(scopeAttachment);
         when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
@@ -246,7 +246,7 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(scopeAttachmentFactory.create(any(ScopeProperties.class))).thenReturn(scopeAttachment);
         when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
@@ -284,7 +284,7 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(reloadSystemFactory.create(eq(spec.reloading), any(ResourceContainer.class))).thenReturn(reloadSystem);
         when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
@@ -335,7 +335,7 @@ class GunFactoryTest {
         ShootHandler shootHandler = mock(ShootHandler.class);
         when(shootHandler.getRateOfFire()).thenReturn(RATE_OF_FIRE);
 
-        when(itemTemplateFactory.createNew(spec.item)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(shootHandlerFactory.create(eq(spec.shooting), any(ResourceContainer.class), eq(itemPresenter), eq("MP5"))).thenReturn(shootHandler);
         when(soundService.getSoundSequence("submachine-gun-shoot-1")).thenReturn(Optional.of(SHOOT_SOUND_SEQUENCE));

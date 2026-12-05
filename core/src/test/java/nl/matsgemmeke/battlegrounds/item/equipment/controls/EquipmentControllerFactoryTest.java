@@ -116,7 +116,7 @@ class EquipmentControllerFactoryTest {
         ItemPresenter itemPresenter = mock(ItemPresenter.class);
         SoundSequence soundSequence = mock(SoundSequence.class);
 
-        when(itemTemplateFactory.createNew(equipmentSpec.items.throwItem)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(equipmentSpec.items.throwItem)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(soundService.getSoundSequence("equipment-throw-1")).thenReturn(Optional.of(soundSequence));
         when(throwDeploymentActionProvider.get()).thenReturn(deploymentAction);
@@ -298,7 +298,7 @@ class EquipmentControllerFactoryTest {
         ItemPresenter itemPresenter = mock(ItemPresenter.class);
 
         when(dropDeploymentActionProvider.get()).thenReturn(deploymentAction);
-        when(itemTemplateFactory.createNew(equipmentSpec.items.dropItem)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.create(equipmentSpec.items.dropItem)).thenReturn(itemTemplate);
         when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(equipment.getId()).thenReturn(EQUIPMENT_ID);
 
