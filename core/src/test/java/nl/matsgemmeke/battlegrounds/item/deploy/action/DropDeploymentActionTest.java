@@ -2,15 +2,14 @@ package nl.matsgemmeke.battlegrounds.item.deploy.action;
 
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.actor.ItemActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentResult;
 import nl.matsgemmeke.battlegrounds.item.deploy.DestructionListener;
 import nl.matsgemmeke.battlegrounds.item.deploy.object.ItemDeploymentObject;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
@@ -37,7 +36,6 @@ class DropDeploymentActionTest {
     private static final double HEALTH = 20.0;
     private static final double VELOCITY = 1.0;
     private static final long COOLDOWN = 10L;
-    private static final ItemStack ITEM_STACK = new ItemStack(Material.SHEARS);
 
     @Mock
     private Deployer deployer;
@@ -66,16 +64,17 @@ class DropDeploymentActionTest {
         Item item = mock(Item.class);
         Location deployLocation = new Location(world, 0, 0, 0, 100.0f, 0);
         Map<DamageType, Double> resistances = Map.of(DamageType.BULLET_DAMAGE, 0.0);
+        ItemStack itemStack = mock(ItemStack.class);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack()).thenReturn(ITEM_STACK);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
-        DropDeploymentProperties properties = new DropDeploymentProperties(itemTemplate, resistances, HEALTH, VELOCITY, COOLDOWN);
+        DropDeploymentProperties properties = new DropDeploymentProperties(itemPresenter, resistances, HEALTH, VELOCITY, COOLDOWN);
         DeploymentContext context = new DeploymentContext(ITEM_NAME, deployer, destructionListener);
 
         when(deployer.getDeployLocation()).thenReturn(deployLocation);
         when(deployer.getWorld()).thenReturn(world);
-        when(world.dropItem(deployLocation, ITEM_STACK)).thenReturn(item);
+        when(world.dropItem(deployLocation, itemStack)).thenReturn(item);
 
         deploymentAction.configureProperties(properties);
         Optional<DeploymentResult> deploymentResultOptional = deploymentAction.perform(context);

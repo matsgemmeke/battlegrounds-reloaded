@@ -184,13 +184,14 @@ public class EquipmentControllerFactory {
 
             Action dropAction = Action.valueOf(dropSpec.action);
 
-            var itemTemplate = itemTemplateFactory.create(spec.items.dropItem);
+            ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.items.dropItem);
+            ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
             Map<DamageType, Double> resistances = this.getResistances(spec.deploy.resistances);
             double health = spec.deploy.health;
             double velocity = spec.deploy.dropping.velocity;
             long cooldown = spec.deploy.dropping.cooldown;
 
-            DropDeploymentProperties properties = new DropDeploymentProperties(itemTemplate, resistances, health, velocity, cooldown);
+            DropDeploymentProperties properties = new DropDeploymentProperties(itemPresenter, resistances, health, velocity, cooldown);
 
             DropDeploymentAction deploymentAction = dropDeploymentActionProvider.get();
             deploymentAction.configureProperties(properties);

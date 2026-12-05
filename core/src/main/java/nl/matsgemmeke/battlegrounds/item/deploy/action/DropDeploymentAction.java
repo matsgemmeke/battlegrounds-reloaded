@@ -48,7 +48,7 @@ public class DropDeploymentAction implements DeploymentAction {
         Deployer deployer = context.deployer();
         Location deployLocation = deployer.getDeployLocation();
         Vector velocity = deployLocation.getDirection().multiply(properties.velocity());
-        ItemStack itemStack = properties.itemTemplate().createItemStack();
+        ItemStack itemStack = properties.itemPresenter().update();
         World world = deployer.getWorld();
 
         Item item = world.dropItem(deployLocation, itemStack);

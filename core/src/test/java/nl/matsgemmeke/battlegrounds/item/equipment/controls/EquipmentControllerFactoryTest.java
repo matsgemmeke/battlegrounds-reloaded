@@ -294,10 +294,12 @@ class EquipmentControllerFactoryTest {
         equipmentSpec.controls.cook = null;
 
         DropDeploymentAction deploymentAction = mock(DropDeploymentAction.class);
-        var itemTemplate = mock(nl.matsgemmeke.battlegrounds.item.ItemTemplate.class);
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
 
         when(dropDeploymentActionProvider.get()).thenReturn(deploymentAction);
-        when(itemTemplateFactory.create(equipmentSpec.items.dropItem)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.createNew(equipmentSpec.items.dropItem)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(equipment.getId()).thenReturn(EQUIPMENT_ID);
 
         ItemController<EquipmentUser> controller = controllerFactory.create(equipmentSpec, equipment);
@@ -306,7 +308,7 @@ class EquipmentControllerFactoryTest {
         verify(deploymentAction).configureProperties(propertiesCaptor.capture());
 
         assertThat(propertiesCaptor.getValue()).satisfies(properties -> {
-            assertThat(properties.itemTemplate()).isEqualTo(itemTemplate);
+            assertThat(properties.itemPresenter()).isEqualTo(itemPresenter);
             assertThat(properties.resistances()).containsOnly(
                     entry(DamageType.BULLET_DAMAGE, 0.0),
                     entry(DamageType.FIRE_DAMAGE, 0.0)
