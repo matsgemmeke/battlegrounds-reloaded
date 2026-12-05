@@ -52,7 +52,7 @@ public class ThrowDeploymentAction implements DeploymentAction {
         Location deployLocation = deployer.getDeployLocation();
         Vector velocity = deployLocation.getDirection().multiply(properties.velocity());
         World world = deployer.getWorld();
-        ItemStack itemStack = properties.itemTemplate().createItemStack();
+        ItemStack itemStack = properties.itemPresenter().update();
 
         Item item = world.dropItem(deployLocation, itemStack);
         item.setPickupDelay(DEFAULT_PICKUP_DELAY);

@@ -2,7 +2,6 @@ package nl.matsgemmeke.battlegrounds.item.deploy.action;
 
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.actor.ItemActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
@@ -10,6 +9,7 @@ import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentResult;
 import nl.matsgemmeke.battlegrounds.item.deploy.DestructionListener;
 import nl.matsgemmeke.battlegrounds.item.deploy.object.ItemDeploymentObject;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.ProjectileEffect;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.sound.SoundEmitter;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import org.bukkit.Location;
@@ -71,8 +71,8 @@ class ThrowDeploymentActionTest {
         List<ProjectileEffect> projectileEffects = List.of(projectileEffect);
         Map<DamageType, Double> resistances = Map.of(DamageType.BULLET_DAMAGE, 0.0);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack()).thenReturn(itemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         World world = mock(World.class);
         Location deployLocation = new Location(world, 0, 0, 0, 100.0f, 0);
@@ -84,7 +84,7 @@ class ThrowDeploymentActionTest {
         Item item = mock(Item.class);
         when(world.dropItem(deployLocation, itemStack)).thenReturn(item);
 
-        ThrowDeploymentProperties properties = new ThrowDeploymentProperties(itemTemplate, SOUND_SEQUENCE, projectileEffects, resistances, HEALTH, VELOCITY, COOLDOWN);
+        ThrowDeploymentProperties properties = new ThrowDeploymentProperties(itemPresenter, SOUND_SEQUENCE, projectileEffects, resistances, HEALTH, VELOCITY, COOLDOWN);
         DeploymentContext context = new DeploymentContext(ITEM_NAME, deployer, destructionListener);
 
         deploymentAction.configureProperties(properties);
