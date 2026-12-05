@@ -5,19 +5,21 @@ import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentSpec;
 import nl.matsgemmeke.battlegrounds.configuration.spec.SpecDeserializer;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.game.component.controls.ItemControllerRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.controls.Action;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBinding;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBindingMapper;
 import nl.matsgemmeke.battlegrounds.item.controls.ItemController;
 import nl.matsgemmeke.battlegrounds.item.deploy.action.*;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.equipment.*;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.activate.ActivateFunction;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.cook.CookFunction;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.place.PlaceFunction;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.throwing.ThrowFunction;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.ProjectileEffectFactory;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import nl.matsgemmeke.battlegrounds.sound.SoundService;
 import org.bukkit.Material;
@@ -53,6 +55,8 @@ class EquipmentControllerFactoryTest {
     @Mock
     private ItemControllerRegistry itemControllerRegistry;
     @Mock
+    private ItemPresenterFactory itemPresenterFactory;
+    @Mock
     private ItemTemplateFactory itemTemplateFactory;
     @Mock
     private ProjectileEffectFactory projectileEffectFactory;
@@ -77,7 +81,7 @@ class EquipmentControllerFactoryTest {
     void setUp() {
         when(controllerSupplier.get()).thenReturn(controller);
 
-        controllerFactory = new EquipmentControllerFactory(actionBindingMapper, itemControllerRegistry, itemTemplateFactory, projectileEffectFactory, dropDeploymentActionProvider, placeDeploymentActionProvider, primeDeploymentActionProvider, throwDeploymentActionProvider, soundService, controllerSupplier);
+        controllerFactory = new EquipmentControllerFactory(actionBindingMapper, itemControllerRegistry, itemPresenterFactory, itemTemplateFactory, projectileEffectFactory, dropDeploymentActionProvider, placeDeploymentActionProvider, primeDeploymentActionProvider, throwDeploymentActionProvider, soundService, controllerSupplier);
     }
 
     @Test
@@ -109,9 +113,11 @@ class EquipmentControllerFactoryTest {
         EquipmentSpec equipmentSpec = this.createEquipmentSpec("src/main/resources/items/lethal_equipment/semtex.yml");
         ThrowDeploymentAction deploymentAction = mock(ThrowDeploymentAction.class);
         ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
         SoundSequence soundSequence = mock(SoundSequence.class);
 
         when(itemTemplateFactory.create(equipmentSpec.items.throwItem)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(soundService.getSoundSequence("equipment-throw-1")).thenReturn(Optional.of(soundSequence));
         when(throwDeploymentActionProvider.get()).thenReturn(deploymentAction);
         when(equipment.getId()).thenReturn(EQUIPMENT_ID);
@@ -122,7 +128,7 @@ class EquipmentControllerFactoryTest {
         verify(deploymentAction).configureProperties(propertiesCaptor.capture());
 
         assertThat(propertiesCaptor.getValue()).satisfies(properties -> {
-            assertThat(properties.itemTemplate()).isEqualTo(itemTemplate);
+            assertThat(properties.itemPresenter()).isEqualTo(itemPresenter);
             assertThat(properties.soundSequence()).isEqualTo(soundSequence);
             assertThat(properties.resistances()).containsOnly(
                     entry(DamageType.BULLET_DAMAGE, 0.0),
@@ -289,9 +295,11 @@ class EquipmentControllerFactoryTest {
 
         DropDeploymentAction deploymentAction = mock(DropDeploymentAction.class);
         ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
 
         when(dropDeploymentActionProvider.get()).thenReturn(deploymentAction);
         when(itemTemplateFactory.create(equipmentSpec.items.dropItem)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(equipment.getId()).thenReturn(EQUIPMENT_ID);
 
         ItemController<EquipmentUser> controller = controllerFactory.create(equipmentSpec, equipment);
@@ -300,7 +308,7 @@ class EquipmentControllerFactoryTest {
         verify(deploymentAction).configureProperties(propertiesCaptor.capture());
 
         assertThat(propertiesCaptor.getValue()).satisfies(properties -> {
-            assertThat(properties.itemTemplate()).isEqualTo(itemTemplate);
+            assertThat(properties.itemPresenter()).isEqualTo(itemPresenter);
             assertThat(properties.resistances()).containsOnly(
                     entry(DamageType.BULLET_DAMAGE, 0.0),
                     entry(DamageType.FIRE_DAMAGE, 0.0)

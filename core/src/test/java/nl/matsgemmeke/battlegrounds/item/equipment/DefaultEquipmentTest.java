@@ -1,11 +1,11 @@
 package nl.matsgemmeke.battlegrounds.item.equipment;
 
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployment;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentResult;
 import nl.matsgemmeke.battlegrounds.item.deploy.action.DeploymentAction;
 import nl.matsgemmeke.battlegrounds.item.deploy.activator.Activator;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -17,7 +17,6 @@ import org.mockito.ArgumentCaptor;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class DefaultEquipmentTest {
@@ -105,14 +104,14 @@ class DefaultEquipmentTest {
     }
 
     @Test
-    @DisplayName("isMatching returns true when display item template is not null and matches with given item stack")
+    @DisplayName("isMatching returns true when item presenter is not null and matches with given item stack")
     void matches_matchWithDisplayItem() {
         ItemStack itemStack = mock(ItemStack.class);
 
-        ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.matchesTemplate(itemStack)).thenReturn(true);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.matches(itemStack)).thenReturn(true);
 
-        equipment.setDisplayItemTemplate(displayItemTemplate);
+        equipment.setItemPresenter(itemPresenter);
         boolean matches = equipment.isMatching(itemStack);
 
         assertThat(matches).isTrue();
@@ -140,11 +139,11 @@ class DefaultEquipmentTest {
         Activator activator = mock(Activator.class);
         when(activator.isMatching(itemStack)).thenReturn(false);
 
-        ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.matchesTemplate(itemStack)).thenReturn(false);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.matches(itemStack)).thenReturn(false);
 
         equipment.setActivator(activator);
-        equipment.setDisplayItemTemplate(displayItemTemplate);
+        equipment.setItemPresenter(itemPresenter);
         boolean matches = equipment.isMatching(itemStack);
 
         assertThat(matches).isFalse();
@@ -203,12 +202,12 @@ class DefaultEquipmentTest {
     }
 
     @Test
+    @DisplayName("update returns false when item presenter is null")
     void doesNotUpdateIfDisplayItemTemplateIsNull() {
-        DefaultEquipment equipment = new DefaultEquipment();
-        equipment.setDisplayItemTemplate(null);
+        equipment.setItemPresenter(null);
         boolean updated = equipment.update();
 
-        assertFalse(updated);
+        assertThat(updated).isFalse();
     }
 
     @Test
@@ -217,11 +216,11 @@ class DefaultEquipmentTest {
         EquipmentUser user = mock(EquipmentUser.class);
         ItemStack itemStack = mock(ItemStack.class);
 
-        ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.createItemStack(any())).thenReturn(itemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         equipment.setUser(user);
-        equipment.setDisplayItemTemplate(displayItemTemplate);
+        equipment.setItemPresenter(itemPresenter);
         equipment.setName("test");
         equipment.setItemStack(itemStack);
         boolean updated = equipment.update();

@@ -1,104 +1,106 @@
 package nl.matsgemmeke.battlegrounds.item.deploy.activator;
 
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
-public class DefaultActivatorTest {
+@ExtendWith(MockitoExtension.class)
+class DefaultActivatorTest {
 
-    private ItemTemplate itemTemplate;
-
-    @BeforeEach
-    public void setUp() {
-        itemTemplate = mock(ItemTemplate.class);
-    }
+    @Mock
+    private ItemPresenter itemPresenter;
+    @InjectMocks
+    private DefaultActivator activator;
 
     @Test
-    public void isReadyReturnsFalseWhenActivatorIsNotPrepared() {
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
+    @DisplayName("isReady returns false when activator is not prepared")
+    void isReady_notPrepared() {
         boolean ready = activator.isReady();
 
-        assertFalse(ready);
+        assertThat(ready).isFalse();
     }
 
     @Test
-    public void isReadyReturnsTrueWhenActivatorIsPrepared() {
+    @DisplayName("isReady returns true when activator is prepared")
+    void isReady_prepared() {
         Deployer deployer = mock(Deployer.class);
 
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
         activator.prepare(deployer);
         boolean ready = activator.isReady();
 
-        assertTrue(ready);
+        assertThat(ready).isTrue();
     }
 
     @Test
-    public void matchesWithItemStackIfItMatchesWithTemplate() {
+    @DisplayName("isMatching returns true when item presenter matches with given item stack")
+    void isMatching_matches() {
         ItemStack itemStack = new ItemStack(Material.SHEARS);
 
-        when(itemTemplate.matchesTemplate(itemStack)).thenReturn(true);
+        when(itemPresenter.matches(itemStack)).thenReturn(true);
 
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
         boolean matches = activator.isMatching(itemStack);
 
-        assertTrue(matches);
+        assertThat(matches).isTrue();
     }
 
     @Test
-    public void doesNotMatchWithItemStackIfItDoesNotMatchWithTemplate() {
+    @DisplayName("isMatching returns false when item presenter does not match with given item stack")
+    void isMatching_noMatch() {
         ItemStack itemStack = new ItemStack(Material.SHEARS);
 
-        when(itemTemplate.matchesTemplate(itemStack)).thenReturn(false);
+        when(itemPresenter.matches(itemStack)).thenReturn(false);
 
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
         boolean matches = activator.isMatching(itemStack);
 
-        assertFalse(matches);
+        assertThat(matches).isFalse();
     }
 
     @Test
-    public void prepareReadiesTheActivatorOnceAndSetsDeployerHeldItem() {
+    @DisplayName("prepare readies the activator once and sets deployer held item")
+    void prepare() {
         Deployer deployer = mock(Deployer.class);
         ItemStack itemStack = new ItemStack(Material.SHEARS);
 
-        when(itemTemplate.createItemStack()).thenReturn(itemStack);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
         activator.prepare(deployer);
         activator.prepare(deployer);
 
-        assertTrue(activator.isReady());
+        assertThat(activator.isReady()).isTrue();
 
         verify(deployer).setHeldItem(itemStack);
     }
 
     @Test
-    public void removeReturnsFalseIfActivatorIsNotPrepared() {
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
+    @DisplayName("remove returns false when activator is not prepared")
+    void remove_unprepared() {
         boolean removed = activator.remove();
 
-        assertFalse(removed);
+        assertThat(removed).isFalse();
     }
 
     @Test
-    public void removeReturnsTrueRemovesItemFromDeployerIfActivatorIsPrepared() {
+    @DisplayName("remove returns true and removes item from deployer when activator is prepared")
+    void remove_prepared() {
         Deployer deployer = mock(Deployer.class);
         ItemStack itemStack = new ItemStack(Material.SHEARS);
 
-        when(itemTemplate.createItemStack()).thenReturn(itemStack);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
-        DefaultActivator activator = new DefaultActivator(itemTemplate);
         activator.prepare(deployer);
         boolean removed = activator.remove();
 
-        assertTrue(removed);
+        assertThat(removed).isTrue();
 
         verify(deployer).removeItem(itemStack);
     }

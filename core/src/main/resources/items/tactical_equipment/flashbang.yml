@@ -55,7 +55,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Flashbang'
     damage: 6
     item-flags:
       - HIDE_ATTRIBUTES

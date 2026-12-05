@@ -49,7 +49,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Decoy Grenade'
     damage: 10
     item-flags:
       - HIDE_ATTRIBUTES

@@ -58,7 +58,7 @@ class SpecDeserializerTest {
         assertThat(gunSpec.controls.scopeChangeMagnification).isNull();
 
         assertThat(gunSpec.item.material).isEqualTo("IRON_HOE");
-        assertThat(gunSpec.item.displayName).isEqualTo("&f%name% %magazine_ammo%/%reserve_ammo%");
+        assertThat(gunSpec.item.displayName).isEqualTo("<white><!italic>MP5 <magazine-ammo>/<reserve-ammo>");
         assertThat(gunSpec.item.damage).isEqualTo(8);
 
         assertThat(gunSpec.reloading.type).isEqualTo("MAGAZINE");

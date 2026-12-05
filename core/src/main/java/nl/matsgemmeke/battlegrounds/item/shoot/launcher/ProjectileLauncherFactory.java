@@ -4,12 +4,14 @@ import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.*;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.data.ParticleEffect;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffect;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectFactory;
 import nl.matsgemmeke.battlegrounds.item.mapper.particle.ParticleEffectMapper;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncherFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowProperties;
@@ -35,6 +37,7 @@ public class ProjectileLauncherFactory {
     private final HitscanLauncherFactory hitscanLauncherFactory;
     private final ItemEffectFactory itemEffectFactory;
     private final ItemLauncherFactory itemLauncherFactory;
+    private final ItemPresenterFactory itemPresenterFactory;
     private final ItemTemplateFactory itemTemplateFactory;
     private final ParticleEffectMapper particleEffectMapper;
     private final SoundService soundService;
@@ -47,6 +50,7 @@ public class ProjectileLauncherFactory {
             HitscanLauncherFactory hitscanLauncherFactory,
             ItemEffectFactory itemEffectFactory,
             ItemLauncherFactory itemLauncherFactory,
+            ItemPresenterFactory itemPresenterFactory,
             ItemTemplateFactory itemTemplateFactory,
             ParticleEffectMapper particleEffectMapper,
             SoundService soundService,
@@ -57,6 +61,7 @@ public class ProjectileLauncherFactory {
         this.hitscanLauncherFactory = hitscanLauncherFactory;
         this.itemEffectFactory = itemEffectFactory;
         this.itemLauncherFactory = itemLauncherFactory;
+        this.itemPresenterFactory = itemPresenterFactory;
         this.itemTemplateFactory = itemTemplateFactory;
         this.particleEffectMapper = particleEffectMapper;
         this.soundService = soundService;
@@ -132,9 +137,10 @@ public class ProjectileLauncherFactory {
         double velocity = spec.velocity;
         int pickupDelay = spec.pickupDelay;
         ItemTemplate itemTemplate = itemTemplateFactory.create(spec.item);
+        ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
         SoundSequence soundSequence = this.createSoundSequence(spec);
 
-        ItemLaunchProperties properties = new ItemLaunchProperties(itemTemplate, soundSequence, velocity, pickupDelay);
+        ItemLaunchProperties properties = new ItemLaunchProperties(itemPresenter, soundSequence, velocity, pickupDelay);
         ItemEffect itemEffect = itemEffectFactory.create(spec.effect);
 
         ItemLauncher itemLauncher = itemLauncherFactory.create(properties, itemEffect);

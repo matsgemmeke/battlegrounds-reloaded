@@ -62,7 +62,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>C4'
     damage: 2
     item-flags:
       - HIDE_ATTRIBUTES
@@ -79,7 +79,7 @@ items:
     unbreakable: true
   activator-item:
     material: SHEARS
-    display-name: '&fDetonator'
+    display-name: '<white><!italic>Detonator'
     damage: 3
     item-flags:
       - HIDE_ATTRIBUTES
@@ -96,5 +96,4 @@ items:
     unbreakable: true
   throw-item:
     material: SHEARS
-    display-name: '&f%name%'
     damage: 2

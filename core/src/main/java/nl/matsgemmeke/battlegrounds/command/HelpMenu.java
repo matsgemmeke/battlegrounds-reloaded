@@ -1,18 +1,15 @@
 package nl.matsgemmeke.battlegrounds.command;
 
 import com.google.inject.Inject;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import net.md_5.bungee.api.chat.hover.content.Text;
+import net.kyori.adventure.audience.Audience;
 import nl.matsgemmeke.battlegrounds.i18n.TranslationKey;
 import nl.matsgemmeke.battlegrounds.i18n.Translator;
-import org.bukkit.command.CommandSender;
-import org.bukkit.entity.Player;
+import nl.matsgemmeke.battlegrounds.i18n.Replacement;
+import org.bukkit.permissions.Permissible;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Map;
+import java.util.Optional;
 
 public class HelpMenu {
 
@@ -23,40 +20,32 @@ public class HelpMenu {
         this.translator = translator;
     }
 
-    public void sendHelpMenuAsNormalMessages(CommandSender sender, List<CommandInfo> commandInfoList) {
-        for (CommandInfo commandInfo : commandInfoList) {
-            boolean permitted = Arrays.stream(commandInfo.permissions()).anyMatch(sender::hasPermission);
-
-            if (permitted) {
-                String subcommandText = this.getCommandInfoText(commandInfo);
-
-                sender.sendMessage(subcommandText);
-            }
-        }
+    public void send(Audience audience, List<CommandInfo> commandInfoList) {
+        audience.forEachAudience(member -> commandInfoList.stream()
+                .filter(commandInfo -> this.hasPermission(member, commandInfo))
+                .forEach(commandInfo -> this.send(member, commandInfo)));
     }
 
-    public void sendHelpMenuAsJsonMessages(Player player, List<CommandInfo> commandInfoList) {
-        for (CommandInfo commandInfo : commandInfoList) {
-            boolean permitted = Arrays.stream(commandInfo.permissions()).anyMatch(player::hasPermission);
+    private boolean hasPermission(Audience audience, CommandInfo commandInfo) {
+        String[] permissions = commandInfo.permissions();
 
-            if (permitted) {
-                String subcommandText = this.getCommandInfoText(commandInfo);
-
-                TextComponent message = new TextComponent(subcommandText);
-                message.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, commandInfo.suggestion()));
-                message.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new Text(commandInfo.description())));
-
-                player.spigot().sendMessage(message);
-            }
+        if (permissions.length == 0) {
+            return true;
         }
+
+        return audience instanceof Permissible permissible
+                && Arrays.stream(permissions).anyMatch(permissible::hasPermission);
     }
 
-    private String getCommandInfoText(CommandInfo commandInfo) {
-        Map<String, Object> values = Map.of(
-                "bg_description", commandInfo.description(),
-                "bg_usage", commandInfo.usage()
-        );
+    private void send(Audience audience, CommandInfo commandInfo) {
+        String description = Optional.ofNullable(commandInfo.description()).orElse("");
 
-        return translator.translate(TranslationKey.HELP_MENU_COMMAND.getPath()).replace(values);
+        Replacement[] replacements = {
+                Replacement.parsed("description", description),
+                Replacement.parsed("suggestion", commandInfo.suggestion()),
+                Replacement.parsed("usage", commandInfo.usage())
+        };
+
+        translator.translateMessage(TranslationKey.HELP_MENU_COMMAND.getPath(), replacements).ifPresent(message -> message.send(audience));
     }
 }

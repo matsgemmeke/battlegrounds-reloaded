@@ -2,8 +2,8 @@ package nl.matsgemmeke.battlegrounds.item.throwing;
 
 import nl.matsgemmeke.battlegrounds.configuration.item.melee.ThrowingSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.ProjectileSpec;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncherFactory;
 import org.junit.jupiter.api.Test;
@@ -23,7 +23,7 @@ class ThrowHandlerFactoryTest {
     private static final String ITEM_NAME = "Test Item";
 
     @Mock
-    private ItemRepresentation itemRepresentation;
+    private ItemPresenter itemPresenter;
     @Mock
     private ProjectileLauncherFactory projectileLauncherFactory;
     @InjectMocks
@@ -36,7 +36,7 @@ class ThrowHandlerFactoryTest {
 
         when(projectileLauncherFactory.create(spec.projectile)).thenReturn(projectileLauncher);
 
-        ThrowHandler throwHandler = throwHandlerFactory.create(spec, itemRepresentation, RESOURCE_CONTAINER, ITEM_NAME);
+        ThrowHandler throwHandler = throwHandlerFactory.create(spec, itemPresenter, RESOURCE_CONTAINER, ITEM_NAME);
 
         assertThat(throwHandler).isNotNull();
     }

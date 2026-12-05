@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.item.gun;
 
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
@@ -9,8 +9,8 @@ import nl.matsgemmeke.battlegrounds.item.scope.ScopeUser;
 import nl.matsgemmeke.battlegrounds.item.shoot.ShootHandler;
 import nl.matsgemmeke.battlegrounds.item.shoot.ShotPerformer;
 import nl.matsgemmeke.battlegrounds.util.Procedure;
-import org.bukkit.*;
 import org.bukkit.inventory.ItemStack;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -130,39 +130,42 @@ class DefaultGunTest {
     }
 
     @Test
-    void isMatchingReturnsTrueWhenItemTemplateMatchesWithGivenItemStack() {
-        ItemStack other = new ItemStack(Material.IRON_HOE);
+    @DisplayName("isMatching returns false when item presenter is null")
+    void isMatching_itemPresenterNull() {
+        ItemStack other = mock(ItemStack.class);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.matchesTemplate(other)).thenReturn(true);
+        gun.setItemPresenter(null);
+        boolean matches = gun.isMatching(other);
 
-        gun.setItemTemplate(itemTemplate);
+        assertThat(matches).isFalse();
+    }
+
+    @Test
+    @DisplayName("isMatching returns false when item presenter does not match with given item stack")
+    void isMatching_itemPresenterNoMatch() {
+        ItemStack other = mock(ItemStack.class);
+
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.matches(other)).thenReturn(false);
+
+        gun.setItemPresenter(itemPresenter);
+        boolean matches = gun.isMatching(other);
+
+        assertThat(matches).isFalse();
+    }
+
+    @Test
+    @DisplayName("isMatching returns true when item presenter matches with given item stack")
+    void isMatching_successful() {
+        ItemStack other = mock(ItemStack.class);
+
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.matches(other)).thenReturn(true);
+
+        gun.setItemPresenter(itemPresenter);
         boolean matches = gun.isMatching(other);
 
         assertThat(matches).isTrue();
-    }
-
-    @Test
-    void isMatchingReturnsFalseWhenItemTemplateIsNull() {
-        ItemStack other = new ItemStack(Material.IRON_HOE);
-
-        gun.setItemTemplate(null);
-        boolean matches = gun.isMatching(other);
-
-        assertThat(matches).isFalse();
-    }
-
-    @Test
-    public void isMatchingReturnsFalseWhenTemplateDoesNotMatchWithGivenItemStack() {
-        ItemStack other = new ItemStack(Material.IRON_HOE);
-
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.matchesTemplate(other)).thenReturn(false);
-
-        gun.setItemTemplate(itemTemplate);
-        boolean matches = gun.isMatching(other);
-
-        assertThat(matches).isFalse();
     }
 
     @Test
@@ -281,15 +284,15 @@ class DefaultGunTest {
     void reloadActivatesReloadSystemWithGivenPerformerAndUpdatesItem() {
         ResourceContainer resourceContainer = new ResourceContainer(30, 30, 90, 300);
         GunUser user = mock(GunUser.class);
-        ItemStack itemStack = new ItemStack(Material.IRON_HOE);
+        ItemStack itemStack = mock(ItemStack.class);
         ReloadSystem reloadSystem = mock(ReloadSystem.class);
         ReloadPerformer performer = mock(ReloadPerformer.class);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack(any())).thenReturn(itemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         gun.setUser(user);
-        gun.setItemTemplate(itemTemplate);
+        gun.setItemPresenter(itemPresenter);
         gun.setName("test");
         gun.setReloadSystem(reloadSystem);
         gun.setResourceContainer(resourceContainer);

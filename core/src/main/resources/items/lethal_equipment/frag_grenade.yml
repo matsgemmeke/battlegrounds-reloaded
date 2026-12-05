@@ -55,7 +55,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Frag Grenade'
     damage: 1
     item-flags:
       - HIDE_ATTRIBUTES

@@ -4,22 +4,23 @@ import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentSpec;
 import nl.matsgemmeke.battlegrounds.configuration.spec.SpecDeserializer;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.component.item.EquipmentRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployment;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentFactory;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentProperties;
 import nl.matsgemmeke.battlegrounds.item.deploy.activator.DefaultActivator;
 import nl.matsgemmeke.battlegrounds.item.deploy.state.DeploymentState;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffect;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectFactory;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.EquipmentControllerFactory;
 import nl.matsgemmeke.battlegrounds.item.mapper.particle.ParticleEffectMapper;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.trigger.TriggerExecutor;
 import nl.matsgemmeke.battlegrounds.item.trigger.TriggerExecutorFactory;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import nl.matsgemmeke.battlegrounds.sound.SoundService;
-import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -36,7 +37,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class EquipmentFactoryTest {
 
-    private static final ItemStack ITEM_STACK_DISPLAY = new ItemStack(Material.STICK);
     private static final SoundSequence MANUAL_ACTIVATION_SOUND_SEQUENCE = new SoundSequence(null, null);
 
     @Mock
@@ -47,6 +47,8 @@ class EquipmentFactoryTest {
     private EquipmentRegistry equipmentRegistry;
     @Mock
     private ItemEffectFactory itemEffectFactory;
+    @Mock
+    private ItemPresenterFactory itemPresenterFactory;
     @Mock
     private ItemTemplateFactory itemTemplateFactory;
     @Spy
@@ -66,13 +68,16 @@ class EquipmentFactoryTest {
         Deployment deployment = mock(Deployment.class);
         ItemEffect itemEffect = mock(ItemEffect.class);
         TriggerExecutor triggerExecutor = mock(TriggerExecutor.class);
-
         ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.createItemStack(any())).thenReturn(ITEM_STACK_DISPLAY);
+        ItemStack itemStack = mock(ItemStack.class);
+
+        ItemPresenter displayItemPresenter = mock(ItemPresenter.class);
+        when(displayItemPresenter.update()).thenReturn(itemStack);
 
         when(deploymentFactory.create(eq("Frag Grenade"), any(DeploymentProperties.class), any(DeploymentState.class), eq(itemEffect))).thenReturn(deployment);
         when(itemEffectFactory.create(spec.effect)).thenReturn(itemEffect);
         when(itemTemplateFactory.create(spec.items.displayItem)).thenReturn(displayItemTemplate);
+        when(itemPresenterFactory.create(displayItemTemplate)).thenReturn(displayItemPresenter);
         when(triggerExecutorFactory.create(spec.deploy.triggers.get("scheduled"))).thenReturn(triggerExecutor);
 
         Equipment equipment = equipmentFactory.create(spec, gamePlayer);
@@ -92,7 +97,7 @@ class EquipmentFactoryTest {
 
         assertThat(equipment).isInstanceOf(DefaultEquipment.class);
         assertThat(equipment.getName()).isEqualTo("Frag Grenade");
-        assertThat(equipment.getItemStack()).isEqualTo(ITEM_STACK_DISPLAY);
+        assertThat(equipment.getItemStack()).isEqualTo(itemStack);
 
         verify(equipmentRegistry).register(equipment, gamePlayer);
         verify(controllerFactory).create(eq(spec), any(Equipment.class));
@@ -106,14 +111,16 @@ class EquipmentFactoryTest {
         Deployment deployment = mock(Deployment.class);
         ItemEffect itemEffect = mock(ItemEffect.class);
         ItemTemplate activatorItemTemplate = mock(ItemTemplate.class);
-
         ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.createItemStack(any())).thenReturn(ITEM_STACK_DISPLAY);
+        ItemPresenter activatorItemPresenter = mock(ItemPresenter.class);
+        ItemPresenter displayItemPresenter = mock(ItemPresenter.class);
 
         when(deploymentFactory.create(eq("C4"), any(DeploymentProperties.class), any(DeploymentState.class), eq(itemEffect))).thenReturn(deployment);
         when(itemEffectFactory.create(spec.effect)).thenReturn(itemEffect);
         when(itemTemplateFactory.create(spec.items.displayItem)).thenReturn(displayItemTemplate);
+        when(itemPresenterFactory.create(displayItemTemplate)).thenReturn(displayItemPresenter);
         when(itemTemplateFactory.create(spec.items.activatorItem)).thenReturn(activatorItemTemplate);
+        when(itemPresenterFactory.create(activatorItemTemplate)).thenReturn(activatorItemPresenter);
         when(soundService.getSoundSequence("equipment-manual-activation-1")).thenReturn(Optional.of(MANUAL_ACTIVATION_SOUND_SEQUENCE));
 
         Equipment equipment = equipmentFactory.create(spec);

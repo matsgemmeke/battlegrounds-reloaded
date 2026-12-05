@@ -35,7 +35,7 @@ effect:
 items:
   display-item:
     material: SHEARS
-    display-name: '&f%name%'
+    display-name: '<white><!italic>Tactical Insertion'
     damage: 11
     item-flags:
       - HIDE_ATTRIBUTES
@@ -52,5 +52,4 @@ items:
     unbreakable: true
   throw-item:
     material: SHEARS
-    display-name: '&f%name%'
     damage: 11

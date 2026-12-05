@@ -6,10 +6,10 @@ import nl.matsgemmeke.battlegrounds.configuration.item.projectile.ProjectileSpec
 import nl.matsgemmeke.battlegrounds.configuration.item.recoil.RecoilSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.FullyAutomaticModeSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.SingleProjectileSpreadPatternSpec;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.recoil.Recoil;
 import nl.matsgemmeke.battlegrounds.item.recoil.RecoilFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.FireMode;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.FireModeFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.ShotObserver;
@@ -48,7 +48,7 @@ class ShootHandlerFactoryTest {
     @DisplayName("create returns ShootHandler instance without recoil")
     void create_withoutRecoil() {
         FireMode fireMode = mock(FireMode.class);
-        ItemRepresentation itemRepresentation = mock(ItemRepresentation.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
         ProjectileLauncher projectileLauncher = mock(ProjectileLauncher.class);
         SpreadPattern spreadPattern = mock(SpreadPattern.class);
         ShootingSpec shootingSpec = this.createShootingSpec();
@@ -57,7 +57,7 @@ class ShootHandlerFactoryTest {
         when(projectileLauncherFactory.create(shootingSpec.projectile)).thenReturn(projectileLauncher);
         when(spreadPatternFactory.create(shootingSpec.spreadPattern)).thenReturn(spreadPattern);
 
-        shootHandlerFactory.create(shootingSpec, RESOURCE_CONTAINER, itemRepresentation, ITEM_NAME);
+        shootHandlerFactory.create(shootingSpec, RESOURCE_CONTAINER, itemPresenter, ITEM_NAME);
 
         verify(fireMode).addShotObserver(any(ShotObserver.class));
     }
@@ -66,7 +66,7 @@ class ShootHandlerFactoryTest {
     @DisplayName("create returns ShootHandler instance with recoil")
     void create_withRecoil() {
         FireMode fireMode = mock(FireMode.class);
-        ItemRepresentation itemRepresentation = mock(ItemRepresentation.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
         ProjectileLauncher projectileLauncher = mock(ProjectileLauncher.class);
         Recoil recoil = mock(Recoil.class);
         SpreadPattern spreadPattern = mock(SpreadPattern.class);
@@ -85,7 +85,7 @@ class ShootHandlerFactoryTest {
         when(spreadPatternFactory.create(shootingSpec.spreadPattern)).thenReturn(spreadPattern);
 
         ShootHandlerFactory shootHandlerFactory = new ShootHandlerFactory(fireModeFactory, projectileLauncherFactory, recoilFactory, spreadPatternFactory);
-        shootHandlerFactory.create(shootingSpec, RESOURCE_CONTAINER, itemRepresentation, ITEM_NAME);
+        shootHandlerFactory.create(shootingSpec, RESOURCE_CONTAINER, itemPresenter, ITEM_NAME);
 
         verify(fireMode).addShotObserver(any(ShotObserver.class));
     }

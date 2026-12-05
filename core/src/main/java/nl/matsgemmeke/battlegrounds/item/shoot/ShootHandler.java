@@ -1,9 +1,8 @@
 package nl.matsgemmeke.battlegrounds.item.shoot;
 
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.recoil.Recoil;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
-import nl.matsgemmeke.battlegrounds.item.representation.Placeholder;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.FireMode;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.LaunchContext;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
@@ -19,7 +18,7 @@ import java.util.function.Supplier;
 public class ShootHandler {
 
     private final FireMode fireMode;
-    private final ItemRepresentation itemRepresentation;
+    private final ItemPresenter itemPresenter;
     private final ProjectileLauncher projectileLauncher;
     @Nullable
     private final Recoil recoil;
@@ -33,7 +32,7 @@ public class ShootHandler {
             ProjectileLauncher projectileLauncher,
             SpreadPattern spreadPattern,
             ResourceContainer resourceContainer,
-            ItemRepresentation itemRepresentation,
+            ItemPresenter itemPresenter,
             String itemName,
             @Nullable Recoil recoil
     ) {
@@ -41,7 +40,7 @@ public class ShootHandler {
         this.projectileLauncher = projectileLauncher;
         this.spreadPattern = spreadPattern;
         this.resourceContainer = resourceContainer;
-        this.itemRepresentation = itemRepresentation;
+        this.itemPresenter = itemPresenter;
         this.itemName = itemName;
         this.recoil = recoil;
     }
@@ -58,9 +57,9 @@ public class ShootHandler {
         }
 
         resourceContainer.setLoadedAmount(loadedAmount - 1);
-        itemRepresentation.setPlaceholder(Placeholder.MAGAZINE_AMMO, String.valueOf(resourceContainer.getLoadedAmount()));
-        // TODO: Remove this once reloading uses the ItemRepresentation
-        itemRepresentation.setPlaceholder(Placeholder.RESERVE_AMMO, String.valueOf(resourceContainer.getReserveAmount()));
+        itemPresenter.setPlaceholderValue("magazine-ammo", String.valueOf(resourceContainer.getLoadedAmount()));
+        // TODO: Remove this once reloading uses the ItemPresenter
+        itemPresenter.setPlaceholderValue("reserve-ammo", String.valueOf(resourceContainer.getReserveAmount()));
 
         Location shootingDirection = performer.getShootingDirection();
         World world = shootingDirection.getWorld();
@@ -77,7 +76,7 @@ public class ShootHandler {
             recoil.produceRecoil(performer, shootingDirection);
         }
 
-        ItemStack itemStack = itemRepresentation.update();
+        ItemStack itemStack = itemPresenter.update();
         performer.setHeldItem(itemStack);
     }
 

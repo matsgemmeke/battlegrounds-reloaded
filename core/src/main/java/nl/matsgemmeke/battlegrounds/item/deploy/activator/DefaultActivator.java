@@ -1,10 +1,9 @@
 package nl.matsgemmeke.battlegrounds.item.deploy.activator;
 
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class DefaultActivator implements Activator {
 
@@ -13,11 +12,10 @@ public class DefaultActivator implements Activator {
     private Deployer currentDeployer;
     @Nullable
     private ItemStack heldItemStack;
-    @NotNull
-    private ItemTemplate itemTemplate;
+    private final ItemPresenter itemPresenter;
 
-    public DefaultActivator(@NotNull ItemTemplate itemTemplate) {
-        this.itemTemplate = itemTemplate;
+    public DefaultActivator(ItemPresenter itemPresenter) {
+        this.itemPresenter = itemPresenter;
         this.ready = false;
     }
 
@@ -25,17 +23,17 @@ public class DefaultActivator implements Activator {
         return ready;
     }
 
-    public boolean isMatching(@NotNull ItemStack itemStack) {
-        return itemTemplate.matchesTemplate(itemStack);
+    public boolean isMatching(ItemStack itemStack) {
+        return itemPresenter.matches(itemStack);
     }
 
-    public void prepare(@NotNull Deployer deployer) {
+    public void prepare(Deployer deployer) {
         // Do not prepare the activator again if already performed
         if (currentDeployer != null || heldItemStack != null) {
             return;
         }
 
-        ItemStack itemStack = itemTemplate.createItemStack();
+        ItemStack itemStack = itemPresenter.update();
         deployer.setHeldItem(itemStack);
 
         currentDeployer = deployer;

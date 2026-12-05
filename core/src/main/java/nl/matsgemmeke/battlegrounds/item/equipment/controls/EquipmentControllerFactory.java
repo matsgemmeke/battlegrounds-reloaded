@@ -11,12 +11,15 @@ import nl.matsgemmeke.battlegrounds.configuration.item.equipment.deploy.DropProp
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.ProjectileEffectSpec;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.game.component.controls.ItemControllerRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.controls.Action;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBinding;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBindingMapper;
 import nl.matsgemmeke.battlegrounds.item.controls.ItemController;
 import nl.matsgemmeke.battlegrounds.item.deploy.action.*;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.equipment.Equipment;
 import nl.matsgemmeke.battlegrounds.item.equipment.EquipmentUser;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.activate.ActivateFunction;
@@ -25,7 +28,6 @@ import nl.matsgemmeke.battlegrounds.item.equipment.controls.place.PlaceFunction;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.throwing.ThrowFunction;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.ProjectileEffect;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.ProjectileEffectFactory;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import nl.matsgemmeke.battlegrounds.sound.SoundService;
 import org.bukkit.Material;
@@ -40,6 +42,7 @@ public class EquipmentControllerFactory {
 
     private final ActionBindingMapper actionBindingMapper;
     private final ItemControllerRegistry itemControllerRegistry;
+    private final ItemPresenterFactory itemPresenterFactory;
     private final ItemTemplateFactory itemTemplateFactory;
     private final ProjectileEffectFactory projectileEffectFactory;
     private final Provider<DropDeploymentAction> dropDeploymentActionProvider;
@@ -53,6 +56,7 @@ public class EquipmentControllerFactory {
     public EquipmentControllerFactory(
             ActionBindingMapper actionBindingMapper,
             ItemControllerRegistry itemControllerRegistry,
+            ItemPresenterFactory itemPresenterFactory,
             ItemTemplateFactory itemTemplateFactory,
             ProjectileEffectFactory projectileEffectFactory,
             Provider<DropDeploymentAction> dropDeploymentActionProvider,
@@ -64,6 +68,7 @@ public class EquipmentControllerFactory {
     ) {
         this.actionBindingMapper = actionBindingMapper;
         this.itemControllerRegistry = itemControllerRegistry;
+        this.itemPresenterFactory = itemPresenterFactory;
         this.itemTemplateFactory = itemTemplateFactory;
         this.projectileEffectFactory = projectileEffectFactory;
         this.dropDeploymentActionProvider = dropDeploymentActionProvider;
@@ -92,6 +97,7 @@ public class EquipmentControllerFactory {
 
             Action throwAction = Action.valueOf(throwSpec.action);
             ItemTemplate itemTemplate = itemTemplateFactory.create(spec.items.throwItem);
+            ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
             String soundSequenceId = spec.deploy.throwing.soundSequence;
             SoundSequence soundSequence = soundService.getSoundSequence(soundSequenceId)
@@ -108,7 +114,7 @@ public class EquipmentControllerFactory {
                 projectileEffects.add(projectileEffectFactory.create(projectileEffectSpec));
             }
 
-            ThrowDeploymentProperties properties = new ThrowDeploymentProperties(itemTemplate, soundSequence, projectileEffects, resistances, health, velocity, cooldown);
+            ThrowDeploymentProperties properties = new ThrowDeploymentProperties(itemPresenter, soundSequence, projectileEffects, resistances, health, velocity, cooldown);
 
             ThrowDeploymentAction deploymentAction = throwDeploymentActionProvider.get();
             deploymentAction.configureProperties(properties);
@@ -179,12 +185,13 @@ public class EquipmentControllerFactory {
             Action dropAction = Action.valueOf(dropSpec.action);
 
             ItemTemplate itemTemplate = itemTemplateFactory.create(spec.items.dropItem);
+            ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
             Map<DamageType, Double> resistances = this.getResistances(spec.deploy.resistances);
             double health = spec.deploy.health;
             double velocity = spec.deploy.dropping.velocity;
             long cooldown = spec.deploy.dropping.cooldown;
 
-            DropDeploymentProperties properties = new DropDeploymentProperties(itemTemplate, resistances, health, velocity, cooldown);
+            DropDeploymentProperties properties = new DropDeploymentProperties(itemPresenter, resistances, health, velocity, cooldown);
 
             DropDeploymentAction deploymentAction = dropDeploymentActionProvider.get();
             deploymentAction.configureProperties(properties);

@@ -41,28 +41,24 @@ public class BattlegroundsCommand extends BaseCommand {
     @Default
     @HelpCommand
     public void onDefault(CommandSender sender) {
-        sender.sendMessage(translator.translate(TranslationKey.BATTLEGROUNDS_HELP_MENU_HEADER.getPath()).getText());
+        translator.translateMessage(TranslationKey.BATTLEGROUNDS_HELP_MENU_HEADER.getPath()).ifPresent(message -> message.send(sender));
 
-        if (sender instanceof Player player) {
-            helpMenu.sendHelpMenuAsJsonMessages(player, commandInfoList);
-        } else {
-            helpMenu.sendHelpMenuAsNormalMessages(sender, commandInfoList);
-        }
+        helpMenu.send(sender, commandInfoList);
 
-        sender.sendMessage(translator.translate(TranslationKey.BATTLEGROUNDS_HELP_MENU_FOOTER.getPath()).getText());
+        translator.translateMessage(TranslationKey.BATTLEGROUNDS_HELP_MENU_FOOTER.getPath()).ifPresent(message -> message.send(sender));
     }
 
     @CatchUnknown
     public void onCatchUnknown(CommandSender sender) {
-        sender.sendMessage(translator.translate(TranslationKey.UNKNOWN_COMMAND.getPath()).getText());
+        translator.translateMessage(TranslationKey.UNKNOWN_COMMAND.getPath()).ifPresent(message -> message.send(sender));
     }
 
     @CommandCompletion("<weapon>")
     @CommandPermission("battlegrounds.giveweapon")
     @Conditions("freeplay-mode-presence")
     @Subcommand("giveweapon")
-    public void onGiveWeapon(Player player, String[] args) {
-        giveWeaponCommandExecutor.execute(player, args);
+    public void onGiveWeapon(Player player, @Conditions("existent-weapon") String weapon) {
+        giveWeaponCommandExecutor.execute(player, weapon);
     }
 
     @CommandPermission("battlegrounds.reload")

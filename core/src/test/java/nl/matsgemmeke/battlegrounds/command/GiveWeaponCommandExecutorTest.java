@@ -6,11 +6,8 @@ import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.*;
 import nl.matsgemmeke.battlegrounds.game.component.entity.PlayerRegistry;
 import nl.matsgemmeke.battlegrounds.game.component.item.ItemCreator;
-import nl.matsgemmeke.battlegrounds.i18n.TextTemplate;
-import nl.matsgemmeke.battlegrounds.i18n.TranslationKey;
-import nl.matsgemmeke.battlegrounds.i18n.Translator;
+import nl.matsgemmeke.battlegrounds.i18n.*;
 import nl.matsgemmeke.battlegrounds.item.*;
-import nl.matsgemmeke.battlegrounds.item.registry.ItemSpecRegistry;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -18,12 +15,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.Optional;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
@@ -31,15 +30,13 @@ import static org.mockito.Mockito.*;
 class GiveWeaponCommandExecutorTest {
 
     private static final GameKey GAME_KEY = GameKey.ofFreeplay();
-    private static final String[] ARGS = { "test", "weapon" };
+    private static final String WEAPON_NAME = "test weapon";
     private static final UUID UNIQUE_ID = UUID.randomUUID();
 
     @Mock
     private GameContextProvider gameContextProvider;
     @Mock
     private GameScope gameScope;
-    @Mock
-    private ItemSpecRegistry itemSpecRegistry;
     @Mock
     private Player player;
     @Mock
@@ -53,7 +50,7 @@ class GiveWeaponCommandExecutorTest {
 
     @BeforeEach
     void setUp() {
-        commandExecutor = new GiveWeaponCommandExecutor(gameContextProvider, gameScope, itemSpecRegistry, translator, itemCreatorProvider, playerRegistryProvider);
+        commandExecutor = new GiveWeaponCommandExecutor(gameContextProvider, gameScope, translator, itemCreatorProvider, playerRegistryProvider);
     }
 
     @Test
@@ -61,24 +58,9 @@ class GiveWeaponCommandExecutorTest {
     void execute_freeplayGameKeyNotRegistered() {
         when(gameContextProvider.getGameContext(GAME_KEY)).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> commandExecutor.execute(player, ARGS))
+        assertThatThrownBy(() -> commandExecutor.execute(player, WEAPON_NAME))
                 .isInstanceOf(UnknownGameKeyException.class)
                 .hasMessage("No game context found game key FREEPLAY");
-    }
-
-    @Test
-    @DisplayName("execute sends error message to player when given args do not form a valid weapon name")
-    void execute_invalidWeaponName() {
-        GameContext gameContext = mock(GameContext.class);
-        String message = "message";
-
-        when(gameContextProvider.getGameContext(GAME_KEY)).thenReturn(Optional.of(gameContext));
-        when(itemSpecRegistry.exists("test weapon")).thenReturn(false);
-        when(translator.translate(TranslationKey.WEAPON_NOT_EXISTS.getPath())).thenReturn(new TextTemplate(message));
-
-        commandExecutor.execute(player, ARGS);
-
-        verify(player).sendMessage(message);
     }
 
     @Test
@@ -90,14 +72,13 @@ class GiveWeaponCommandExecutorTest {
         when(playerRegistry.findByUniqueId(UNIQUE_ID)).thenReturn(Optional.empty());
 
         when(gameContextProvider.getGameContext(GAME_KEY)).thenReturn(Optional.of(gameContext));
-        when(itemSpecRegistry.exists("test weapon")).thenReturn(true);
         when(playerRegistryProvider.get()).thenReturn(playerRegistry);
         when(player.getName()).thenReturn("TestPlayer");
         when(player.getUniqueId()).thenReturn(UNIQUE_ID);
 
         doAnswer(MockUtils.answerRunGameScopeRunnable()).when(gameScope).runInScope(eq(gameContext), any(Runnable.class));
 
-        assertThatThrownBy(() -> commandExecutor.execute(player, ARGS))
+        assertThatThrownBy(() -> commandExecutor.execute(player, WEAPON_NAME))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("Unable to find GamePlayer instance for player TestPlayer despite being registered");
     }
@@ -105,10 +86,10 @@ class GiveWeaponCommandExecutorTest {
     @Test
     @DisplayName("execute gives assigned weapon to player")
     void execute_givesWeaponToPlayer() {
-        String message = "weapon given: %bg_weapon%";
         GameContext gameContext = mock(GameContext.class);
         GamePlayer gamePlayer = mock(GamePlayer.class);
         ItemStack itemStack = mock(ItemStack.class);
+        Message weaponGivenMessage = mock(Message.class);
 
         PlayerInventory inventory = mock(PlayerInventory.class);
         when(player.getInventory()).thenReturn(inventory);
@@ -118,23 +99,30 @@ class GiveWeaponCommandExecutorTest {
 
         Weapon weapon = mock(Weapon.class);
         when(weapon.getItemStack()).thenReturn(itemStack);
-        when(weapon.getName()).thenReturn("test");
+        when(weapon.getName()).thenReturn(WEAPON_NAME);
 
         ItemCreator itemCreator = mock(ItemCreator.class);
-        when(itemCreator.createWeapon(gamePlayer, "test weapon")).thenReturn(weapon);
+        when(itemCreator.createWeapon(gamePlayer, WEAPON_NAME)).thenReturn(weapon);
 
         when(gameContextProvider.getGameContext(GAME_KEY)).thenReturn(Optional.of(gameContext));
         when(itemCreatorProvider.get()).thenReturn(itemCreator);
-        when(itemSpecRegistry.exists("test weapon")).thenReturn(true);
         when(player.getUniqueId()).thenReturn(UNIQUE_ID);
         when(playerRegistryProvider.get()).thenReturn(playerRegistry);
-        when(translator.translate(TranslationKey.WEAPON_GIVEN.getPath())).thenReturn(new TextTemplate(message));
+        when(translator.translateMessage(eq(TranslationKey.WEAPON_GIVEN.getPath()), any(Replacement[].class))).thenReturn(Optional.of(weaponGivenMessage));
 
         doAnswer(MockUtils.answerRunGameScopeRunnable()).when(gameScope).runInScope(eq(gameContext), any(Runnable.class));
 
-        commandExecutor.execute(player, ARGS);
+        commandExecutor.execute(player, WEAPON_NAME);
+
+        ArgumentCaptor<Replacement[]> replacementsCaptor = ArgumentCaptor.forClass(Replacement[].class);
+        verify(translator).translateMessage(eq(TranslationKey.WEAPON_GIVEN.getPath()), replacementsCaptor.capture());
+
+        assertThat(replacementsCaptor.getValue()).satisfiesExactly(replacement -> {
+            assertThat(replacement.key()).isEqualTo("weapon");
+            assertThat(replacement.value()).isEqualTo(WEAPON_NAME);
+        });
 
         verify(inventory).addItem(itemStack);
-        verify(player).sendMessage("weapon given: test");
+        verify(weaponGivenMessage).send(player);
     }
 }

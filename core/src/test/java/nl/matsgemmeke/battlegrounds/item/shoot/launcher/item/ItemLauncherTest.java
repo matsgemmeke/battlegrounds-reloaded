@@ -2,8 +2,8 @@ package nl.matsgemmeke.battlegrounds.item.shoot.launcher.item;
 
 import nl.matsgemmeke.battlegrounds.MockUtils;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageSource;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.actor.ItemActor;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffect;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectContext;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.CollisionResultAdapter;
@@ -18,7 +18,6 @@ import nl.matsgemmeke.battlegrounds.sound.SoundEmitter;
 import nl.matsgemmeke.battlegrounds.sound.SoundPlayback;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Item;
 import org.bukkit.inventory.ItemStack;
@@ -42,7 +41,6 @@ class ItemLauncherTest {
     private static final SoundSequence SOUND_SEQUENCE = new SoundSequence(null, null);
     private static final double VELOCITY = 2.0;
     private static final int PICKUP_DELAY = 100;
-    private static final ItemStack ITEM_STACK = new ItemStack(Material.STICK);
 
     private static final String ITEM_NAME = "Test Item";
     private static final Location LAUNCH_DIRECTION = new Location(null, 1, 1, 1);
@@ -63,15 +61,16 @@ class ItemLauncherTest {
     void cancel() {
         Location direction = new Location(null, 0, 0, 0, 100.0f, 0);
         Item item = mock(Item.class);
+        ItemStack itemStack = mock(ItemStack.class);
         SoundPlayback soundPlayback = mock(SoundPlayback.class);
 
         World world = mock(World.class);
-        when(world.dropItem(direction, ITEM_STACK)).thenReturn(item);
+        when(world.dropItem(direction, itemStack)).thenReturn(item);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack()).thenReturn(ITEM_STACK);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
-        ItemLaunchProperties properties = new ItemLaunchProperties(itemTemplate, SOUND_SEQUENCE, VELOCITY, PICKUP_DELAY);
+        ItemLaunchProperties properties = new ItemLaunchProperties(itemPresenter, SOUND_SEQUENCE, VELOCITY, PICKUP_DELAY);
         LaunchContext launchContext = new LaunchContext(ITEM_NAME, damageSource, projectileSource, direction, () -> LAUNCH_DIRECTION, world);
 
         when(soundEmitter.playSoundSequence(eq(SOUND_SEQUENCE), Mockito.<Supplier<Location>>argThat(supplier -> supplier.get() == LAUNCH_DIRECTION))).thenReturn(soundPlayback);
@@ -87,14 +86,15 @@ class ItemLauncherTest {
     @DisplayName("launch drops item and starts triggers that actives the item effect")
     void launch() {
         Item item = mock(Item.class);
+        ItemStack itemStack = mock(ItemStack.class);
         Location direction = new Location(null, 0, 0, 0, 100.0f, 0);
         DamageTargetTriggerResult triggerResult = mock(DamageTargetTriggerResult.class);
 
-        ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack()).thenReturn(ITEM_STACK);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         World world = mock(World.class);
-        when(world.dropItem(direction, ITEM_STACK)).thenReturn(item);
+        when(world.dropItem(direction, itemStack)).thenReturn(item);
 
         TriggerRun triggerRun = mock(TriggerRun.class);
         doAnswer(MockUtils.answerNotifyTriggerObserver(triggerResult)).when(triggerRun).addObserver(any(TriggerObserver.class));
@@ -102,7 +102,7 @@ class ItemLauncherTest {
         TriggerExecutor triggerExecutor = mock(TriggerExecutor.class);
         when(triggerExecutor.createTriggerRun(any(TriggerContext.class))).thenReturn(triggerRun);
 
-        ItemLaunchProperties properties = new ItemLaunchProperties(itemTemplate, SOUND_SEQUENCE, VELOCITY, PICKUP_DELAY);
+        ItemLaunchProperties properties = new ItemLaunchProperties(itemPresenter, SOUND_SEQUENCE, VELOCITY, PICKUP_DELAY);
         LaunchContext launchContext = new LaunchContext(ITEM_NAME, damageSource, projectileSource, direction, () -> LAUNCH_DIRECTION, world);
 
         ItemLauncher itemLauncher = new ItemLauncher(collisionResultAdapter, soundEmitter, itemEffect, properties);

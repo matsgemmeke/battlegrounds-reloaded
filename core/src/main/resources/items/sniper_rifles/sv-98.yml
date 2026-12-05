@@ -36,7 +36,7 @@ ammo:
   max-magazine-amount: 8
 item:
   material: IRON_HOE
-  display-name: '&f%name% %magazine_ammo%/%reserve_ammo%'
+  display-name: '<white><!italic>SV-98 <magazine-ammo>/<reserve-ammo>'
   damage: 32
   item-flags:
     - HIDE_ATTRIBUTES

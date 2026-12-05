@@ -5,10 +5,7 @@ import nl.matsgemmeke.battlegrounds.arena.ArenaRegistry;
 import nl.matsgemmeke.battlegrounds.arena.configuration.setup.ArenaSetupConfiguration;
 import nl.matsgemmeke.battlegrounds.arena.configuration.setup.ArenaSetupConfigurationProvider;
 import nl.matsgemmeke.battlegrounds.configuration.model.LocationData;
-import nl.matsgemmeke.battlegrounds.fixture.LanguageFixture;
-import nl.matsgemmeke.battlegrounds.i18n.TextTemplate;
-import nl.matsgemmeke.battlegrounds.i18n.TranslationKey;
-import nl.matsgemmeke.battlegrounds.i18n.Translator;
+import nl.matsgemmeke.battlegrounds.i18n.*;
 import nl.matsgemmeke.battlegrounds.util.world.LocationMapper;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -32,9 +29,6 @@ import static org.mockito.Mockito.*;
 class SetLobbyCommandExecutorTest {
 
     private static final int ARENA_ID = 1;
-    private static final String LOBBY_SET_FAILED_TEXT = LanguageFixture.getTranslation(TranslationKey.LOBBY_SET_FAILED.getPath());
-    private static final String LOBBY_SET_SUCCESSFUL_TEXT = LanguageFixture.getTranslation(TranslationKey.LOBBY_SET_SUCCESSFUL.getPath());
-
     private static final String PLAYER_NAME = "TestPlayer";
     private static final String PLAYER_LOCATION_WORLD = "world";
     private static final double PLAYER_LOCATION_X = 1.1;
@@ -59,18 +53,22 @@ class SetLobbyCommandExecutorTest {
     private SetLobbyCommandExecutor commandExecutor;
     @Captor
     private ArgumentCaptor<Location> locationCaptor;
+    @Captor
+    private ArgumentCaptor<Replacement[]> replacementCaptor;
 
     @Test
     @DisplayName("execute logs warning message when the validated arena id is somehow not registered")
     void execute_invalidArenaId() {
+        Message lobbySetFailedMessage = mock(Message.class);
+
         when(arenaRegistry.getArena(ARENA_ID)).thenReturn(Optional.empty());
         when(player.getName()).thenReturn(PLAYER_NAME);
-        when(translator.translate(TranslationKey.LOBBY_SET_FAILED.getPath())).thenReturn(new TextTemplate(LOBBY_SET_FAILED_TEXT));
+        when(translator.translateMessage(TranslationKey.LOBBY_SET_FAILED.getPath())).thenReturn(Optional.of(lobbySetFailedMessage));
 
         commandExecutor.execute(player, ARENA_ID);
 
         verify(logger).warning("Player TestPlayer attempted to set the lobby for arena 1, however no arena was found for this validated arena id");
-        verify(player).sendMessage(LOBBY_SET_FAILED_TEXT);
+        verify(lobbySetFailedMessage).send(player);
     }
 
     @Test
@@ -81,16 +79,18 @@ class SetLobbyCommandExecutorTest {
         World world = mock(World.class);
         Location playerLocation = new Location(world, PLAYER_LOCATION_X, PLAYER_LOCATION_Y, PLAYER_LOCATION_Z, PLAYER_LOCATION_YAW, PLAYER_LOCATION_PITCH);
         LocationData lobbyLocationData = new LocationData(PLAYER_LOCATION_WORLD, PLAYER_LOCATION_X, PLAYER_LOCATION_Y, PLAYER_LOCATION_Z, PLAYER_LOCATION_YAW, PLAYER_LOCATION_PITCH);
+        Message lobbySetSuccessfulMessage = mock(Message.class);
 
         when(arenaRegistry.getArena(ARENA_ID)).thenReturn(Optional.of(arena));
         when(player.getLocation()).thenReturn(playerLocation);
         when(locationMapper.toLocationData(any(Location.class))).thenReturn(lobbyLocationData);
         when(arenaSetupConfigurationProvider.get(ARENA_ID)).thenReturn(setupConfiguration);
-        when(translator.translate(TranslationKey.LOBBY_SET_SUCCESSFUL.getPath())).thenReturn(new TextTemplate(LOBBY_SET_SUCCESSFUL_TEXT));
+        when(translator.translateMessage(eq(TranslationKey.LOBBY_SET_SUCCESSFUL.getPath()), any(Replacement[].class))).thenReturn(Optional.of(lobbySetSuccessfulMessage));
 
         commandExecutor.execute(player, ARENA_ID);
 
         verify(arena).setLobbyLocation(locationCaptor.capture());
+        verify(translator).translateMessage(eq(TranslationKey.LOBBY_SET_SUCCESSFUL.getPath()), replacementCaptor.capture());
 
         assertThat(locationCaptor.getValue()).satisfies(location -> {
             assertThat(location.getWorld()).isEqualTo(world);
@@ -101,7 +101,12 @@ class SetLobbyCommandExecutorTest {
             assertThat(location.getPitch()).isEqualTo(PLAYER_LOCATION_PITCH);
         });
 
+        assertThat(replacementCaptor.getValue()).satisfiesExactly(replacement -> {
+            assertThat(replacement.key()).isEqualTo("arena-id");
+            assertThat(replacement.value()).isEqualTo("1");
+        });
+
         verify(setupConfiguration).setLobby(lobbyLocationData);
-        verify(player).sendMessage("&6You have set the waiting lobby of arena &f1&6 to your current location.");
+        verify(lobbySetSuccessfulMessage).send(player);
     }
 }

@@ -11,7 +11,7 @@ damage:
   melee-damage: 75.0
 item:
   material: IRON_SWORD
-  display-name: '&f%name%'
+  display-name: '<white><!italic>Combat Knife'
   damage: 1
   item-flags:
     - HIDE_ATTRIBUTES

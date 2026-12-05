@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.melee;
 
 import nl.matsgemmeke.battlegrounds.MockUtils;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
@@ -15,12 +15,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -35,8 +31,6 @@ class DefaultMeleeWeaponTest {
     private MeleeWeaponUser user;
     @Mock
     private ReloadSystem reloadSystem;
-    @Captor
-    private ArgumentCaptor<Map<String, Object>> templateValuesCaptor;
 
     private DefaultMeleeWeapon meleeWeapon;
 
@@ -73,13 +67,14 @@ class DefaultMeleeWeaponTest {
 
     @ParameterizedTest
     @CsvSource({ "true,true", "false,false" })
-    void isMatchingReturnsWhetherDisplayItemTemplateMatchesGivenItemStack(boolean matchesItemStack, boolean expectedResult) {
+    @DisplayName("isMatching returns whether item presenter matches given item stack")
+    void isMatching_matchesGivenItemStack(boolean matchesItemStack, boolean expectedResult) {
         ItemStack itemStack = new ItemStack(Material.IRON_SWORD);
 
-        ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.matchesTemplate(itemStack)).thenReturn(matchesItemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.matches(itemStack)).thenReturn(matchesItemStack);
 
-        meleeWeapon.setDisplayItemTemplate(displayItemTemplate);
+        meleeWeapon.setItemPresenter(itemPresenter);
         boolean matching = meleeWeapon.isMatching(itemStack);
 
         assertThat(matching).isEqualTo(expectedResult);
@@ -163,14 +158,16 @@ class DefaultMeleeWeaponTest {
     void reload_performsReload() {
         ItemStack itemStack = new ItemStack(Material.IRON_SWORD);
         ReloadPerformer performer = mock(ReloadPerformer.class);
+        ResourceContainer resourceContainer = new ResourceContainer(1, 0, 0, 1);
 
-        ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.createItemStack(any())).thenReturn(itemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         doAnswer(MockUtils.answerApplyReloadProcedure()).when(reloadSystem).performReload(eq(performer), any(Procedure.class));
 
-        meleeWeapon.setDisplayItemTemplate(displayItemTemplate);
+        meleeWeapon.setItemPresenter(itemPresenter);
         meleeWeapon.setReloadSystem(reloadSystem);
+        meleeWeapon.setResourceContainer(resourceContainer);
         meleeWeapon.reload(performer);
 
         verify(performer).setHeldItem(itemStack);
@@ -209,22 +206,17 @@ class DefaultMeleeWeaponTest {
         ItemStack itemStack = new ItemStack(Material.IRON_SWORD);
         ResourceContainer resourceContainer = new ResourceContainer(1, 1, 2, 2);
 
-        ItemTemplate displayItemTemplate = mock(ItemTemplate.class);
-        when(displayItemTemplate.createItemStack(any())).thenReturn(itemStack);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         meleeWeapon.setName(NAME);
-        meleeWeapon.setDisplayItemTemplate(displayItemTemplate);
+        meleeWeapon.setItemPresenter(itemPresenter);
         meleeWeapon.setResourceContainer(resourceContainer);
         boolean updated = meleeWeapon.update();
 
         assertThat(updated).isTrue();
 
-        verify(displayItemTemplate).createItemStack(templateValuesCaptor.capture());
-
-        assertThat(templateValuesCaptor.getValue()).isEqualTo(Map.of(
-                "name", NAME,
-                "loaded_amount", 1,
-                "reserve_amount", 2
-        ));
+        verify(itemPresenter).setPlaceholderValue("loaded-amount", "1");
+        verify(itemPresenter).setPlaceholderValue("reserve-amount", "2");
     }
 }

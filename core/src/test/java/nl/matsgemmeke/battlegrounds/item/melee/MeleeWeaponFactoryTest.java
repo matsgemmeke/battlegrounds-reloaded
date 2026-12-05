@@ -3,16 +3,16 @@ package nl.matsgemmeke.battlegrounds.item.melee;
 import nl.matsgemmeke.battlegrounds.configuration.item.melee.MeleeWeaponSpec;
 import nl.matsgemmeke.battlegrounds.configuration.spec.SpecDeserializer;
 import nl.matsgemmeke.battlegrounds.game.component.item.MeleeWeaponRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;
+import nl.matsgemmeke.battlegrounds.item.display.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.melee.controls.MeleeWeaponControllerFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemRepresentation;
-import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowHandler;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowHandlerFactory;
-import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -29,8 +29,8 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class MeleeWeaponFactoryTest {
 
-    private static final ItemStack ITEM_STACK = new ItemStack(Material.IRON_SWORD);
-
+    @Mock
+    private ItemPresenterFactory itemPresenterFactory;
     @Mock
     private ItemTemplateFactory itemTemplateFactory;
     @Mock
@@ -48,11 +48,14 @@ class MeleeWeaponFactoryTest {
     @DisplayName("create returns MeleeWeapon without assigned user")
     void create_withoutUser() {
         MeleeWeaponSpec spec = this.createMeleeWeaponSpec("combat_knife");
-
         ItemTemplate itemTemplate = mock(ItemTemplate.class);
-        when(itemTemplate.createItemStack(any())).thenReturn(ITEM_STACK);
+        ItemStack itemStack = mock(ItemStack.class);
+
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
+        when(itemPresenter.update()).thenReturn(itemStack);
 
         when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
 
         MeleeWeapon result = meleeWeaponFactory.create(spec);
 
@@ -60,7 +63,7 @@ class MeleeWeaponFactoryTest {
             assertThat(meleeWeapon.getName()).isEqualTo("Combat Knife");
             assertThat(meleeWeapon.getDescription()).isEqualTo("Standard issue military knife. Fast, quiet and deadly.");
             assertThat(meleeWeapon.getUser()).isEmpty();
-            assertThat(meleeWeapon.getItemStack()).isEqualTo(ITEM_STACK);
+            assertThat(meleeWeapon.getItemStack()).isEqualTo(itemStack);
             assertThat(meleeWeapon.getAttackDamage()).isEqualTo(75.0);
             assertThat(meleeWeapon.getReloadSystem()).isNull();
             assertThat(meleeWeapon.getResourceContainer()).satisfies(resourceContainer -> {
@@ -97,11 +100,15 @@ class MeleeWeaponFactoryTest {
     @DisplayName("create returns MeleeWeapon with reloading")
     void create_withReloading() {
         MeleeWeaponSpec spec = this.createMeleeWeaponSpec("ballistic_knife");
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
         ReloadSystem reloadSystem = mock(ReloadSystem.class);
         ThrowHandler throwHandler = mock(ThrowHandler.class);
 
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(reloadSystemFactory.create(eq(spec.reloading), any(ResourceContainer.class))).thenReturn(reloadSystem);
-        when(throwHandlerFactory.create(eq(spec.throwing), any(ItemRepresentation.class), any(ResourceContainer.class), eq("Ballistic Knife"))).thenReturn(throwHandler);
+        when(throwHandlerFactory.create(eq(spec.throwing), any(ItemPresenter.class), any(ResourceContainer.class), eq("Ballistic Knife"))).thenReturn(throwHandler);
 
         MeleeWeapon result = meleeWeaponFactory.create(spec);
 
@@ -120,9 +127,13 @@ class MeleeWeaponFactoryTest {
     @DisplayName("create returns MeleeWeapon with throwing")
     void create_withThrowing() {
         MeleeWeaponSpec spec = this.createMeleeWeaponSpec("tomahawk");
+        ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
         ThrowHandler throwHandler = mock(ThrowHandler.class);
 
-        when(throwHandlerFactory.create(eq(spec.throwing), any(ItemRepresentation.class), any(ResourceContainer.class), eq("Tomahawk"))).thenReturn(throwHandler);
+        when(itemTemplateFactory.create(spec.item)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
+        when(throwHandlerFactory.create(eq(spec.throwing), any(ItemPresenter.class), any(ResourceContainer.class), eq("Tomahawk"))).thenReturn(throwHandler);
 
         MeleeWeapon result = meleeWeaponFactory.create(spec);
 
