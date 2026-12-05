@@ -9,7 +9,6 @@ import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.component.item.EquipmentRegistry;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.data.ParticleEffect;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployment;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentFactory;
@@ -21,6 +20,9 @@ import nl.matsgemmeke.battlegrounds.item.effect.ItemEffect;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectFactory;
 import nl.matsgemmeke.battlegrounds.item.equipment.controls.EquipmentControllerFactory;
 import nl.matsgemmeke.battlegrounds.item.mapper.particle.ParticleEffectMapper;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.trigger.TriggerExecutor;
 import nl.matsgemmeke.battlegrounds.item.trigger.TriggerExecutorFactory;
@@ -33,6 +35,7 @@ public class EquipmentFactory {
     private final EquipmentControllerFactory controllerFactory;
     private final EquipmentRegistry equipmentRegistry;
     private final ItemEffectFactory itemEffectFactory;
+    private final ItemPresenterFactory itemPresenterFactory;
     private final ItemTemplateFactory itemTemplateFactory;
     private final ParticleEffectMapper particleEffectMapper;
     private final SoundService soundService;
@@ -44,6 +47,7 @@ public class EquipmentFactory {
             EquipmentControllerFactory controllerFactory,
             EquipmentRegistry equipmentRegistry,
             ItemEffectFactory itemEffectFactory,
+            ItemPresenterFactory itemPresenterFactory,
             ItemTemplateFactory itemTemplateFactory,
             ParticleEffectMapper particleEffectMapper,
             SoundService soundService,
@@ -53,6 +57,7 @@ public class EquipmentFactory {
         this.controllerFactory = controllerFactory;
         this.equipmentRegistry = equipmentRegistry;
         this.itemEffectFactory = itemEffectFactory;
+        this.itemPresenterFactory = itemPresenterFactory;
         this.itemTemplateFactory = itemTemplateFactory;
         this.particleEffectMapper = particleEffectMapper;
         this.soundService = soundService;
@@ -84,9 +89,10 @@ public class EquipmentFactory {
         equipment.setName(name);
         equipment.setDescription(description);
 
-        ItemTemplate displayItemTemplate = itemTemplateFactory.create(spec.items.displayItem);
+        ItemTemplate itemTemplate = itemTemplateFactory.createNew(spec.items.displayItem);
+        ItemPresenter itemPresenter = itemPresenterFactory.create(itemTemplate);
 
-        equipment.setDisplayItemTemplate(displayItemTemplate);
+        equipment.setItemPresenter(itemPresenter);
         equipment.update();
 
         Deployment deployment = this.createDeployment(spec.deploy, spec.effect, name);
@@ -95,9 +101,10 @@ public class EquipmentFactory {
         ItemSpec activatorItemSpec = spec.items.activatorItem;
 
         if (activatorItemSpec != null) {
-            ItemTemplate activatorItemTemplate = itemTemplateFactory.create(activatorItemSpec);
+            ItemTemplate activatorItemTemplate = itemTemplateFactory.createNew(activatorItemSpec);
+            ItemPresenter activatorItemPresenter = itemPresenterFactory.create(activatorItemTemplate);
 
-            DefaultActivator activator = new DefaultActivator(activatorItemTemplate);
+            DefaultActivator activator = new DefaultActivator(activatorItemPresenter);
             equipment.setActivator(activator);
 
             deployment.assignActivator(activator);

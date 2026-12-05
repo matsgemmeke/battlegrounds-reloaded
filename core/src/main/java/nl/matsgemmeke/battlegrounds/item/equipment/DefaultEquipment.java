@@ -1,19 +1,15 @@
 package nl.matsgemmeke.battlegrounds.item.equipment;
 
 import nl.matsgemmeke.battlegrounds.item.BaseWeapon;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployment;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentResult;
 import nl.matsgemmeke.battlegrounds.item.deploy.DestructionListener;
 import nl.matsgemmeke.battlegrounds.item.deploy.action.DeploymentAction;
 import nl.matsgemmeke.battlegrounds.item.deploy.activator.Activator;
-import nl.matsgemmeke.battlegrounds.item.projectile.ProjectileProperties;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
 import org.bukkit.inventory.ItemStack;
-import org.jetbrains.annotations.Nullable;
-
-import java.util.HashMap;
-import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 public class DefaultEquipment extends BaseWeapon implements Equipment {
 
@@ -23,9 +19,7 @@ public class DefaultEquipment extends BaseWeapon implements Equipment {
     @Nullable
     private EquipmentUser user;
     @Nullable
-    private ItemTemplate displayItemTemplate;
-    @Nullable
-    private ProjectileProperties projectileProperties;
+    private ItemPresenter itemPresenter;
 
     @Nullable
     public Activator getActivator() {
@@ -45,12 +39,12 @@ public class DefaultEquipment extends BaseWeapon implements Equipment {
     }
 
     @Nullable
-    public ItemTemplate getDisplayItemTemplate() {
-        return displayItemTemplate;
+    public ItemPresenter getItemPresenter() {
+        return itemPresenter;
     }
 
-    public void setDisplayItemTemplate(@Nullable ItemTemplate displayItemTemplate) {
-        this.displayItemTemplate = displayItemTemplate;
+    public void setItemPresenter(@Nullable ItemPresenter itemPresenter) {
+        this.itemPresenter = itemPresenter;
     }
 
     @Nullable
@@ -80,7 +74,7 @@ public class DefaultEquipment extends BaseWeapon implements Equipment {
     }
 
     public boolean isMatching(ItemStack itemStack) {
-        return displayItemTemplate != null && displayItemTemplate.matchesTemplate(itemStack)
+        return itemPresenter != null && itemPresenter.matches(itemStack)
                 || activator != null && activator.isMatching(itemStack);
     }
 
@@ -104,22 +98,11 @@ public class DefaultEquipment extends BaseWeapon implements Equipment {
     }
 
     public boolean update() {
-        if (displayItemTemplate == null) {
+        if (itemPresenter == null) {
             return false;
         }
 
-        Map<String, Object> values = this.getTemplateValues();
-        itemStack = displayItemTemplate.createItemStack(values);
+        itemStack = itemPresenter.update();
         return true;
-    }
-
-    private Map<String, Object> getTemplateValues() {
-        Map<String, Object> values = new HashMap<>();
-
-        if (name != null) {
-            values.put("name", name);
-        }
-
-        return values;
     }
 }
