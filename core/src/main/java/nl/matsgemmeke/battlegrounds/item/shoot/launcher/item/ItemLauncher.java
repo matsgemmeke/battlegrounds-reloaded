@@ -69,7 +69,7 @@ public class ItemLauncher implements ProjectileLauncher {
         Location dropLocation = context.direction();
         Supplier<Location> soundLocationSupplier = context.soundLocationSupplier();
 
-        ItemStack itemStack = properties.itemTemplate().createItemStack();
+        ItemStack itemStack = properties.itemPresenter().update();
         int pickupDelay = properties.pickupDelay();
         Vector velocity = context.direction().getDirection().multiply(properties.velocity());
 

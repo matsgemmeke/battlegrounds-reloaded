@@ -6,10 +6,12 @@ import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.*;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.BlockImpactTriggerSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
-import nl.matsgemmeke.battlegrounds.item.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffect;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectFactory;
 import nl.matsgemmeke.battlegrounds.item.mapper.particle.ParticleEffectMapper;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenter;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemPresenterFactory;
+import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplate;
 import nl.matsgemmeke.battlegrounds.item.representation.ItemTemplateFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncherFactory;
@@ -62,6 +64,8 @@ class ProjectileLauncherFactoryTest {
     private ItemEffectFactory itemEffectFactory;
     @Mock
     private ItemLauncherFactory itemLauncherFactory;
+    @Mock
+    private ItemPresenterFactory itemPresenterFactory;
     @Mock
     private ItemTemplateFactory itemTemplateFactory;
     @Spy
@@ -191,6 +195,7 @@ class ProjectileLauncherFactoryTest {
         ItemEffectSpec itemEffectSpec = mock(ItemEffectSpec.class);
         ItemLauncher itemLauncher = mock(ItemLauncher.class);
         ItemTemplate itemTemplate = mock(ItemTemplate.class);
+        ItemPresenter itemPresenter = mock(ItemPresenter.class);
         SoundSequence soundSequence = mock(SoundSequence.class);
         TriggerExecutor triggerExecutor = mock(TriggerExecutor.class);
         TriggerSpec triggerSpec = this.createTriggerSpec();
@@ -207,7 +212,8 @@ class ProjectileLauncherFactoryTest {
 
         when(itemEffectFactory.create(itemEffectSpec)).thenReturn(itemEffect);
         when(itemLauncherFactory.create(any(ItemLaunchProperties.class), eq(itemEffect))).thenReturn(itemLauncher);
-        when(itemTemplateFactory.create(itemSpec)).thenReturn(itemTemplate);
+        when(itemTemplateFactory.createNew(itemSpec)).thenReturn(itemTemplate);
+        when(itemPresenterFactory.create(itemTemplate)).thenReturn(itemPresenter);
         when(soundService.getSoundSequence(SOUND_SEQUENCE_ID)).thenReturn(Optional.of(soundSequence));
         when(triggerExecutorFactory.create(projectileSpec.triggers.get("impact"))).thenReturn(triggerExecutor);
 
@@ -217,7 +223,7 @@ class ProjectileLauncherFactoryTest {
         verify(itemLauncherFactory).create(propertiesCaptor.capture(), eq(itemEffect));
 
         assertThat(propertiesCaptor.getValue()).satisfies(properties -> {
-            assertThat(properties.itemTemplate()).isEqualTo(itemTemplate);
+            assertThat(properties.itemPresenter()).isEqualTo(itemPresenter);
             assertThat(properties.soundSequence()).isEqualTo(soundSequence);
             assertThat(properties.velocity()).isEqualTo(VELOCITY);
         });
