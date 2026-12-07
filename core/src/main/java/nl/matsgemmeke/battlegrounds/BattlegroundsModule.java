@@ -108,6 +108,7 @@ import nl.matsgemmeke.battlegrounds.item.shoot.launcher.hitscan.HitscanLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.hitscan.HitscanLauncherFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.item.ItemLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.item.ItemLauncherFactory;
+import nl.matsgemmeke.battlegrounds.reload.ReloadModule;
 import nl.matsgemmeke.battlegrounds.scheduling.Scheduler;
 import nl.matsgemmeke.battlegrounds.storage.state.equipment.EquipmentStateRepository;
 import nl.matsgemmeke.battlegrounds.storage.state.equipment.sqlite.SqliteEquipmentStateRepositoryProvider;
@@ -163,6 +164,7 @@ public class BattlegroundsModule implements Module {
     @Override
     public void configure(Binder binder) {
         binder.install(new I18nModule());
+        binder.install(new ReloadModule());
         binder.install(new UtilModule());
 
         // Instance bindings

@@ -27,8 +27,6 @@ class BattlegroundsCommandTest {
     @Mock
     private GiveWeaponCommandExecutor giveWeaponCommandExecutor;
     @Mock
-    private ReloadCommandExecutor reloadCommandExecutor;
-    @Mock
     private HelpMenu helpMenu;
     @Mock
     private Player player;
@@ -73,13 +71,5 @@ class BattlegroundsCommandTest {
         bgCommand.onGiveWeapon(player, WEAPON_NAME);
 
         verify(giveWeaponCommandExecutor).execute(player, WEAPON_NAME);
-    }
-
-    @Test
-    @DisplayName("onReload delegates to ReloadCommandExecutor")
-    void onReload() {
-        bgCommand.onReload(player);
-
-        verify(reloadCommandExecutor).execute(player);
     }
 }
