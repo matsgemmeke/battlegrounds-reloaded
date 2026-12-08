@@ -1,5 +1,6 @@
 package nl.matsgemmeke.battlegrounds.i18n.configuration;
 
+import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.configuration.ConfigurationFile;
 import nl.matsgemmeke.battlegrounds.configuration.Section;
 
@@ -7,15 +8,18 @@ import java.util.Optional;
 
 public class LanguageConfiguration {
 
-    private final ConfigurationFile mainConfigurationFile;
-    private final ConfigurationFile fallbackConfigurationFile;
+    private final LanguageFileLoader languageFileLoader;
+    private LanguageFiles languageFiles;
 
-    public LanguageConfiguration(ConfigurationFile mainConfigurationFile, ConfigurationFile fallbackConfigurationFile) {
-        this.mainConfigurationFile = mainConfigurationFile;
-        this.fallbackConfigurationFile = fallbackConfigurationFile;
+    @Inject
+    public LanguageConfiguration(LanguageFileLoader languageFileLoader) {
+        this.languageFileLoader = languageFileLoader;
     }
 
     public Optional<String> getTextValue(String path) {
+        ConfigurationFile mainConfigurationFile = languageFiles.mainConfigurationFile();
+        ConfigurationFile fallbackConfigurationFile = languageFiles.fallbackConfigurationFile();
+
         String value = this.lookup(path, mainConfigurationFile).orElse(null);
 
         if (value == null) {
@@ -41,5 +45,9 @@ public class LanguageConfiguration {
         }
 
         return Optional.of(rootSection.getString(path).orElse(""));
+    }
+
+    public void load() {
+        languageFiles = languageFileLoader.load();
     }
 }
