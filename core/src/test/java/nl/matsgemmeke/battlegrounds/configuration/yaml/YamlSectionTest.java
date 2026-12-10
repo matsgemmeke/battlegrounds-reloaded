@@ -26,6 +26,7 @@ class YamlSectionTest {
     private static final String KEY = "example-key";
     private static final double EXAMPLE_DOUBLE = 5.5;
     private static final int EXAMPLE_INT = 10;
+    private static final long EXAMPLE_LONG = 50L;
     private static final String EXAMPLE_STRING = "hello";
 
     @Mock
@@ -63,7 +64,28 @@ class YamlSectionTest {
     }
 
     @Test
-    @DisplayName("getDouble returns empty optional when given path does not lead to a double value in configuration section")
+    @DisplayName("getBoolean returns optional with boolean value from given path")
+    void getBoolean_successful() {
+        when(configurationSection.isBoolean(PATH)).thenReturn(true);
+        when(configurationSection.getBoolean(PATH)).thenReturn(true);
+
+        Optional<Boolean> booleanOptional = yamlSection.getBoolean(PATH);
+
+        assertThat(booleanOptional).hasValue(true);
+    }
+
+    @Test
+    @DisplayName("getBoolean returns empty optional when given path does not lead to a boolean value")
+    void getBoolean_noBoolean() {
+        when(configurationSection.isBoolean(PATH)).thenReturn(false);
+
+        Optional<Boolean> booleanOptional = yamlSection.getBoolean(PATH);
+
+        assertThat(booleanOptional).isEmpty();
+    }
+
+    @Test
+    @DisplayName("getDouble returns empty optional when given path does not lead to a double value")
     void getDouble_noDouble() {
         when(configurationSection.isDouble(PATH)).thenReturn(false);
 
@@ -84,7 +106,7 @@ class YamlSectionTest {
     }
 
     @Test
-    @DisplayName("getInt returns empty optional when given path does not lead to int value in configuration section")
+    @DisplayName("getInt returns empty optional when given path does not lead to int value")
     void getInt_notAnInt() {
         when(configurationSection.isInt(PATH)).thenReturn(false);
 
@@ -112,6 +134,27 @@ class YamlSectionTest {
         Set<String> keys = yamlSection.getKeys();
 
         assertThat(keys).containsExactly(KEY);
+    }
+
+    @Test
+    @DisplayName("getLong returns optional with long value from given path")
+    void getLong_successful() {
+        when(configurationSection.isLong(PATH)).thenReturn(true);
+        when(configurationSection.getLong(PATH)).thenReturn(EXAMPLE_LONG);
+
+        Optional<Long> longOptional = yamlSection.getLong(PATH);
+
+        assertThat(longOptional).hasValue(EXAMPLE_LONG);
+    }
+
+    @Test
+    @DisplayName("getLong returns empty optional when given path does not lead to a long value")
+    void getLong_noLong() {
+        when(configurationSection.isLong(PATH)).thenReturn(false);
+
+        Optional<Long> longOptional = yamlSection.getLong(PATH);
+
+        assertThat(longOptional).isEmpty();
     }
 
     @Test
@@ -163,7 +206,7 @@ class YamlSectionTest {
     }
 
     @ParameterizedTest
-    @DisplayName("isList returns whether value at given path is a list in the configuration section")
+    @DisplayName("isList returns whether value at given path is a list")
     @CsvSource({ "true,true", "false,false" })
     void isList(boolean isListInConfigurationSection, boolean expectedResult) {
         when(configurationSection.isList(PATH)).thenReturn(isListInConfigurationSection);
@@ -174,7 +217,7 @@ class YamlSectionTest {
     }
 
     @Test
-    @DisplayName("removeSection sets given path to null in configuration section")
+    @DisplayName("removeSection sets given path to null")
     void removeSection() {
         yamlSection.removeSection(PATH);
 
@@ -182,7 +225,7 @@ class YamlSectionTest {
     }
 
     @Test
-    @DisplayName("set sets value in configuration section")
+    @DisplayName("set sets value")
     void set() {
         yamlSection.set(PATH, EXAMPLE_STRING);
 

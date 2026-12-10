@@ -34,6 +34,15 @@ public class YamlSection implements Section {
     }
 
     @Override
+    public Optional<Boolean> getBoolean(String path) {
+        if (configurationSection.isBoolean(path)) {
+            return Optional.of(configurationSection.getBoolean(path));
+        } else {
+            return Optional.empty();
+        }
+    }
+
+    @Override
     public Optional<Double> getDouble(String path) {
         if (!configurationSection.isDouble(path)) {
             return Optional.empty();
@@ -54,6 +63,15 @@ public class YamlSection implements Section {
     @Override
     public Set<String> getKeys() {
         return configurationSection.getKeys(false);
+    }
+
+    @Override
+    public Optional<Long> getLong(String path) {
+        if (configurationSection.isLong(path)) {
+            return Optional.of(configurationSection.getLong(path));
+        } else {
+            return Optional.empty();
+        }
     }
 
     @Override

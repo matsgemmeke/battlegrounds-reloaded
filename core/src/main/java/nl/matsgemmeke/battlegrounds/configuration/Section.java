@@ -33,6 +33,14 @@ public interface Section {
     boolean exists(String path);
 
     /**
+     * Gets a boolean value inside the section. Returns an empty optional if the given path does not lead to a value.
+     *
+     * @param path the path to the value
+     * @return     an optional with the boolean value of the given path or empty if the path does not lead to a value
+     */
+    Optional<Boolean> getBoolean(String path);
+
+    /**
      * Gets a double value inside the section. Returns an empty optional if the given path does not lead to a value.
      *
      * @param path the path to the value
@@ -54,6 +62,14 @@ public interface Section {
      * @return a set of keys in the section
      */
     Set<String> getKeys();
+
+    /**
+     * Gets a long value inside the section. Returns an empty optional if the given path does not lead to a value.
+     *
+     * @param path the path to the value
+     * @return     an optional with the long value of the given path or empty if the path does not lead to a value
+     */
+    Optional<Long> getLong(String path);
 
     /**
      * Gets an inner section from the section. Returns an empty optional if the given path does not lead to an inner
