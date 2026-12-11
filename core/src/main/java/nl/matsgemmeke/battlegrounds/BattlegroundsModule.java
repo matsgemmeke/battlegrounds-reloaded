@@ -19,6 +19,7 @@ import nl.matsgemmeke.battlegrounds.arena.configuration.setup.element.ElementDat
 import nl.matsgemmeke.battlegrounds.arena.map.selection.ArenaMapSelector;
 import nl.matsgemmeke.battlegrounds.command.BattlegroundsCommandExtension;
 import nl.matsgemmeke.battlegrounds.command.CommandExtension;
+import nl.matsgemmeke.battlegrounds.configuration.ConfigurationModule;
 import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfiguration;
 import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfigurationProvider;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayer;
@@ -161,6 +162,8 @@ public class BattlegroundsModule implements Module {
 
     @Override
     public void configure(Binder binder) {
+        // Install other modules
+        binder.install(new ConfigurationModule());
         binder.install(new I18nModule());
         binder.install(new ReloadModule());
         binder.install(new UtilModule());

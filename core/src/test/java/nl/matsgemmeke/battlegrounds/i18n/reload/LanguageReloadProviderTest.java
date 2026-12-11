@@ -19,7 +19,7 @@ class LanguageReloadProviderTest {
     private LanguageReloadProvider provider;
 
     @Test
-    @DisplayName("get returns new LanguageReload instance while also registring it as a reloadable component")
+    @DisplayName("get returns new LanguageReload instance while also registering it as a reloadable component")
     void get() {
         LanguageReload languageReload = provider.get();
 

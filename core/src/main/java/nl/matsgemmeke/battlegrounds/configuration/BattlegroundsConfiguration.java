@@ -1,11 +1,13 @@
 package nl.matsgemmeke.battlegrounds.configuration;
 
+import com.google.inject.Inject;
 import com.google.inject.name.Named;
 
 public class BattlegroundsConfiguration {
 
     private final ConfigurationFile configurationFile;
 
+    @Inject
     public BattlegroundsConfiguration(@Named("config") ConfigurationFile configurationFile) {
         this.configurationFile = configurationFile;
     }
