@@ -13,11 +13,6 @@ public class ConfigReload implements Reloadable {
     }
 
     @Override
-    public String name() {
-        return "config";
-    }
-
-    @Override
     public void reload() {
         configurationFile.load();
     }

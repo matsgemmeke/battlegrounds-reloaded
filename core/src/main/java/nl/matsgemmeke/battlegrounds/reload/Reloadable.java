@@ -6,13 +6,6 @@ package nl.matsgemmeke.battlegrounds.reload;
 public interface Reloadable {
 
     /**
-     * Returns the reloadable component name.
-     *
-     * @return the name
-     */
-    String name();
-
-    /**
      * Performs a reload on the component.
      */
     void reload();

@@ -3,6 +3,7 @@ package nl.matsgemmeke.battlegrounds.reload;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -32,9 +33,10 @@ class ReloadManagerTest {
     @Test
     @DisplayName("reload reloads given component")
     void reload_successful() {
-        Reloadable component = this.createComponent(NAME);
+        Reloadable component = mock(Reloadable.class);
+        ReloadableEntry entry = new ReloadableEntry(NAME, 1, component);
 
-        reloadManager.register(component);
+        reloadManager.register(entry);
         reloadManager.reload(NAME);
 
         verify(logger).info("Attempting to reload component languages");
@@ -43,21 +45,26 @@ class ReloadManagerTest {
     }
 
     @Test
-    @DisplayName("reloadAll reloads all registered components")
+    @DisplayName("reloadAll reloads all registered components by priority order")
     void reloadAll() {
-        Reloadable component = this.createComponent(NAME);
+        Reloadable componentHighPriority = mock(Reloadable.class);
+        ReloadableEntry entryHighPriority = new ReloadableEntry(NAME, 1, componentHighPriority);
 
-        reloadManager.register(component);
+        Reloadable componentLowPriority = mock(Reloadable.class);
+        ReloadableEntry entryLowPriority = new ReloadableEntry("low priority", 2, componentLowPriority);
+
+        reloadManager.register(entryHighPriority);
+        reloadManager.register(entryLowPriority);
         reloadManager.reloadAll();
 
         verify(logger).info("Attempting to reload component languages");
-        verify(component).reload();
-        verify(logger).info("Successfully reloaded component languages");
-    }
+        verify(logger).info("Attempting to reload component low priority");
 
-    private Reloadable createComponent(String name) {
-        Reloadable reloadable = mock(Reloadable.class);
-        when(reloadable.name()).thenReturn(name);
-        return reloadable;
+        InOrder inOrder = inOrder(componentHighPriority, componentLowPriority);
+        inOrder.verify(componentHighPriority).reload();
+        inOrder.verify(componentLowPriority).reload();
+
+        verify(logger).info("Successfully reloaded component languages");
+        verify(logger).info("Successfully reloaded component low priority");
     }
 }

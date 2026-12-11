@@ -3,44 +3,48 @@ package nl.matsgemmeke.battlegrounds.reload;
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.logging.Logger;
 
 public class ReloadManager {
 
     private final Logger logger;
-    private final Map<String, Reloadable> reloadables;
+    private final Set<ReloadableEntry> entries;
 
     @Inject
     public ReloadManager(@Named("Battlegrounds") Logger logger) {
         this.logger = logger;
-        this.reloadables = new HashMap<>();
+        this.entries = new HashSet<>();
     }
 
-    public void register(Reloadable reloadable) {
-        reloadables.put(reloadable.name().toLowerCase(), reloadable);
+    public void register(ReloadableEntry entry) {
+        entries.add(entry);
     }
 
     public void reload(String name) {
-        Reloadable reloadable = reloadables.get(name.toLowerCase());
+        ReloadableEntry entry = entries.stream()
+                .filter(e -> e.name().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
 
-        if (reloadable == null) {
+        if (entry == null) {
             return;
         }
 
-        this.reload(reloadable);
+        this.reload(entry);
     }
 
     public void reloadAll() {
-        reloadables.values().forEach(this::reload);
+        entries.stream().sorted(Comparator.comparingInt(ReloadableEntry::priority)).forEach(this::reload);
     }
 
-    private void reload(Reloadable reloadable) {
-        logger.info("Attempting to reload component " + reloadable.name());
+    private void reload(ReloadableEntry entry) {
+        logger.info("Attempting to reload component " + entry.name());
 
-        reloadable.reload();
+        entry.component().reload();
 
-        logger.info("Successfully reloaded component " + reloadable.name());
+        logger.info("Successfully reloaded component " + entry.name());
     }
 }

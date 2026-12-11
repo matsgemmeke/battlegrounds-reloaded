@@ -14,11 +14,6 @@ public class LanguageReload implements Reloadable {
     }
 
     @Override
-    public String name() {
-        return "language";
-    }
-
-    @Override
     public void reload() {
         languageConfiguration.load();
     }
