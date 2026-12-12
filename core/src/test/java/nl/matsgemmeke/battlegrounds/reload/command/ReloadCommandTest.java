@@ -25,8 +25,8 @@ class ReloadCommandTest {
     void onDefault() {
         CommandSender sender = mock(CommandSender.class);
 
-        reloadCommand.onDefault(sender);
+        reloadCommand.onDefault(sender, null);
 
-        verify(reloadCommandExecutor).execute(sender);
+        verify(reloadCommandExecutor).reloadAll(sender);
     }
 }

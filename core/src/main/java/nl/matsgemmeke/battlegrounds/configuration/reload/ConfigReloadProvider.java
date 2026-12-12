@@ -4,18 +4,18 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import com.google.inject.name.Named;
 import nl.matsgemmeke.battlegrounds.configuration.ConfigurationFile;
-import nl.matsgemmeke.battlegrounds.reload.ReloadManager;
+import nl.matsgemmeke.battlegrounds.reload.ReloadService;
 import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
 
 public class ConfigReloadProvider implements Provider<ConfigReload> {
 
     private final ConfigurationFile configurationFile;
-    private final ReloadManager reloadManager;
+    private final ReloadService reloadService;
 
     @Inject
-    public ConfigReloadProvider(@Named("config") ConfigurationFile configurationFile, ReloadManager reloadManager) {
+    public ConfigReloadProvider(@Named("config") ConfigurationFile configurationFile, ReloadService reloadService) {
         this.configurationFile = configurationFile;
-        this.reloadManager = reloadManager;
+        this.reloadService = reloadService;
     }
 
     @Override
@@ -23,7 +23,7 @@ public class ConfigReloadProvider implements Provider<ConfigReload> {
         ConfigReload configReload = new ConfigReload(configurationFile);
         ReloadableEntry reloadableEntry = new ReloadableEntry("config", 1, configReload);
 
-        reloadManager.register(reloadableEntry);
+        reloadService.register(reloadableEntry);
 
         return configReload;
     }

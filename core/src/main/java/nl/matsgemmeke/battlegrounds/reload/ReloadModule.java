@@ -11,7 +11,7 @@ public class ReloadModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        binder.bind(ReloadManager.class).in(Singleton.class);
+        binder.bind(ReloadService.class).in(Singleton.class);
 
         Multibinder<CommandExtension> commandExtensionBinder = Multibinder.newSetBinder(binder, CommandExtension.class);
         commandExtensionBinder.addBinding().to(ReloadCommandExtension.class).in(Singleton.class);

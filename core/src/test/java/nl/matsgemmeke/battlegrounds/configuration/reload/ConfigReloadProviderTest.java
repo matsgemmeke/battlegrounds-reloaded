@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.configuration.reload;
 
-import nl.matsgemmeke.battlegrounds.reload.ReloadManager;
+import nl.matsgemmeke.battlegrounds.reload.ReloadService;
 import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,7 +17,7 @@ import static org.mockito.Mockito.verify;
 class ConfigReloadProviderTest {
 
     @Mock
-    private ReloadManager reloadManager;
+    private ReloadService reloadService;
     @InjectMocks
     private ConfigReloadProvider provider;
 
@@ -27,7 +27,7 @@ class ConfigReloadProviderTest {
         ConfigReload configReload = provider.get();
 
         ArgumentCaptor<ReloadableEntry> reloadableEntryCaptor = ArgumentCaptor.forClass(ReloadableEntry.class);
-        verify(reloadManager).register(reloadableEntryCaptor.capture());
+        verify(reloadService).register(reloadableEntryCaptor.capture());
 
         assertThat(reloadableEntryCaptor.getValue()).satisfies(entry -> {
             assertThat(entry.name()).isEqualTo("config");

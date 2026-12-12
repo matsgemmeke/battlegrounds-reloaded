@@ -3,18 +3,18 @@ package nl.matsgemmeke.battlegrounds.i18n.reload;
 import com.google.inject.Inject;
 import com.google.inject.Provider;
 import nl.matsgemmeke.battlegrounds.i18n.configuration.LanguageConfiguration;
-import nl.matsgemmeke.battlegrounds.reload.ReloadManager;
+import nl.matsgemmeke.battlegrounds.reload.ReloadService;
 import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
 
 public class LanguageReloadProvider implements Provider<LanguageReload> {
 
     private final LanguageConfiguration languageConfiguration;
-    private final ReloadManager reloadManager;
+    private final ReloadService reloadService;
 
     @Inject
-    public LanguageReloadProvider(LanguageConfiguration languageConfiguration, ReloadManager reloadManager) {
+    public LanguageReloadProvider(LanguageConfiguration languageConfiguration, ReloadService reloadService) {
         this.languageConfiguration = languageConfiguration;
-        this.reloadManager = reloadManager;
+        this.reloadService = reloadService;
     }
 
     @Override
@@ -22,7 +22,7 @@ public class LanguageReloadProvider implements Provider<LanguageReload> {
         LanguageReload languageReload = new LanguageReload(languageConfiguration);
         ReloadableEntry reloadableEntry = new ReloadableEntry("languages", 2, languageReload);
 
-        reloadManager.register(reloadableEntry);
+        reloadService.register(reloadableEntry);
 
         return languageReload;
     }

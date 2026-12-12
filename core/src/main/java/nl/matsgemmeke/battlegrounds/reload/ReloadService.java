@@ -5,18 +5,23 @@ import com.google.inject.name.Named;
 
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.logging.Logger;
 
-public class ReloadManager {
+public class ReloadService {
 
     private final Logger logger;
     private final Set<ReloadableEntry> entries;
 
     @Inject
-    public ReloadManager(@Named("Battlegrounds") Logger logger) {
+    public ReloadService(@Named("Battlegrounds") Logger logger) {
         this.logger = logger;
         this.entries = new HashSet<>();
+    }
+
+    public List<String> getReloadTaskNames() {
+        return entries.stream().map(ReloadableEntry::name).toList();
     }
 
     public void register(ReloadableEntry entry) {

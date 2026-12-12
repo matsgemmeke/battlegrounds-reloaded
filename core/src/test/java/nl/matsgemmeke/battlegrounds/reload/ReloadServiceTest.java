@@ -13,19 +13,19 @@ import java.util.logging.Logger;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class ReloadManagerTest {
+class ReloadServiceTest {
 
     private static final String NAME = "languages";
 
     @Mock
     private Logger logger;
     @InjectMocks
-    private ReloadManager reloadManager;
+    private ReloadService reloadService;
 
     @Test
     @DisplayName("reload does nothing when given component is not registered")
     void reload_unknownComponent() {
-        reloadManager.reload(NAME);
+        reloadService.reload(NAME);
 
         verifyNoInteractions(logger);
     }
@@ -36,8 +36,8 @@ class ReloadManagerTest {
         Reloadable component = mock(Reloadable.class);
         ReloadableEntry entry = new ReloadableEntry(NAME, 1, component);
 
-        reloadManager.register(entry);
-        reloadManager.reload(NAME);
+        reloadService.register(entry);
+        reloadService.reload(NAME);
 
         verify(logger).info("Attempting to reload component languages");
         verify(component).reload();
@@ -53,9 +53,9 @@ class ReloadManagerTest {
         Reloadable componentLowPriority = mock(Reloadable.class);
         ReloadableEntry entryLowPriority = new ReloadableEntry("low priority", 2, componentLowPriority);
 
-        reloadManager.register(entryHighPriority);
-        reloadManager.register(entryLowPriority);
-        reloadManager.reloadAll();
+        reloadService.register(entryHighPriority);
+        reloadService.register(entryLowPriority);
+        reloadService.reloadAll();
 
         verify(logger).info("Attempting to reload component languages");
         verify(logger).info("Attempting to reload component low priority");
