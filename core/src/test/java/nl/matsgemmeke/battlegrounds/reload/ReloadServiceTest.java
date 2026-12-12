@@ -8,8 +8,10 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.logging.Logger;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
@@ -21,6 +23,18 @@ class ReloadServiceTest {
     private Logger logger;
     @InjectMocks
     private ReloadService reloadService;
+
+    @Test
+    @DisplayName("getReloadEntryNames returns list of reload entry names")
+    void getReloadEntryNames() {
+        Reloader reloader = mock(Reloader.class);
+        ReloadEntry entry = new ReloadEntry(NAME, 1, reloader);
+
+        reloadService.register(entry);
+        List<String> reloadEntryNames = reloadService.getReloadEntryNames();
+
+        assertThat(reloadEntryNames).containsExactly(NAME);
+    }
 
     @Test
     @DisplayName("reload does nothing when given component is not registered")

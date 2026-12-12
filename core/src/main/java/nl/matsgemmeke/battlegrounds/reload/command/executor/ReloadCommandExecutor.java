@@ -20,7 +20,7 @@ public class ReloadCommandExecutor {
         reloadService.reloadAll();
     }
 
-    public void reload(CommandSender sender, String reloadTask) {
+    public void reload(CommandSender sender, String target) {
         sender.sendMessage("hi");
     }
 }

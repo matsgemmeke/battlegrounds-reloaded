@@ -15,22 +15,22 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class ReloadTaskCommandCompletionHandlerTest {
+class ReloadTargetCommandCompletionHandlerTest {
 
-    private static final List<String> RELOAD_TASK_NAMES = List.of("config", "language");
+    private static final List<String> RELOAD_ENTRY_NAMES = List.of("config", "language");
 
     @Mock
     private ReloadService reloadService;
     @InjectMocks
-    private ReloadTaskCommandCompletionHandler commandCompletionHandler;
+    private ReloadTargetCommandCompletionHandler commandCompletionHandler;
 
     @Test
-    @DisplayName("getCompletions returns reload task names from reload service")
+    @DisplayName("getCompletions returns reload entry names from reload service")
     void getCompletions() {
-        when(reloadService.getReloadTaskNames()).thenReturn(RELOAD_TASK_NAMES);
+        when(reloadService.getReloadEntryNames()).thenReturn(RELOAD_ENTRY_NAMES);
 
         Collection<String> commandCompletions = commandCompletionHandler.getCompletions(null);
 
-        assertThat(commandCompletions).containsAll(RELOAD_TASK_NAMES);
+        assertThat(commandCompletions).containsAll(RELOAD_ENTRY_NAMES);
     }
 }

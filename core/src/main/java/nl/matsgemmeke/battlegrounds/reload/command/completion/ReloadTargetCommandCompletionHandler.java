@@ -7,17 +7,17 @@ import nl.matsgemmeke.battlegrounds.reload.ReloadService;
 
 import java.util.Collection;
 
-public class ReloadTaskCommandCompletionHandler implements CommandCompletionHandler {
+public class ReloadTargetCommandCompletionHandler implements CommandCompletionHandler {
 
     private final ReloadService reloadService;
 
     @Inject
-    public ReloadTaskCommandCompletionHandler(ReloadService reloadService) {
+    public ReloadTargetCommandCompletionHandler(ReloadService reloadService) {
         this.reloadService = reloadService;
     }
 
     @Override
     public Collection<String> getCompletions(BukkitCommandCompletionContext context) {
-        return reloadService.getReloadTaskNames();
+        return reloadService.getReloadEntryNames();
     }
 }

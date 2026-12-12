@@ -20,7 +20,7 @@ public class ReloadService {
         this.entries = new HashSet<>();
     }
 
-    public List<String> getReloadTaskNames() {
+    public List<String> getReloadEntryNames() {
         return entries.stream().map(ReloadEntry::name).toList();
     }
 

@@ -3,7 +3,7 @@ package nl.matsgemmeke.battlegrounds.reload.command;
 import co.aikar.commands.BukkitCommandCompletionContext;
 import co.aikar.commands.CommandCompletions;
 import co.aikar.commands.PaperCommandManager;
-import nl.matsgemmeke.battlegrounds.reload.command.completion.ReloadTaskCommandCompletionHandler;
+import nl.matsgemmeke.battlegrounds.reload.command.completion.ReloadTargetCommandCompletionHandler;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,7 +21,7 @@ class ReloadCommandExtensionTest {
     private ReloadCommand reloadCommand;
 
     @Mock
-    private ReloadTaskCommandCompletionHandler reloadTaskCommandCompletionHandler;
+    private ReloadTargetCommandCompletionHandler reloadTargetCommandCompletionHandler;
 
     @Mock
     private CommandCompletions<BukkitCommandCompletionContext> commandCompletions;
@@ -39,6 +39,6 @@ class ReloadCommandExtensionTest {
         reloadCommandExtension.configure(commandManager);
 
         verify(commandManager).registerCommand(reloadCommand);
-        verify(commandCompletions).registerCompletion("reload-tasks", reloadTaskCommandCompletionHandler);
+        verify(commandCompletions).registerCompletion("reload-targets", reloadTargetCommandCompletionHandler);
     }
 }

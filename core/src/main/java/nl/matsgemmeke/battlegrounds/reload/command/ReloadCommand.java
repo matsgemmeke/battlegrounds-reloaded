@@ -19,13 +19,13 @@ public class ReloadCommand extends BaseCommand {
     }
 
     @Default
-    @Syntax("<task>")
-    @CommandCompletion("@reload-tasks @nothing")
-    public void onDefault(CommandSender sender, @Optional String reloadTask) {
-        if (reloadTask == null) {
+    @Syntax("<target>")
+    @CommandCompletion("@reload-targets @nothing")
+    public void onDefault(CommandSender sender, @Optional String target) {
+        if (target == null) {
             reloadCommandExecutor.reloadAll(sender);
         } else {
-            reloadCommandExecutor.reload(sender, reloadTask);
+            reloadCommandExecutor.reload(sender, target);
         }
     }
 }
