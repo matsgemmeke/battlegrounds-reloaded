@@ -51,6 +51,7 @@ errors:
   not-in-arena-mode: "<red>Unable to perform action; you are not participating in an arena."
   not-in-freeplay-mode: "<red>Unable to perform action; you are not in freeplay mode."
   player-only-command: "<red>Only players can use this command."
+  reload-target-not-exists: "<red>Unknown reload target <target>."
   unknown-command: "<red>Unknown command, please type /bg help"
   weapon-not-exists: "<red>A weapon by the name of <weapon> doesn't exist"
 

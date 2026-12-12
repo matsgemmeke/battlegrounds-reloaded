@@ -21,7 +21,7 @@ public class ReloadCommand extends BaseCommand {
     @Default
     @Syntax("<target>")
     @CommandCompletion("@reload-targets @nothing")
-    public void onDefault(CommandSender sender, @Optional String target) {
+    public void onDefault(CommandSender sender, @Optional @Conditions("existent-reload-target") String target) {
         if (target == null) {
             reloadCommandExecutor.reloadAll(sender);
         } else {

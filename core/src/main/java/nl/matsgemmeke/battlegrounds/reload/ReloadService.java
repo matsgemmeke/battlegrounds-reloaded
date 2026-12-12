@@ -20,6 +20,10 @@ public class ReloadService {
         this.entries = new HashSet<>();
     }
 
+    public boolean exists(String name) {
+        return entries.stream().anyMatch(entry -> entry.name().equalsIgnoreCase(name));
+    }
+
     public List<String> getReloadEntryNames() {
         return entries.stream().map(ReloadEntry::name).toList();
     }

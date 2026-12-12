@@ -72,6 +72,7 @@ public enum TranslationKey {
     PLAYER_ONLY_COMMAND("errors.player-only-command"),
     RELOAD_FAILED("commands.reload-failed"),
     RELOAD_SUCCESS("commands.reload-success"),
+    RELOAD_TARGET_NOT_EXISTS("errors.reload-target-not-exists"),
     SPAWN_POINT_ADDED("setup.spawn-point-added"),
     SPECIFY_ELEMENT_TYPE("setup.specify-element-type"),
     TOOL_HITBOX_SUCCESS("tools.hitbox-success"),

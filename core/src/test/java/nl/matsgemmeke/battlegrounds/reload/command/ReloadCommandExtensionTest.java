@@ -1,9 +1,8 @@
 package nl.matsgemmeke.battlegrounds.reload.command;
 
-import co.aikar.commands.BukkitCommandCompletionContext;
-import co.aikar.commands.CommandCompletions;
-import co.aikar.commands.PaperCommandManager;
+import co.aikar.commands.*;
 import nl.matsgemmeke.battlegrounds.reload.command.completion.ReloadTargetCommandCompletionHandler;
+import nl.matsgemmeke.battlegrounds.reload.command.condition.ExistentReloadTargetCondition;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -24,7 +23,12 @@ class ReloadCommandExtensionTest {
     private ReloadTargetCommandCompletionHandler reloadTargetCommandCompletionHandler;
 
     @Mock
+    private ExistentReloadTargetCondition existentReloadTargetCondition;
+
+    @Mock
     private CommandCompletions<BukkitCommandCompletionContext> commandCompletions;
+    @Mock
+    private CommandConditions<BukkitCommandIssuer, BukkitCommandExecutionContext, BukkitConditionContext> commandConditions;
     @Mock
     private PaperCommandManager commandManager;
 
@@ -35,10 +39,12 @@ class ReloadCommandExtensionTest {
     @DisplayName("configure initializes commands")
     void configure() {
         when(commandManager.getCommandCompletions()).thenReturn(commandCompletions);
+        when(commandManager.getCommandConditions()).thenReturn(commandConditions);
 
         reloadCommandExtension.configure(commandManager);
 
         verify(commandManager).registerCommand(reloadCommand);
         verify(commandCompletions).registerCompletion("reload-targets", reloadTargetCommandCompletionHandler);
+        verify(commandConditions).addCondition(String.class, "existent-reload-target", existentReloadTargetCondition);
     }
 }

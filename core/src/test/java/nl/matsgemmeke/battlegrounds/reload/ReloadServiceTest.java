@@ -25,6 +25,26 @@ class ReloadServiceTest {
     private ReloadService reloadService;
 
     @Test
+    @DisplayName("exists returns false when given entry name is not registered")
+    void exists_notRegistered() {
+        boolean exists = reloadService.exists(NAME);
+
+        assertThat(exists).isFalse();
+    }
+
+    @Test
+    @DisplayName("exists returns true when given entry name is registered")
+    void exists_registered() {
+        Reloader reloader = mock(Reloader.class);
+        ReloadEntry entry = new ReloadEntry(NAME, 1, reloader);
+
+        reloadService.register(entry);
+        boolean exists = reloadService.exists(NAME);
+
+        assertThat(exists).isTrue();
+    }
+
+    @Test
     @DisplayName("getReloadEntryNames returns list of reload entry names")
     void getReloadEntryNames() {
         Reloader reloader = mock(Reloader.class);
