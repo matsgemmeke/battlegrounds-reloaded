@@ -34,37 +34,37 @@ class ReloadServiceTest {
     @DisplayName("reload reloads given component")
     void reload_successful() {
         Reloader reloader = mock(Reloader.class);
-        ReloadableEntry entry = new ReloadableEntry(NAME, 1, reloader);
+        ReloadEntry entry = new ReloadEntry(NAME, 1, reloader);
 
         reloadService.register(entry);
         reloadService.reload(NAME);
 
-        verify(logger).info("Attempting to reload component languages");
+        verify(logger).info("Attempting to reload languages");
         verify(reloader).reload();
-        verify(logger).info("Successfully reloaded component languages");
+        verify(logger).info("Successfully reloaded languages");
     }
 
     @Test
     @DisplayName("reloadAll reloads all registered components by priority order")
     void reloadAll() {
         Reloader reloaderHighPriority = mock(Reloader.class);
-        ReloadableEntry entryHighPriority = new ReloadableEntry(NAME, 1, reloaderHighPriority);
+        ReloadEntry entryHighPriority = new ReloadEntry(NAME, 1, reloaderHighPriority);
 
         Reloader reloaderLowPriority = mock(Reloader.class);
-        ReloadableEntry entryLowPriority = new ReloadableEntry("low priority", 2, reloaderLowPriority);
+        ReloadEntry entryLowPriority = new ReloadEntry("low priority", 2, reloaderLowPriority);
 
         reloadService.register(entryHighPriority);
         reloadService.register(entryLowPriority);
         reloadService.reloadAll();
 
-        verify(logger).info("Attempting to reload component languages");
-        verify(logger).info("Attempting to reload component low priority");
+        verify(logger).info("Attempting to reload languages");
+        verify(logger).info("Attempting to reload low priority");
 
         InOrder inOrder = inOrder(reloaderHighPriority, reloaderLowPriority);
         inOrder.verify(reloaderHighPriority).reload();
         inOrder.verify(reloaderLowPriority).reload();
 
-        verify(logger).info("Successfully reloaded component languages");
-        verify(logger).info("Successfully reloaded component low priority");
+        verify(logger).info("Successfully reloaded languages");
+        verify(logger).info("Successfully reloaded low priority");
     }
 }

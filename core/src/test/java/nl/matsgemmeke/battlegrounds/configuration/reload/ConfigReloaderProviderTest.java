@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.configuration.reload;
 
+import nl.matsgemmeke.battlegrounds.reload.ReloadEntry;
 import nl.matsgemmeke.battlegrounds.reload.ReloadService;
-import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,10 +26,10 @@ class ConfigReloaderProviderTest {
     void get() {
         ConfigReloader configReloader = provider.get();
 
-        ArgumentCaptor<ReloadableEntry> reloadableEntryCaptor = ArgumentCaptor.forClass(ReloadableEntry.class);
-        verify(reloadService).register(reloadableEntryCaptor.capture());
+        ArgumentCaptor<ReloadEntry> reloadEntryCaptor = ArgumentCaptor.forClass(ReloadEntry.class);
+        verify(reloadService).register(reloadEntryCaptor.capture());
 
-        assertThat(reloadableEntryCaptor.getValue()).satisfies(entry -> {
+        assertThat(reloadEntryCaptor.getValue()).satisfies(entry -> {
             assertThat(entry.name()).isEqualTo("config");
             assertThat(entry.priority()).isEqualTo(1);
             assertThat(entry.reloader()).isEqualTo(configReloader);

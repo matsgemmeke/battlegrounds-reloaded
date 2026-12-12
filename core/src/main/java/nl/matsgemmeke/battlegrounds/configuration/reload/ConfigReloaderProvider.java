@@ -5,7 +5,7 @@ import com.google.inject.Provider;
 import com.google.inject.name.Named;
 import nl.matsgemmeke.battlegrounds.configuration.ConfigurationFile;
 import nl.matsgemmeke.battlegrounds.reload.ReloadService;
-import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
+import nl.matsgemmeke.battlegrounds.reload.ReloadEntry;
 
 public class ConfigReloaderProvider implements Provider<ConfigReloader> {
 
@@ -21,9 +21,9 @@ public class ConfigReloaderProvider implements Provider<ConfigReloader> {
     @Override
     public ConfigReloader get() {
         ConfigReloader configReloader = new ConfigReloader(configurationFile);
-        ReloadableEntry reloadableEntry = new ReloadableEntry("config", 1, configReloader);
+        ReloadEntry reloadEntry = new ReloadEntry("config", 1, configReloader);
 
-        reloadService.register(reloadableEntry);
+        reloadService.register(reloadEntry);
 
         return configReloader;
     }

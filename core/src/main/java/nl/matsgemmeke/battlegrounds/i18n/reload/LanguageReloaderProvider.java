@@ -4,7 +4,7 @@ import com.google.inject.Inject;
 import com.google.inject.Provider;
 import nl.matsgemmeke.battlegrounds.i18n.configuration.LanguageConfiguration;
 import nl.matsgemmeke.battlegrounds.reload.ReloadService;
-import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
+import nl.matsgemmeke.battlegrounds.reload.ReloadEntry;
 
 public class LanguageReloaderProvider implements Provider<LanguageReloader> {
 
@@ -20,9 +20,9 @@ public class LanguageReloaderProvider implements Provider<LanguageReloader> {
     @Override
     public LanguageReloader get() {
         LanguageReloader languageReloader = new LanguageReloader(languageConfiguration);
-        ReloadableEntry reloadableEntry = new ReloadableEntry("languages", 2, languageReloader);
+        ReloadEntry reloadEntry = new ReloadEntry("languages", 2, languageReloader);
 
-        reloadService.register(reloadableEntry);
+        reloadService.register(reloadEntry);
 
         return languageReloader;
     }

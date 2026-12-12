@@ -12,7 +12,7 @@ import java.util.logging.Logger;
 public class ReloadService {
 
     private final Logger logger;
-    private final Set<ReloadableEntry> entries;
+    private final Set<ReloadEntry> entries;
 
     @Inject
     public ReloadService(@Named("Battlegrounds") Logger logger) {
@@ -21,15 +21,15 @@ public class ReloadService {
     }
 
     public List<String> getReloadTaskNames() {
-        return entries.stream().map(ReloadableEntry::name).toList();
+        return entries.stream().map(ReloadEntry::name).toList();
     }
 
-    public void register(ReloadableEntry entry) {
+    public void register(ReloadEntry entry) {
         entries.add(entry);
     }
 
     public void reload(String name) {
-        ReloadableEntry entry = entries.stream()
+        ReloadEntry entry = entries.stream()
                 .filter(e -> e.name().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
@@ -42,14 +42,14 @@ public class ReloadService {
     }
 
     public void reloadAll() {
-        entries.stream().sorted(Comparator.comparingInt(ReloadableEntry::priority)).forEach(this::reload);
+        entries.stream().sorted(Comparator.comparingInt(ReloadEntry::priority)).forEach(this::reload);
     }
 
-    private void reload(ReloadableEntry entry) {
-        logger.info("Attempting to reload component " + entry.name());
+    private void reload(ReloadEntry entry) {
+        logger.info("Attempting to reload " + entry.name());
 
         entry.reloader().reload();
 
-        logger.info("Successfully reloaded component " + entry.name());
+        logger.info("Successfully reloaded " + entry.name());
     }
 }
