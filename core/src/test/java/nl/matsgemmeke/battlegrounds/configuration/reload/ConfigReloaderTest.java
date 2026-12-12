@@ -11,17 +11,17 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-class ConfigReloadTest {
+class ConfigReloaderTest {
 
     @Mock
     private ConfigurationFile configurationFile;
     @InjectMocks
-    private ConfigReload configReload;
+    private ConfigReloader configReloader;
 
     @Test
     @DisplayName("reload reloads battlegrounds configuration file")
     void reload() {
-        configReload.reload();
+        configReloader.reload();
 
         verify(configurationFile).load();
     }

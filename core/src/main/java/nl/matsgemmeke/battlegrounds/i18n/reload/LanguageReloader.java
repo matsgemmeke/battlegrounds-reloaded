@@ -2,14 +2,14 @@ package nl.matsgemmeke.battlegrounds.i18n.reload;
 
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.i18n.configuration.LanguageConfiguration;
-import nl.matsgemmeke.battlegrounds.reload.Reloadable;
+import nl.matsgemmeke.battlegrounds.reload.Reloader;
 
-public class LanguageReload implements Reloadable {
+public class LanguageReloader implements Reloader {
 
     private final LanguageConfiguration languageConfiguration;
 
     @Inject
-    public LanguageReload(LanguageConfiguration languageConfiguration) {
+    public LanguageReloader(LanguageConfiguration languageConfiguration) {
         this.languageConfiguration = languageConfiguration;
     }
 

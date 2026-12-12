@@ -48,7 +48,7 @@ public class ReloadService {
     private void reload(ReloadableEntry entry) {
         logger.info("Attempting to reload component " + entry.name());
 
-        entry.component().reload();
+        entry.reloader().reload();
 
         logger.info("Successfully reloaded component " + entry.name());
     }

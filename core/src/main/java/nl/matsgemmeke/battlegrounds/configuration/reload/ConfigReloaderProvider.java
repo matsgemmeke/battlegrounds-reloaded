@@ -7,24 +7,24 @@ import nl.matsgemmeke.battlegrounds.configuration.ConfigurationFile;
 import nl.matsgemmeke.battlegrounds.reload.ReloadService;
 import nl.matsgemmeke.battlegrounds.reload.ReloadableEntry;
 
-public class ConfigReloadProvider implements Provider<ConfigReload> {
+public class ConfigReloaderProvider implements Provider<ConfigReloader> {
 
     private final ConfigurationFile configurationFile;
     private final ReloadService reloadService;
 
     @Inject
-    public ConfigReloadProvider(@Named("config") ConfigurationFile configurationFile, ReloadService reloadService) {
+    public ConfigReloaderProvider(@Named("config") ConfigurationFile configurationFile, ReloadService reloadService) {
         this.configurationFile = configurationFile;
         this.reloadService = reloadService;
     }
 
     @Override
-    public ConfigReload get() {
-        ConfigReload configReload = new ConfigReload(configurationFile);
-        ReloadableEntry reloadableEntry = new ReloadableEntry("config", 1, configReload);
+    public ConfigReloader get() {
+        ConfigReloader configReloader = new ConfigReloader(configurationFile);
+        ReloadableEntry reloadableEntry = new ReloadableEntry("config", 1, configReloader);
 
         reloadService.register(reloadableEntry);
 
-        return configReload;
+        return configReloader;
     }
 }

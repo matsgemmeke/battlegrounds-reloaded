@@ -11,17 +11,17 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
-class LanguageReloadTest {
+class LanguageReloaderTest {
 
     @Mock
     private LanguageConfiguration languageConfiguration;
     @InjectMocks
-    private LanguageReload languageReload;
+    private LanguageReloader languageReloader;
 
     @Test
     @DisplayName("reload reloads the language configuration")
     void reload() {
-        languageReload.reload();
+        languageReloader.reload();
 
         verify(languageConfiguration).load();
     }
