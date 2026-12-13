@@ -45,8 +45,8 @@ public class ReloadService {
         try {
             entry.reloader().reload();
             return ReloadResult.success(entry.name());
-        } catch (Exception e) {
-            return ReloadResult.failure(entry.name(), e);
+        } catch (Exception ex) {
+            return ReloadResult.failure(entry.name(), ex);
         }
     }
 }
