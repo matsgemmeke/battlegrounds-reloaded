@@ -22,7 +22,7 @@ class ConfigReloaderProviderTest {
     private ConfigReloaderProvider provider;
 
     @Test
-    @DisplayName("get returns new ConfigReload instance while also registering it as a reloadable component")
+    @DisplayName("get returns new ConfigReloader instance while also registering it as a reload entry")
     void get() {
         ConfigReloader configReloader = provider.get();
 

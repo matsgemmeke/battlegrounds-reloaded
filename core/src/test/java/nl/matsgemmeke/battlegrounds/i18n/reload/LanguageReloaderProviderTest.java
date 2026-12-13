@@ -22,7 +22,7 @@ class LanguageReloaderProviderTest {
     private LanguageReloaderProvider provider;
 
     @Test
-    @DisplayName("get returns new LanguageReload instance while also registering it as a reload task")
+    @DisplayName("get returns new LanguageReloader instance while also registering it as a reload entry")
     void get() {
         LanguageReloader languageReloader = provider.get();
 
