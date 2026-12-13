@@ -2,11 +2,11 @@ package nl.matsgemmeke.battlegrounds.entity.hitbox;
 
 import com.google.inject.Inject;
 import com.google.inject.Provider;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxDefinitionResult;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxDefinition;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.mapper.HitboxMapper;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.*;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfiguration;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinitionResult;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinition;
 import org.bukkit.entity.*;
 
 import java.util.logging.Logger;

@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox.configuration;
 
 import com.google.inject.Inject;
 import com.google.inject.Provider;

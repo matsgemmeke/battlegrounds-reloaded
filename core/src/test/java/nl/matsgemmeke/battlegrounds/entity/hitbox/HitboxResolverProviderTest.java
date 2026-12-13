@@ -1,12 +1,12 @@
 package nl.matsgemmeke.battlegrounds.entity.hitbox;
 
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxDefinitionResult;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxComponentDefinition;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxDefinition;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.mapper.HitboxMapper;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.DefaultEntityHitboxProvider;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.PlayerHitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfiguration;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinitionResult;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxComponentDefinition;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinition;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.DisplayName;
@@ -26,6 +26,10 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class HitboxResolverProviderTest {
+
+    private static final String TYPE = "TORSO";
+    private static final Double[] SIZE = { 0.7, 0.4, 0.2 };
+    private static final Double[] OFFSET = { 0.0, 0.7, 0.0 };
 
     @Mock
     private HitboxConfiguration hitboxConfiguration;
@@ -81,13 +85,8 @@ class HitboxResolverProviderTest {
     }
 
     private static HitboxDefinition createHitboxDefinition() {
-        HitboxComponentDefinition hitboxComponentDefinition = new HitboxComponentDefinition();
-        hitboxComponentDefinition.type = "TORSO";
-        hitboxComponentDefinition.size = new Double[] { 0.7, 0.4, 0.2 };
-        hitboxComponentDefinition.offset = new Double[] { 0.0, 0.7, 0.0 };
+        HitboxComponentDefinition hitboxComponentDefinition = new HitboxComponentDefinition(TYPE, SIZE, OFFSET);
 
-        HitboxDefinition hitboxDefinition = new HitboxDefinition();
-        hitboxDefinition.components = List.of(hitboxComponentDefinition);
-        return hitboxDefinition;
+        return new HitboxDefinition(List.of(hitboxComponentDefinition));
     }
 }

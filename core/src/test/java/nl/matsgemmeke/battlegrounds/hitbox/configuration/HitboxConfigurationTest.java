@@ -1,6 +1,5 @@
-package nl.matsgemmeke.battlegrounds.configuration.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox.configuration;
 
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxDefinition;
 import nl.matsgemmeke.battlegrounds.validation.ObjectValidator;
 import nl.matsgemmeke.battlegrounds.validation.ValidationException;
 import org.junit.jupiter.api.BeforeEach;
@@ -75,27 +74,27 @@ class HitboxConfigurationTest {
         HitboxDefinitionResult hitboxDefinitionResult = hitboxConfiguration.getHitboxDefinition("player", "standing");
 
         assertThat(hitboxDefinitionResult.getHitboxDefinition()).hasValueSatisfying(hitboxDefinition -> {
-            assertThat(hitboxDefinition.components).hasSize(5);
-
-            assertThat(hitboxDefinition.components.get(0).type).isEqualTo("HEAD");
-            assertThat(hitboxDefinition.components.get(0).size).containsExactly(0.5, 0.5, 0.5);
-            assertThat(hitboxDefinition.components.get(0).offset).containsExactly(0.0, 1.4, 0.0);
-
-            assertThat(hitboxDefinition.components.get(1).type).isEqualTo("TORSO");
-            assertThat(hitboxDefinition.components.get(1).size).containsExactly(0.5, 0.7, 0.3);
-            assertThat(hitboxDefinition.components.get(1).offset).containsExactly(0.0, 0.7, 0.0);
-
-            assertThat(hitboxDefinition.components.get(2).type).isEqualTo("LIMBS");
-            assertThat(hitboxDefinition.components.get(2).size).containsExactly(0.2, 0.7, 0.3);
-            assertThat(hitboxDefinition.components.get(2).offset).containsExactly(0.35, 0.7, 0.0);
-
-            assertThat(hitboxDefinition.components.get(3).type).isEqualTo("LIMBS");
-            assertThat(hitboxDefinition.components.get(3).size).containsExactly(0.2, 0.7, 0.3);
-            assertThat(hitboxDefinition.components.get(3).offset).containsExactly(-0.35, 0.7, 0.0);
-
-            assertThat(hitboxDefinition.components.get(4).type).isEqualTo("LIMBS");
-            assertThat(hitboxDefinition.components.get(4).size).containsExactly(0.5, 0.7, 0.3);
-            assertThat(hitboxDefinition.components.get(4).offset).containsExactly(0.0, 0.0, 0.0);
+            assertThat(hitboxDefinition.components()).satisfiesExactly(component -> {
+                assertThat(component.type()).isEqualTo("HEAD");
+                assertThat(component.size()).containsExactly(0.5, 0.5, 0.5);
+                assertThat(component.offset()).containsExactly(0.0, 1.4, 0.0);
+            }, component -> {
+                assertThat(component.type()).isEqualTo("TORSO");
+                assertThat(component.size()).containsExactly(0.5, 0.7, 0.3);
+                assertThat(component.offset()).containsExactly(0.0, 0.7, 0.0);
+            }, component -> {
+                assertThat(component.type()).isEqualTo("LIMBS");
+                assertThat(component.size()).containsExactly(0.2, 0.7, 0.3);
+                assertThat(component.offset()).containsExactly(0.35, 0.7, 0.0);
+            }, component -> {
+                assertThat(component.type()).isEqualTo("LIMBS");
+                assertThat(component.size()).containsExactly(0.2, 0.7, 0.3);
+                assertThat(component.offset()).containsExactly(-0.35, 0.7, 0.0);
+            }, component -> {
+                assertThat(component.type()).isEqualTo("LIMBS");
+                assertThat(component.size()).containsExactly(0.5, 0.7, 0.3);
+                assertThat(component.offset()).containsExactly(0.0, 0.0, 0.0);
+            });
         });
         assertThat(hitboxDefinitionResult.getErrorMessage()).isEmpty();
     }

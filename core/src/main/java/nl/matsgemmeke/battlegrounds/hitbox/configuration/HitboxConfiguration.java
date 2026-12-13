@@ -1,8 +1,6 @@
-package nl.matsgemmeke.battlegrounds.configuration.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox.configuration;
 
 import nl.matsgemmeke.battlegrounds.configuration.BasePluginConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxComponentDefinition;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxDefinition;
 import nl.matsgemmeke.battlegrounds.validation.ObjectValidator;
 import nl.matsgemmeke.battlegrounds.validation.ValidationException;
 import org.bukkit.configuration.ConfigurationSection;
@@ -41,16 +39,10 @@ public class HitboxConfiguration extends BasePluginConfiguration {
             Double[] size = hitboxDefinitionSection.getDoubleList("size").toArray(Double[]::new);
             Double[] offset = hitboxDefinitionSection.getDoubleList("offset").toArray(Double[]::new);
 
-            HitboxComponentDefinition componentDefinition = new HitboxComponentDefinition();
-            componentDefinition.type = type;
-            componentDefinition.size = size;
-            componentDefinition.offset = offset;
-
-            componentDefinitions.add(componentDefinition);
+            componentDefinitions.add(new HitboxComponentDefinition(type, size, offset));
         }
 
-        HitboxDefinition hitboxDefinition = new HitboxDefinition();
-        hitboxDefinition.components = componentDefinitions;
+        HitboxDefinition hitboxDefinition = new HitboxDefinition(componentDefinitions);
 
         try {
             objectValidator.validate(hitboxDefinition);

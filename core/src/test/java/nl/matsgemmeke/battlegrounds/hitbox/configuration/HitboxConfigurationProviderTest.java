@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox.configuration;
 
 import nl.matsgemmeke.battlegrounds.validation.ObjectValidator;
 import org.bukkit.plugin.Plugin;

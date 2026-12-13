@@ -1,9 +1,9 @@
 package nl.matsgemmeke.battlegrounds.entity.hitbox.mapper;
 
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxComponentDefinition;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxDefinition;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxComponentType;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.RelativeHitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxComponentDefinition;
+import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinition;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -12,17 +12,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class HitboxMapperTest {
 
+    private static final String TYPE = "TORSO";
+    private static final Double[] SIZE = { 0.7, 0.4, 0.2 };
+    private static final Double[] OFFSET = { 0.0, 0.7, 0.0 };
+
     private final HitboxMapper hitboxMapper = new HitboxMapper();
 
     @Test
     void mapReturnsPositionHitboxWithValuesFromHitboxDefinition() {
-        HitboxComponentDefinition hitboxComponentDefinition = new HitboxComponentDefinition();
-        hitboxComponentDefinition.type = "TORSO";
-        hitboxComponentDefinition.size = new Double[] { 0.7, 0.4, 0.2 };
-        hitboxComponentDefinition.offset = new Double[] { 0.0, 0.7, 0.0 };
-
-        HitboxDefinition hitboxDefinition = new HitboxDefinition();
-        hitboxDefinition.components = List.of(hitboxComponentDefinition);
+        HitboxComponentDefinition hitboxComponentDefinition = new HitboxComponentDefinition(TYPE, SIZE, OFFSET);
+        HitboxDefinition hitboxDefinition = new HitboxDefinition(List.of(hitboxComponentDefinition));
 
         RelativeHitbox relativeHitbox = hitboxMapper.map(hitboxDefinition);
 

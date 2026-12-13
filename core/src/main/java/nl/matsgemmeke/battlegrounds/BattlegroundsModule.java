@@ -20,8 +20,6 @@ import nl.matsgemmeke.battlegrounds.arena.map.selection.ArenaMapSelector;
 import nl.matsgemmeke.battlegrounds.command.BattlegroundsCommandExtension;
 import nl.matsgemmeke.battlegrounds.command.CommandExtension;
 import nl.matsgemmeke.battlegrounds.configuration.ConfigurationModule;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfigurationProvider;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayer;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayerFactory;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
@@ -63,6 +61,7 @@ import nl.matsgemmeke.battlegrounds.game.freeplay.component.entity.FreeplayMobRe
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.player.FreeplayPlayerLifecycleHandler;
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.spawn.FreeplayRespawnHandler;
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.storage.FreeplayStatePersistenceHandler;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxModule;
 import nl.matsgemmeke.battlegrounds.i18n.I18nModule;
 import nl.matsgemmeke.battlegrounds.item.controls.ItemController;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentFactory;
@@ -164,6 +163,7 @@ public class BattlegroundsModule implements Module {
     public void configure(Binder binder) {
         // Install other modules
         binder.install(new ConfigurationModule());
+        binder.install(new HitboxModule());
         binder.install(new I18nModule());
         binder.install(new ReloadModule());
         binder.install(new UtilModule());
@@ -201,7 +201,6 @@ public class BattlegroundsModule implements Module {
         binder.bind(ElementDataFactory.class).toProvider(ElementDataFactoryProvider.class).in(Singleton.class);
         binder.bind(EquipmentStateRepository.class).toProvider(SqliteEquipmentStateRepositoryProvider.class).in(Singleton.class);
         binder.bind(GunStateRepository.class).toProvider(SqliteGunStateRepositoryProvider.class).in(Singleton.class);
-        binder.bind(HitboxConfiguration.class).toProvider(HitboxConfigurationProvider.class).in(Singleton.class);
         binder.bind(HitboxResolver.class).toProvider(HitboxResolverProvider.class).asEagerSingleton();
         binder.bind(ItemSpecRegistry.class).toProvider(ItemSpecRegistryProvider.class).in(Singleton.class);
         binder.bind(MeleeWeaponStateRepository.class).toProvider(SqliteMeleeWeaponStateRepositoryProvider.class).in(Singleton.class);

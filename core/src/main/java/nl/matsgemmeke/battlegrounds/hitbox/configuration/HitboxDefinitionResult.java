@@ -1,6 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.hitbox;
-
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.definition.HitboxDefinition;
+package nl.matsgemmeke.battlegrounds.hitbox.configuration;
 
 import java.util.Optional;
 
