@@ -1,28 +1,26 @@
 package nl.matsgemmeke.battlegrounds.reload;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
-import java.util.logging.Logger;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class)
 class ReloadServiceTest {
 
     private static final String NAME = "languages";
 
-    @Mock
-    private Logger logger;
-    @InjectMocks
     private ReloadService reloadService;
+
+    @BeforeEach
+    void setUp() {
+        reloadService = new ReloadService();
+    }
 
     @Test
     @DisplayName("exists returns false when given entry name is not registered")
@@ -57,48 +55,87 @@ class ReloadServiceTest {
     }
 
     @Test
-    @DisplayName("reload does nothing when given component is not registered")
-    void reload_unknownComponent() {
-        reloadService.reload(NAME);
-
-        verifyNoInteractions(logger);
+    @DisplayName("reload throws ReloadEntryNotFoundException when no entry by the given name is registered")
+    void reload_unknownEntry() {
+        assertThatThrownBy(() -> reloadService.reload(NAME))
+                .isInstanceOf(ReloadEntryNotFoundException.class)
+                .hasMessage("A reload entry by the name of \"languages\" doesn’t exist");
     }
 
     @Test
-    @DisplayName("reload reloads given component")
+    @DisplayName("reload returns failed reload result for given entry when an exception occurs")
+    void reload_failed() {
+        RuntimeException exception = new RuntimeException();
+
+        Reloader reloader = mock(Reloader.class);
+        doThrow(exception).when(reloader).reload();
+
+        ReloadEntry entry = new ReloadEntry(NAME, 1, reloader);
+
+        reloadService.register(entry);
+        ReloadResult result = reloadService.reload(NAME);
+
+        assertThat(result.name()).isEqualTo(NAME);
+        assertThat(result.success()).isFalse();
+        assertThat(result.exception()).isEqualTo(exception);
+
+        verify(reloader).reload();
+    }
+
+    @Test
+    @DisplayName("reload returns successful reload result for given entry")
     void reload_successful() {
         Reloader reloader = mock(Reloader.class);
         ReloadEntry entry = new ReloadEntry(NAME, 1, reloader);
 
         reloadService.register(entry);
-        reloadService.reload(NAME);
+        ReloadResult result = reloadService.reload(NAME);
 
-        verify(logger).info("Attempting to reload languages");
+        assertThat(result.name()).isEqualTo(NAME);
+        assertThat(result.success()).isTrue();
+        assertThat(result.exception()).isNull();
+
         verify(reloader).reload();
-        verify(logger).info("Successfully reloaded languages");
     }
 
     @Test
-    @DisplayName("reloadAll reloads all registered components by priority order")
+    @DisplayName("reloadAll reloads all registered entries by priority order")
     void reloadAll() {
-        Reloader reloaderHighPriority = mock(Reloader.class);
-        ReloadEntry entryHighPriority = new ReloadEntry(NAME, 1, reloaderHighPriority);
+        RuntimeException exception = new RuntimeException();
 
-        Reloader reloaderLowPriority = mock(Reloader.class);
-        ReloadEntry entryLowPriority = new ReloadEntry("low priority", 2, reloaderLowPriority);
+        Reloader highPriorityReloader = mock(Reloader.class);
+        ReloadEntry highPriorityEntry = new ReloadEntry(NAME, 1, highPriorityReloader);
 
-        reloadService.register(entryHighPriority);
-        reloadService.register(entryLowPriority);
-        reloadService.reloadAll();
+        Reloader lowPriorityReloader = mock(Reloader.class);
+        ReloadEntry lowPriorityEntry = new ReloadEntry("low priority", 3, lowPriorityReloader);
 
-        verify(logger).info("Attempting to reload languages");
-        verify(logger).info("Attempting to reload low priority");
+        Reloader exceptionReloader = mock(Reloader.class);
+        doThrow(exception).when(exceptionReloader).reload();
 
-        InOrder inOrder = inOrder(reloaderHighPriority, reloaderLowPriority);
-        inOrder.verify(reloaderHighPriority).reload();
-        inOrder.verify(reloaderLowPriority).reload();
+        ReloadEntry exceptionEntry = new ReloadEntry("exception", 2, exceptionReloader);
 
-        verify(logger).info("Successfully reloaded languages");
-        verify(logger).info("Successfully reloaded low priority");
+        reloadService.register(highPriorityEntry);
+        reloadService.register(lowPriorityEntry);
+        reloadService.register(exceptionEntry);
+        List<ReloadResult> results = reloadService.reloadAll();
+
+        assertThat(results).satisfiesExactly(result -> {
+            assertThat(result.name()).isEqualTo(NAME);
+            assertThat(result.success()).isTrue();
+            assertThat(result.exception()).isNull();
+        }, result -> {
+            assertThat(result.name()).isEqualTo("exception");
+            assertThat(result.success()).isFalse();
+            assertThat(result.exception()).isEqualTo(exception);
+        }, result -> {
+            assertThat(result.name()).isEqualTo("low priority");
+            assertThat(result.success()).isTrue();
+            assertThat(result.exception()).isNull();
+        });
+
+        InOrder inOrder = inOrder(highPriorityReloader, lowPriorityReloader, exceptionReloader);
+        inOrder.verify(highPriorityReloader).reload();
+        inOrder.verify(exceptionReloader).reload();
+        inOrder.verify(lowPriorityReloader).reload();
     }
 }
