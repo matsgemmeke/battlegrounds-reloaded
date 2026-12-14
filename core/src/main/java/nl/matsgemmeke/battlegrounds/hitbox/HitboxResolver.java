@@ -1,5 +1,6 @@
-package nl.matsgemmeke.battlegrounds.entity.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox;
 
+import nl.matsgemmeke.battlegrounds.entity.hitbox.StaticBoundingBox;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.*;
 import org.bukkit.entity.*;
 

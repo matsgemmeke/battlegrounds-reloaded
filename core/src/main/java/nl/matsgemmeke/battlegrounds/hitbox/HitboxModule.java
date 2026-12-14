@@ -11,6 +11,8 @@ public class HitboxModule implements Module {
 
     @Override
     public void configure(Binder binder) {
+        binder.bind(HitboxResolver.class).toProvider(HitboxResolverProvider.class).asEagerSingleton();
+
         binder.bind(ConfigurationFile.class).annotatedWith(Names.named("hitboxes")).toProvider(HitboxesConfigurationFileProvider.class).in(Singleton.class);
     }
 }

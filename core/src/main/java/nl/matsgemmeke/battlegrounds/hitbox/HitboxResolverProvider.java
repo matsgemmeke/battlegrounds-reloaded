@@ -1,7 +1,8 @@
-package nl.matsgemmeke.battlegrounds.entity.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox;
 
 import com.google.inject.Inject;
 import com.google.inject.Provider;
+import nl.matsgemmeke.battlegrounds.entity.hitbox.RelativeHitbox;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.mapper.HitboxMapper;
 import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.*;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfiguration;
