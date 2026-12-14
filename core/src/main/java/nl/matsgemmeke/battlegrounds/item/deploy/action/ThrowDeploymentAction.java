@@ -2,7 +2,7 @@ package nl.matsgemmeke.battlegrounds.item.deploy.action;
 
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
-import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
 import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.item.actor.ItemActor;
@@ -27,14 +27,14 @@ public class ThrowDeploymentAction implements DeploymentAction {
     // Take a high number to make sure the item cannot be picked up before the deployment is complete
     private static final int DEFAULT_PICKUP_DELAY = 100000;
 
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
     private final SoundEmitter soundEmitter;
     @Nullable
     private ThrowDeploymentProperties properties;
 
     @Inject
-    public ThrowDeploymentAction(HitboxResolver hitboxResolver, SoundEmitter soundEmitter) {
-        this.hitboxResolver = hitboxResolver;
+    public ThrowDeploymentAction(HitboxResolverRegistry hitboxResolverRegistry, SoundEmitter soundEmitter) {
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.soundEmitter = soundEmitter;
     }
 
@@ -59,7 +59,7 @@ public class ThrowDeploymentAction implements DeploymentAction {
         item.setVelocity(velocity);
 
         EntityKey entityKey = EntityKey.custom(context.itemName());
-        HitboxProvider<StaticBoundingBox> hitboxProvider = hitboxResolver.resolveDeploymentObjectHitboxProvider();
+        HitboxProvider<StaticBoundingBox> hitboxProvider = hitboxResolverRegistry.resolveDeploymentObjectHitboxProvider();
         DestructionListener destructionListener = context.destructionListener();
 
         ItemDeploymentObject deploymentObject = new ItemDeploymentObject(item, entityKey, hitboxProvider, destructionListener);

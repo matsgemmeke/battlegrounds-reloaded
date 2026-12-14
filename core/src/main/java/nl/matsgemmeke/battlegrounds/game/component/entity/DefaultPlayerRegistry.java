@@ -7,7 +7,7 @@ import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.EntityContainer;
 import nl.matsgemmeke.battlegrounds.game.GameContextProvider;
 import nl.matsgemmeke.battlegrounds.game.GameKey;
-import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import org.bukkit.entity.Player;
 
@@ -21,14 +21,14 @@ public class DefaultPlayerRegistry implements PlayerRegistry {
     private final EntityContainer<GamePlayer> playerContainer;
     private final GameContextProvider gameContextProvider;
     private final GameKey gameKey;
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
 
     @Inject
-    public DefaultPlayerRegistry(DefaultGamePlayerFactory gamePlayerFactory, GameContextProvider gameContextProvider, GameKey gameKey, HitboxResolver hitboxResolver) {
+    public DefaultPlayerRegistry(DefaultGamePlayerFactory gamePlayerFactory, GameContextProvider gameContextProvider, GameKey gameKey, HitboxResolverRegistry hitboxResolverRegistry) {
         this.gamePlayerFactory = gamePlayerFactory;
         this.gameContextProvider = gameContextProvider;
         this.gameKey = gameKey;
-        this.hitboxResolver = hitboxResolver;
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.playerContainer = new EntityContainer<>();
     }
 
@@ -56,7 +56,7 @@ public class DefaultPlayerRegistry implements PlayerRegistry {
     @Override
     public GamePlayer register(Player player) {
         EntityKey entityKey = EntityKey.fromEntityType(player.getType());
-        HitboxProvider<Player> hitboxProvider = hitboxResolver.resolveHitboxProvider(player);
+        HitboxProvider<Player> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(player);
         UUID playerId = player.getUniqueId();
 
         gameContextProvider.registerEntity(playerId, gameKey);

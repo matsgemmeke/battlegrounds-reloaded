@@ -4,7 +4,7 @@ import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponent;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
-import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.i18n.Replacement;
 import nl.matsgemmeke.battlegrounds.i18n.TranslationKey;
@@ -39,13 +39,13 @@ public class ShowHitboxesCommandExecutor {
     private static final double DISTANCE_BETWEEN_PARTICLES = 0.2;
     private static final float PARTICLE_SIZE = 0.5f;
 
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
     private final Scheduler scheduler;
     private final Translator translator;
 
     @Inject
-    public ShowHitboxesCommandExecutor(HitboxResolver hitboxResolver, Scheduler scheduler, Translator translator) {
-        this.hitboxResolver = hitboxResolver;
+    public ShowHitboxesCommandExecutor(HitboxResolverRegistry hitboxResolverRegistry, Scheduler scheduler, Translator translator) {
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.scheduler = scheduler;
         this.translator = translator;
     }
@@ -70,7 +70,7 @@ public class ShowHitboxesCommandExecutor {
         World world = player.getWorld();
 
         for (Entity entity : world.getNearbyEntities(playerLocation, range, range, range)) {
-            HitboxProvider<Entity> hitboxProvider = hitboxResolver.resolveHitboxProvider(entity);
+            HitboxProvider<Entity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(entity);
             Hitbox hitbox = hitboxProvider.provideHitbox(entity);
 
             for (HitboxComponent component : hitbox.getComponents()) {

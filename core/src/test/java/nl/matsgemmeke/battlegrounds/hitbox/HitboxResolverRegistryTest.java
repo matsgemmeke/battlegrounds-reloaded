@@ -11,13 +11,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-class HitboxResolverTest {
+class HitboxResolverRegistryTest {
 
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
 
     @BeforeEach
     void setUp() {
-        hitboxResolver = new HitboxResolver();
+        hitboxResolverRegistry = new HitboxResolverRegistry();
     }
 
     @Test
@@ -26,7 +26,7 @@ class HitboxResolverTest {
         Entity entity = mock(Entity.class);
         when(entity.getType()).thenReturn(EntityType.UNKNOWN);
 
-        HitboxProvider<Entity> hitboxProvider = hitboxResolver.resolveHitboxProvider(entity);
+        HitboxProvider<Entity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(entity);
 
         assertThat(hitboxProvider).isInstanceOf(DefaultEntityHitboxProvider.class);
     }
@@ -39,8 +39,8 @@ class HitboxResolverTest {
 
         HitboxProvider<Player> hitboxProvider = mock();
 
-        hitboxResolver.addEntityHitboxProvider(EntityType.PLAYER, hitboxProvider);
-        HitboxProvider<Entity> result = hitboxResolver.resolveHitboxProvider(entity);
+        hitboxResolverRegistry.addEntityHitboxProvider(EntityType.PLAYER, hitboxProvider);
+        HitboxProvider<Entity> result = hitboxResolverRegistry.resolveHitboxProvider(entity);
 
         assertThat(result).isSameAs(hitboxProvider);
     }

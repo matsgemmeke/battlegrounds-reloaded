@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.game.freeplay.component.entity;
 
 import nl.matsgemmeke.battlegrounds.entity.GameMob;
-import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
@@ -24,7 +24,7 @@ class FreeplayMobRegistryTest {
     private static final UUID UNIQUE_ID = UUID.randomUUID();
 
     @Mock
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
     @InjectMocks
     private FreeplayMobRegistry mobRegistry;
 
@@ -45,7 +45,7 @@ class FreeplayMobRegistryTest {
         when(livingEntity.getUniqueId()).thenReturn(UNIQUE_ID);
         when(livingEntity.getType()).thenReturn(EntityType.ZOMBIE);
 
-        when(hitboxResolver.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
 
         mobRegistry.register(livingEntity);
         Optional<GameMob> gameMobOptional = mobRegistry.findByUniqueId(UNIQUE_ID);
@@ -64,7 +64,7 @@ class FreeplayMobRegistryTest {
         when(livingEntity.getUniqueId()).thenReturn(UNIQUE_ID);
         when(livingEntity.getType()).thenReturn(EntityType.ZOMBIE);
 
-        when(hitboxResolver.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
 
         GameMob gameMob1 = mobRegistry.register(livingEntity);
         GameMob gameMob2 = mobRegistry.register(livingEntity);
@@ -82,7 +82,7 @@ class FreeplayMobRegistryTest {
         when(livingEntity.getUniqueId()).thenReturn(UNIQUE_ID);
         when(livingEntity.getType()).thenReturn(EntityType.ZOMBIE);
 
-        when(hitboxResolver.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
 
         GameMob gameMob = mobRegistry.register(livingEntity);
 

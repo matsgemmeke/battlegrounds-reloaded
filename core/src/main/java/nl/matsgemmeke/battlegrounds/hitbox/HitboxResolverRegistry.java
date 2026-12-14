@@ -8,14 +8,14 @@ import org.bukkit.entity.*;
 import java.util.HashMap;
 import java.util.Map;
 
-public class HitboxResolver {
+public class HitboxResolverRegistry {
 
     private static final HitboxProvider<Entity> FALLBACK_PROVIDER = new DefaultEntityHitboxProvider();
     private static final HitboxProvider<StaticBoundingBox> DEPLOYMENT_OBJECT_HITBOX_PROVIDER = new StaticBoundingBoxHitboxProvider();
 
     private final Map<EntityType, HitboxProvider<? extends Entity>> entityHitboxProviders;
 
-    public HitboxResolver() {
+    public HitboxResolverRegistry() {
         this.entityHitboxProviders = new HashMap<>();
     }
 

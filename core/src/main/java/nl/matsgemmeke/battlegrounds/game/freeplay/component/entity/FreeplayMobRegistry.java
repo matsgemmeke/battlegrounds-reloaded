@@ -5,7 +5,7 @@ import nl.matsgemmeke.battlegrounds.entity.EntityKey;
 import nl.matsgemmeke.battlegrounds.entity.FreeplayMob;
 import nl.matsgemmeke.battlegrounds.entity.GameMob;
 import nl.matsgemmeke.battlegrounds.game.component.entity.MobRegistry;
-import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import org.bukkit.entity.LivingEntity;
 
@@ -16,12 +16,12 @@ import java.util.UUID;
 
 public class FreeplayMobRegistry implements MobRegistry {
 
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
     private final Map<UUID, GameMob> mobs;
 
     @Inject
-    public FreeplayMobRegistry(HitboxResolver hitboxResolver) {
-        this.hitboxResolver = hitboxResolver;
+    public FreeplayMobRegistry(HitboxResolverRegistry hitboxResolverRegistry) {
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.mobs = new HashMap<>();
     }
 
@@ -40,7 +40,7 @@ public class FreeplayMobRegistry implements MobRegistry {
         }
 
         EntityKey entityKey = EntityKey.fromEntityType(entity.getType());
-        HitboxProvider<LivingEntity> hitboxProvider = hitboxResolver.resolveHitboxProvider(entity);
+        HitboxProvider<LivingEntity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(entity);
         FreeplayMob mob = new FreeplayMob(entity, entityKey, hitboxProvider);
 
         mobs.put(uniqueId, mob);

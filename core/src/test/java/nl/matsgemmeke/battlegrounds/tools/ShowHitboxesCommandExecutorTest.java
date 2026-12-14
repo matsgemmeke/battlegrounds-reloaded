@@ -3,7 +3,7 @@ package nl.matsgemmeke.battlegrounds.tools;
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponent;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
-import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.i18n.Message;
@@ -42,7 +42,7 @@ class ShowHitboxesCommandExecutorTest {
     private static final double RANGE = 20.0;
 
     @Mock
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
     @Mock
     private Scheduler scheduler;
     @Mock
@@ -77,7 +77,7 @@ class ShowHitboxesCommandExecutorTest {
         HitboxProvider<Entity> hitboxProvider = mock();
         when(hitboxProvider.provideHitbox(entity)).thenReturn(hitbox);
 
-        when(hitboxResolver.resolveHitboxProvider(entity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.resolveHitboxProvider(entity)).thenReturn(hitboxProvider);
         when(scheduler.createRepeatingSchedule(0L, 1L, 200L)).thenReturn(schedule);
         when(translator.translateMessage(eq(TranslationKey.TOOL_HITBOX_SUCCESS.getPath()), any(Replacement[].class))).thenReturn(Optional.of(toolHitboxSuccessMessage));
 

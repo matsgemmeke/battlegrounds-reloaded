@@ -13,39 +13,39 @@ import java.util.logging.Logger;
 
 import static nl.matsgemmeke.battlegrounds.hitbox.HitboxDefaults.*;
 
-public class HitboxResolverProvider implements Provider<HitboxResolver> {
+public class HitboxResolverRegistryProvider implements Provider<HitboxResolverRegistry> {
 
     private final HitboxConfiguration hitboxConfiguration;
     private final HitboxMapper hitboxMapper;
     private final Logger logger;
 
     @Inject
-    public HitboxResolverProvider(HitboxConfiguration hitboxConfiguration, HitboxMapper hitboxMapper, Logger logger) {
+    public HitboxResolverRegistryProvider(HitboxConfiguration hitboxConfiguration, HitboxMapper hitboxMapper, Logger logger) {
         this.hitboxConfiguration = hitboxConfiguration;
         this.hitboxMapper = hitboxMapper;
         this.logger = logger;
     }
 
     @Override
-    public HitboxResolver get() {
-        HitboxResolver hitboxResolver = new HitboxResolver();
+    public HitboxResolverRegistry get() {
+        HitboxResolverRegistry registry = new HitboxResolverRegistry();
 
-        hitboxResolver.addEntityHitboxProvider(EntityType.CHICKEN, this.createAgeableHitboxProvider("chicken", "adult-standing", "baby-standing", CHICKEN_ADULT_STANDING, CHICKEN_BABY_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.COW, this.createAgeableHitboxProvider("cow", "adult-standing", "baby-standing", COW_ADULT_STANDING, COW_BABY_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.CREEPER, this.createSimpleEntityHitboxProvider("creeper", "standing", CREEPER_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.ENDERMAN, this.createEndermanHitboxProvider());
-        hitboxResolver.addEntityHitboxProvider(EntityType.IRON_GOLEM, this.createSimpleEntityHitboxProvider("iron-golem", "standing", IRON_GOLEM_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.PIG, this.createAgeableHitboxProvider("pig", "adult-standing", "baby-standing", PIG_ADULT_STANDING, PIG_BABY_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.PLAYER, this.createPlayerHitboxProvider());
-        hitboxResolver.addEntityHitboxProvider(EntityType.SHEEP, this.createAgeableHitboxProvider("sheep", "adult-standing", "baby-standing", SHEEP_ADULT_STANDING, SHEEP_BABY_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.SKELETON, this.createSimpleEntityHitboxProvider("skeleton", "standing", SKELETON_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.SLIME, this.createSlimeHitboxProvider());
-        hitboxResolver.addEntityHitboxProvider(EntityType.SPIDER, this.createSimpleEntityHitboxProvider("spider", "standing", SPIDER_STANDING));
-        hitboxResolver.addEntityHitboxProvider(EntityType.VILLAGER, this.createVillagerHitboxProvider());
-        hitboxResolver.addEntityHitboxProvider(EntityType.WOLF, this.createWolfHitboxProvider());
-        hitboxResolver.addEntityHitboxProvider(EntityType.ZOMBIE, this.createAgeableHitboxProvider("zombie", "adult-standing", "baby-standing", ZOMBIE_ADULT_STANDING, ZOMBIE_BABY_STANDING));
+        registry.addEntityHitboxProvider(EntityType.CHICKEN, this.createAgeableHitboxProvider("chicken", "adult-standing", "baby-standing", CHICKEN_ADULT_STANDING, CHICKEN_BABY_STANDING));
+        registry.addEntityHitboxProvider(EntityType.COW, this.createAgeableHitboxProvider("cow", "adult-standing", "baby-standing", COW_ADULT_STANDING, COW_BABY_STANDING));
+        registry.addEntityHitboxProvider(EntityType.CREEPER, this.createSimpleEntityHitboxProvider("creeper", "standing", CREEPER_STANDING));
+        registry.addEntityHitboxProvider(EntityType.ENDERMAN, this.createEndermanHitboxProvider());
+        registry.addEntityHitboxProvider(EntityType.IRON_GOLEM, this.createSimpleEntityHitboxProvider("iron-golem", "standing", IRON_GOLEM_STANDING));
+        registry.addEntityHitboxProvider(EntityType.PIG, this.createAgeableHitboxProvider("pig", "adult-standing", "baby-standing", PIG_ADULT_STANDING, PIG_BABY_STANDING));
+        registry.addEntityHitboxProvider(EntityType.PLAYER, this.createPlayerHitboxProvider());
+        registry.addEntityHitboxProvider(EntityType.SHEEP, this.createAgeableHitboxProvider("sheep", "adult-standing", "baby-standing", SHEEP_ADULT_STANDING, SHEEP_BABY_STANDING));
+        registry.addEntityHitboxProvider(EntityType.SKELETON, this.createSimpleEntityHitboxProvider("skeleton", "standing", SKELETON_STANDING));
+        registry.addEntityHitboxProvider(EntityType.SLIME, this.createSlimeHitboxProvider());
+        registry.addEntityHitboxProvider(EntityType.SPIDER, this.createSimpleEntityHitboxProvider("spider", "standing", SPIDER_STANDING));
+        registry.addEntityHitboxProvider(EntityType.VILLAGER, this.createVillagerHitboxProvider());
+        registry.addEntityHitboxProvider(EntityType.WOLF, this.createWolfHitboxProvider());
+        registry.addEntityHitboxProvider(EntityType.ZOMBIE, this.createAgeableHitboxProvider("zombie", "adult-standing", "baby-standing", ZOMBIE_ADULT_STANDING, ZOMBIE_BABY_STANDING));
 
-        return hitboxResolver;
+        return registry;
     }
 
     private HitboxProvider<Ageable> createAgeableHitboxProvider(String entityType, String adultPose, String babyPose, RelativeHitbox adultDefaultHitbox, RelativeHitbox babyDefaultHitbox) {

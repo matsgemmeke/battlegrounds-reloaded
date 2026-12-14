@@ -25,7 +25,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-class HitboxResolverProviderTest {
+class HitboxResolverRegistryProviderTest {
 
     private static final String TYPE = "TORSO";
     private static final Double[] SIZE = { 0.7, 0.4, 0.2 };
@@ -38,7 +38,7 @@ class HitboxResolverProviderTest {
     @Mock
     private Logger logger;
     @InjectMocks
-    private HitboxResolverProvider provider;
+    private HitboxResolverRegistryProvider provider;
 
     @Test
     @DisplayName("get returns HitboxResolver with fallback hitbox providers when hitbox definitions are not found")
@@ -47,9 +47,9 @@ class HitboxResolverProviderTest {
 
         when(hitboxConfiguration.getHitboxDefinition(anyString(), anyString())).thenReturn(HitboxDefinitionResult.notFound());
 
-        HitboxResolver hitboxResolver = provider.get();
+        HitboxResolverRegistry hitboxResolverRegistry = provider.get();
 
-        assertThat(hitboxResolver.resolveHitboxProvider(player)).isInstanceOf(DefaultEntityHitboxProvider.class);
+        assertThat(hitboxResolverRegistry.resolveHitboxProvider(player)).isInstanceOf(DefaultEntityHitboxProvider.class);
 
         verify(logger).severe("Missing hitbox for player.standing; falling back to default");
     }
@@ -61,9 +61,9 @@ class HitboxResolverProviderTest {
 
         when(hitboxConfiguration.getHitboxDefinition(anyString(), anyString())).thenReturn(HitboxDefinitionResult.invalid("error"));
 
-        HitboxResolver hitboxResolver = provider.get();
+        HitboxResolverRegistry hitboxResolverRegistry = provider.get();
 
-        assertThat(hitboxResolver.resolveHitboxProvider(player)).isInstanceOf(DefaultEntityHitboxProvider.class);
+        assertThat(hitboxResolverRegistry.resolveHitboxProvider(player)).isInstanceOf(DefaultEntityHitboxProvider.class);
 
         verify(logger).severe("Invalid hitbox for player.standing: error");
     }
@@ -79,9 +79,9 @@ class HitboxResolverProviderTest {
         when(hitboxConfiguration.getHitboxDefinition(anyString(), anyString())).thenReturn(HitboxDefinitionResult.notFound());
         when(hitboxConfiguration.getHitboxDefinition("player", "standing")).thenReturn(HitboxDefinitionResult.success(hitboxDefinition));
 
-        HitboxResolver hitboxResolver = provider.get();
+        HitboxResolverRegistry hitboxResolverRegistry = provider.get();
 
-        assertThat(hitboxResolver.resolveHitboxProvider(player)).isInstanceOf(PlayerHitboxProvider.class);
+        assertThat(hitboxResolverRegistry.resolveHitboxProvider(player)).isInstanceOf(PlayerHitboxProvider.class);
     }
 
     private static HitboxDefinition createHitboxDefinition() {
