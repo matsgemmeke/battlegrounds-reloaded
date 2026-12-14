@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.game.freeplay.component.entity;
 
 import nl.matsgemmeke.battlegrounds.entity.GameMob;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.junit.jupiter.api.DisplayName;

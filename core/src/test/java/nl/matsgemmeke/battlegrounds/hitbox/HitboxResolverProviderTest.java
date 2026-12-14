@@ -1,12 +1,12 @@
 package nl.matsgemmeke.battlegrounds.hitbox;
 
-import nl.matsgemmeke.battlegrounds.entity.hitbox.mapper.HitboxMapper;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.DefaultEntityHitboxProvider;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.PlayerHitboxProvider;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfiguration;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinitionResult;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxComponentDefinition;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinition;
+import nl.matsgemmeke.battlegrounds.hitbox.mapper.HitboxMapper;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.DefaultEntityHitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.PlayerHitboxProvider;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.DisplayName;

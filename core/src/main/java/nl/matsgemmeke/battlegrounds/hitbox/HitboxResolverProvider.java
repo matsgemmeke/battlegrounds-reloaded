@@ -2,17 +2,16 @@ package nl.matsgemmeke.battlegrounds.hitbox;
 
 import com.google.inject.Inject;
 import com.google.inject.Provider;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.RelativeHitbox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.mapper.HitboxMapper;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.*;
+import nl.matsgemmeke.battlegrounds.hitbox.mapper.HitboxMapper;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfiguration;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinitionResult;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinition;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.*;
 import org.bukkit.entity.*;
 
 import java.util.logging.Logger;
 
-import static nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxDefaults.*;
+import static nl.matsgemmeke.battlegrounds.hitbox.HitboxDefaults.*;
 
 public class HitboxResolverProvider implements Provider<HitboxResolver> {
 

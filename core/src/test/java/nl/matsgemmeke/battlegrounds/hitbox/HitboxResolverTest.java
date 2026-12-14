@@ -1,6 +1,7 @@
 package nl.matsgemmeke.battlegrounds.hitbox;
 
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.*;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.DefaultEntityHitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
 import org.bukkit.entity.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

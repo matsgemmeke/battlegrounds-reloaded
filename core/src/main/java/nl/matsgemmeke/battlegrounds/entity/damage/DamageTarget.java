@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.entity.damage;
 
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.Hitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import org.bukkit.Location;
 
 import java.util.UUID;

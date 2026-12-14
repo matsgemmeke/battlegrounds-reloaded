@@ -1,7 +1,8 @@
 package nl.matsgemmeke.battlegrounds.hitbox;
 
-import nl.matsgemmeke.battlegrounds.entity.hitbox.StaticBoundingBox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.*;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.DefaultEntityHitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.provider.StaticBoundingBoxHitboxProvider;
 import org.bukkit.entity.*;
 
 import java.util.HashMap;
