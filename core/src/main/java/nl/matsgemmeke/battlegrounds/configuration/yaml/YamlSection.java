@@ -52,6 +52,11 @@ public class YamlSection implements Section {
     }
 
     @Override
+    public List<Double> getDoubleList(String path) {
+        return configurationSection.getDoubleList(path);
+    }
+
+    @Override
     public Optional<Integer> getInt(String path) {
         if (!configurationSection.isInt(path)) {
             return Optional.empty();
@@ -84,6 +89,15 @@ public class YamlSection implements Section {
         } else {
             return Optional.empty();
         }
+    }
+
+    @Override
+    public List<Section> getSections() {
+        return configurationSection.getKeys(false).stream()
+                .map(this::getSection)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .toList();
     }
 
     @Override

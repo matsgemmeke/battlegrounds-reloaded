@@ -49,6 +49,14 @@ public interface Section {
     Optional<Double> getDouble(String path);
 
     /**
+     * Gets the requested list of Double by the given path. If the path does not exist, this will return an empty list.
+     *
+     * @param path the path to the list
+     * @return     the list of Double values at the given path
+     */
+    List<Double> getDoubleList(String path);
+
+    /**
      * Gets an integer value inside the section. Returns an empty optional if the given path does not lead to a value.
      *
      * @param path the path to the value
@@ -80,6 +88,13 @@ public interface Section {
      *             section
      */
     Optional<Section> getSection(String path);
+
+    /**
+     * Gets a list of sections that reside inside this section.
+     *
+     * @return a list of sections inside the section
+     */
+    List<Section> getSections();
 
     /**
      * Gets a string value inside the section. Returns an empty optional if the given path does not lead to a value.

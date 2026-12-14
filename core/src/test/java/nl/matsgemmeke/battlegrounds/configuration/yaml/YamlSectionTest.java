@@ -106,6 +106,16 @@ class YamlSectionTest {
     }
 
     @Test
+    @DisplayName("getDoubleList returns double list from configuration section")
+    void getDoubleList() {
+        when(configurationSection.getDoubleList(PATH)).thenReturn(List.of(EXAMPLE_DOUBLE));
+
+        List<Double> doubleList = yamlSection.getDoubleList(PATH);
+
+        assertThat(doubleList).containsExactly(EXAMPLE_DOUBLE);
+    }
+
+    @Test
     @DisplayName("getInt returns empty optional when given path does not lead to int value")
     void getInt_notAnInt() {
         when(configurationSection.isInt(PATH)).thenReturn(false);
@@ -181,6 +191,23 @@ class YamlSectionTest {
         assertThat(sectionOptional).hasValueSatisfying(section -> {
             assertThat(section).isInstanceOf(YamlSection.class);
             assertThat(section.getAbsolutePath()).isEqualTo(expectedChildPath);
+        });
+    }
+
+    @Test
+    @DisplayName("getSections returns list of YamlSection instances created from configuration section keys")
+    void getSections() {
+        ConfigurationSection nestedConfigurationSection = mock(ConfigurationSection.class);
+
+        when(configurationSection.getKeys(false)).thenReturn(Set.of(KEY, "unknown"));
+        when(configurationSection.getConfigurationSection(KEY)).thenReturn(nestedConfigurationSection);
+        when(configurationSection.getConfigurationSection("unknown")).thenReturn(null);
+
+        List<Section> sections = yamlSection.getSections();
+
+        assertThat(sections).satisfiesExactly(section -> {
+            assertThat(section).isInstanceOf(YamlSection.class);
+            assertThat(section.getAbsolutePath()).isEqualTo("section.example-key");
         });
     }
 
