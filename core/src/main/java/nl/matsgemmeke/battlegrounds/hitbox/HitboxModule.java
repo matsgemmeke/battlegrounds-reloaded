@@ -5,16 +5,12 @@ import com.google.inject.Module;
 import com.google.inject.Singleton;
 import com.google.inject.name.Names;
 import nl.matsgemmeke.battlegrounds.configuration.ConfigurationFile;
-import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfiguration;
-import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxConfigurationProvider;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxesConfigurationFileProvider;
 
 public class HitboxModule implements Module {
 
     @Override
     public void configure(Binder binder) {
-        binder.bind(HitboxConfiguration.class).toProvider(HitboxConfigurationProvider.class).in(Singleton.class);
-
         binder.bind(ConfigurationFile.class).annotatedWith(Names.named("hitboxes")).toProvider(HitboxesConfigurationFileProvider.class).in(Singleton.class);
     }
 }

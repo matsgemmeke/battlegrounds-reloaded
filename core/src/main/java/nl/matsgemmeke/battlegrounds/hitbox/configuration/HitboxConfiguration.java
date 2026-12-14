@@ -1,41 +1,38 @@
 package nl.matsgemmeke.battlegrounds.hitbox.configuration;
 
-import nl.matsgemmeke.battlegrounds.configuration.BasePluginConfiguration;
+import com.google.inject.Inject;
+import com.google.inject.name.Named;
+import nl.matsgemmeke.battlegrounds.configuration.ConfigurationFile;
+import nl.matsgemmeke.battlegrounds.configuration.Section;
 import nl.matsgemmeke.battlegrounds.validation.ObjectValidator;
 import nl.matsgemmeke.battlegrounds.validation.ValidationException;
-import org.bukkit.configuration.ConfigurationSection;
 
-import java.io.File;
-import java.io.InputStream;
 import java.util.*;
 
-public class HitboxConfiguration extends BasePluginConfiguration {
-
-    private static final boolean READ_ONLY = true;
+public class HitboxConfiguration {
 
     private static final String HITBOX_COMPONENT_TYPE_FALLBACK = "TORSO";
 
+    private final ConfigurationFile hitboxesConfigurationFile;
     private final ObjectValidator objectValidator;
 
-    public HitboxConfiguration(ObjectValidator objectValidator, File file, InputStream resource) {
-        super(file, resource, READ_ONLY);
+    @Inject
+    public HitboxConfiguration(@Named("hitboxes") ConfigurationFile hitboxesConfigurationFile, ObjectValidator objectValidator) {
+        this.hitboxesConfigurationFile = hitboxesConfigurationFile;
         this.objectValidator = objectValidator;
     }
 
     public HitboxDefinitionResult getHitboxDefinition(String entityType, String position) {
-        ConfigurationSection section = this.getOptionalSection(entityType + "." + position).orElse(null);
+        Section section = hitboxesConfigurationFile.getRootSection().getSection(entityType + "." + position).orElse(null);
 
         if (section == null) {
             return HitboxDefinitionResult.notFound();
         }
 
         List<HitboxComponentDefinition> componentDefinitions = new ArrayList<>();
-        Map<String, Object> hitboxDefinitions = section.getValues(false);
 
-        for (Object hitboxDefinition : hitboxDefinitions.values()) {
-            ConfigurationSection hitboxDefinitionSection = (ConfigurationSection) hitboxDefinition;
-
-            String type = Optional.ofNullable(hitboxDefinitionSection.getString("type")).orElse(HITBOX_COMPONENT_TYPE_FALLBACK);
+        for (Section hitboxDefinitionSection : section.getSections()) {
+            String type = hitboxDefinitionSection.getString("type").orElse(HITBOX_COMPONENT_TYPE_FALLBACK);
             Double[] size = hitboxDefinitionSection.getDoubleList("size").toArray(Double[]::new);
             Double[] offset = hitboxDefinitionSection.getDoubleList("offset").toArray(Double[]::new);
 
