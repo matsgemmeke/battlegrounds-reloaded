@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponent;
@@ -9,16 +9,16 @@ import org.bukkit.entity.Slime;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class SlimeHitboxProvider implements HitboxProvider<Slime> {
+public class SlimeHitboxResolver implements HitboxResolver<Slime> {
 
     private final RelativeHitbox standingHitbox;
 
-    public SlimeHitboxProvider(RelativeHitbox standingHitbox) {
+    public SlimeHitboxResolver(RelativeHitbox standingHitbox) {
         this.standingHitbox = standingHitbox;
     }
 
     @Override
-    public Hitbox provideHitbox(Slime slime) {
+    public Hitbox resolveHitbox(Slime slime) {
         Location baseLocation = slime.getLocation();
         int size = slime.getSize();
 

@@ -6,7 +6,7 @@ import nl.matsgemmeke.battlegrounds.entity.FreeplayMob;
 import nl.matsgemmeke.battlegrounds.entity.GameMob;
 import nl.matsgemmeke.battlegrounds.game.component.entity.MobRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.LivingEntity;
 
 import java.util.HashMap;
@@ -40,8 +40,8 @@ public class FreeplayMobRegistry implements MobRegistry {
         }
 
         EntityKey entityKey = EntityKey.fromEntityType(entity.getType());
-        HitboxProvider<LivingEntity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(entity);
-        FreeplayMob mob = new FreeplayMob(entity, entityKey, hitboxProvider);
+        HitboxResolver<LivingEntity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(entity);
+        FreeplayMob mob = new FreeplayMob(entity, entityKey, hitboxResolver);
 
         mobs.put(uniqueId, mob);
 

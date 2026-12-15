@@ -5,7 +5,7 @@ import com.google.inject.assistedinject.Assisted;
 import nl.matsgemmeke.battlegrounds.compatibility.VersionAdapter;
 import nl.matsgemmeke.battlegrounds.entity.damage.Damage;
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.ItemEffect;
 import nl.matsgemmeke.battlegrounds.item.Matchable;
 import nl.matsgemmeke.battlegrounds.sound.SoundCue;
@@ -32,7 +32,7 @@ public class DefaultGamePlayer implements GamePlayer {
     private static final int OPERATING_FOOD_LEVEL = 6;
 
     private final EntityKey entityKey;
-    private final HitboxProvider<Player> hitboxProvider;
+    private final HitboxResolver<Player> hitboxResolver;
     private final Player player;
     private final Set<ItemEffect> effects;
     private final VersionAdapter versionAdapter;
@@ -45,11 +45,11 @@ public class DefaultGamePlayer implements GamePlayer {
             VersionAdapter versionAdapter,
             @Assisted Player player,
             @Assisted EntityKey entityKey,
-            @Assisted HitboxProvider<Player> hitboxProvider
+            @Assisted HitboxResolver<Player> hitboxResolver
     ) {
         this.player = player;
         this.entityKey = entityKey;
-        this.hitboxProvider = hitboxProvider;
+        this.hitboxResolver = hitboxResolver;
         this.versionAdapter = versionAdapter;
         this.effects = new HashSet<>();
         this.canDeploy = true;
@@ -236,7 +236,7 @@ public class DefaultGamePlayer implements GamePlayer {
 
     @Override
     public Hitbox getHitbox() {
-        return hitboxProvider.provideHitbox(player);
+        return hitboxResolver.resolveHitbox(player);
     }
 
     @Override

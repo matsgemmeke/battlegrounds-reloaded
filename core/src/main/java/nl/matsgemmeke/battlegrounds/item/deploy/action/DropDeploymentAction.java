@@ -4,7 +4,7 @@ import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.actor.ItemActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
@@ -56,10 +56,10 @@ public class DropDeploymentAction implements DeploymentAction {
         item.setVelocity(velocity);
 
         EntityKey entityKey = EntityKey.custom(context.itemName());
-        HitboxProvider<StaticBoundingBox> hitboxProvider = hitboxResolverRegistry.resolveDeploymentObjectHitboxProvider();
+        HitboxResolver<StaticBoundingBox> hitboxResolver = hitboxResolverRegistry.getDeploymentObjectHitboxResolver();
         DestructionListener destructionListener = context.destructionListener();
 
-        ItemDeploymentObject deploymentObject = new ItemDeploymentObject(item, entityKey, hitboxProvider, destructionListener);
+        ItemDeploymentObject deploymentObject = new ItemDeploymentObject(item, entityKey, hitboxResolver, destructionListener);
         deploymentObject.setHealth(properties.health());
         properties.resistances().forEach(deploymentObject::addResistance);
 

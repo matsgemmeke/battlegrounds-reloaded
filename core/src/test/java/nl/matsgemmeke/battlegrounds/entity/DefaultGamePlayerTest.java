@@ -5,7 +5,7 @@ import nl.matsgemmeke.battlegrounds.entity.damage.Damage;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.Matchable;
 import nl.matsgemmeke.battlegrounds.sound.SoundCue;
 import org.bukkit.Location;
@@ -54,7 +54,7 @@ class DefaultGamePlayerTest {
     private static final float SOUND_PITCH = 2.0f;
 
     @Mock
-    private HitboxProvider<Player> hitboxProvider;
+    private HitboxResolver<Player> hitboxResolver;
     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
     private Player player;
     @Mock
@@ -281,10 +281,11 @@ class DefaultGamePlayerTest {
     }
 
     @Test
-    void getHitboxReturnsHitboxInstanceCreatedFromHitboxProvider() {
+    @DisplayName("getHitbox returns hitbox instance created from hitbox resolver")
+    void getHitbox() {
         Hitbox hitbox = mock(Hitbox.class);
 
-        when(hitboxProvider.provideHitbox(player)).thenReturn(hitbox);
+        when(hitboxResolver.resolveHitbox(player)).thenReturn(hitbox);
 
         Hitbox result = gamePlayer.getHitbox();
 

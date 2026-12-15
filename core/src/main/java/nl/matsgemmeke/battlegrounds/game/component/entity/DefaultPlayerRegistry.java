@@ -8,7 +8,7 @@ import nl.matsgemmeke.battlegrounds.game.EntityContainer;
 import nl.matsgemmeke.battlegrounds.game.GameContextProvider;
 import nl.matsgemmeke.battlegrounds.game.GameKey;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
@@ -56,12 +56,12 @@ public class DefaultPlayerRegistry implements PlayerRegistry {
     @Override
     public GamePlayer register(Player player) {
         EntityKey entityKey = EntityKey.fromEntityType(player.getType());
-        HitboxProvider<Player> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(player);
+        HitboxResolver<Player> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(player);
         UUID playerId = player.getUniqueId();
 
         gameContextProvider.registerEntity(playerId, gameKey);
 
-        GamePlayer gamePlayer = gamePlayerFactory.create(player, entityKey, hitboxProvider);
+        GamePlayer gamePlayer = gamePlayerFactory.create(player, entityKey, hitboxResolver);
         playerContainer.addEntity(gamePlayer);
 
         return gamePlayer;

@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
@@ -6,20 +6,20 @@ import org.bukkit.Location;
 import org.bukkit.entity.Ageable;
 
 /**
- * Hitbox provider for ageable entities with only a standing pose.
+ * Hitbox resolver for ageable entities with only a standing pose.
  */
-public class AgeableHitboxProvider<T extends Ageable> implements HitboxProvider<T> {
+public class AgeableHitboxResolver<T extends Ageable> implements HitboxResolver<T> {
 
     private final RelativeHitbox standingHitboxAdult;
     private final RelativeHitbox standingHitboxBaby;
 
-    public AgeableHitboxProvider(RelativeHitbox standingHitboxAdult, RelativeHitbox standingHitboxBaby) {
+    public AgeableHitboxResolver(RelativeHitbox standingHitboxAdult, RelativeHitbox standingHitboxBaby) {
         this.standingHitboxAdult = standingHitboxAdult;
         this.standingHitboxBaby = standingHitboxBaby;
     }
 
     @Override
-    public Hitbox provideHitbox(Ageable ageableEntity) {
+    public Hitbox resolveHitbox(Ageable ageableEntity) {
         Location baseLocation = ageableEntity.getLocation();
 
         if (!ageableEntity.isAdult()) {

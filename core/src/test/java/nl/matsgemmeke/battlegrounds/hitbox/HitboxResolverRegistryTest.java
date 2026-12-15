@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.hitbox;
 
-import nl.matsgemmeke.battlegrounds.hitbox.provider.DefaultEntityHitboxProvider;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.DefaultEntityHitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -21,27 +21,27 @@ class HitboxResolverRegistryTest {
     }
 
     @Test
-    @DisplayName("resolveHitboxProvider returns DefaultEntityHitboxProvider when given entity type has no linked hitbox provider")
-    void resolveHitboxProvider_unknownEntityType() {
+    @DisplayName("getHitboxResolver returns DefaultEntityHitboxResolver when given entity type has no linked hitbox provider")
+    void getHitboxResolver_unknownEntityType() {
         Entity entity = mock(Entity.class);
         when(entity.getType()).thenReturn(EntityType.UNKNOWN);
 
-        HitboxProvider<Entity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(entity);
+        HitboxResolver<Entity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(entity);
 
-        assertThat(hitboxProvider).isInstanceOf(DefaultEntityHitboxProvider.class);
+        assertThat(hitboxResolver).isInstanceOf(DefaultEntityHitboxResolver.class);
     }
 
     @Test
-    @DisplayName("resolveHitboxProvider returns HitboxProvider corresponding with given entity")
-    void resolveHitboxProvider_player() {
+    @DisplayName("getHitboxResolver returns HitboxProvider corresponding with given entity")
+    void getHitboxResolver_player() {
         Entity entity = mock(Entity.class);
         when(entity.getType()).thenReturn(EntityType.PLAYER);
 
-        HitboxProvider<Player> hitboxProvider = mock();
+        HitboxResolver<Player> hitboxResolver = mock();
 
-        hitboxResolverRegistry.addEntityHitboxProvider(EntityType.PLAYER, hitboxProvider);
-        HitboxProvider<Entity> result = hitboxResolverRegistry.resolveHitboxProvider(entity);
+        hitboxResolverRegistry.addEntityHitboxResolver(EntityType.PLAYER, hitboxResolver);
+        HitboxResolver<Entity> result = hitboxResolverRegistry.getHitboxResolver(entity);
 
-        assertThat(result).isSameAs(hitboxProvider);
+        assertThat(result).isSameAs(hitboxResolver);
     }
 }

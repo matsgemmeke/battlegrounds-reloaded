@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
@@ -7,16 +7,16 @@ import org.bukkit.entity.Ageable;
 import org.bukkit.entity.Sittable;
 
 /**
- * Hitbox provider for ageable entities that are able to stand and sit.
+ * Hitbox resolver for ageable entities that are able to stand and sit.
  */
-public class SittableAgeableHitboxProvider<T extends Ageable & Sittable> implements HitboxProvider<T> {
+public class SittableAgeableHitboxResolver<T extends Ageable & Sittable> implements HitboxResolver<T> {
 
     private final RelativeHitbox adultStandingHitbox;
     private final RelativeHitbox adultSittingHitbox;
     private final RelativeHitbox babyStandingHitbox;
     private final RelativeHitbox babySittingHitbox;
 
-    public SittableAgeableHitboxProvider(RelativeHitbox adultStandingHitbox, RelativeHitbox adultSittingHitbox, RelativeHitbox babyStandingHitbox, RelativeHitbox babySittingHitbox) {
+    public SittableAgeableHitboxResolver(RelativeHitbox adultStandingHitbox, RelativeHitbox adultSittingHitbox, RelativeHitbox babyStandingHitbox, RelativeHitbox babySittingHitbox) {
         this.adultStandingHitbox = adultStandingHitbox;
         this.adultSittingHitbox = adultSittingHitbox;
         this.babyStandingHitbox = babyStandingHitbox;
@@ -24,7 +24,7 @@ public class SittableAgeableHitboxProvider<T extends Ageable & Sittable> impleme
     }
 
     @Override
-    public Hitbox provideHitbox(T entity) {
+    public Hitbox resolveHitbox(T entity) {
         Location baseLocation = entity.getLocation();
 
         if (entity.isAdult()) {

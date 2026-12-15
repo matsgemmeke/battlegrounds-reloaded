@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.hitbox;
 
-import nl.matsgemmeke.battlegrounds.hitbox.provider.DefaultEntityHitboxProvider;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.StaticBoundingBoxHitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.DefaultEntityHitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.StaticBoundingBoxHitboxResolver;
 import org.bukkit.entity.*;
 
 import java.util.HashMap;
@@ -10,29 +10,28 @@ import java.util.Map;
 
 public class HitboxResolverRegistry {
 
-    private static final HitboxProvider<Entity> FALLBACK_PROVIDER = new DefaultEntityHitboxProvider();
-    private static final HitboxProvider<StaticBoundingBox> DEPLOYMENT_OBJECT_HITBOX_PROVIDER = new StaticBoundingBoxHitboxProvider();
+    private static final HitboxResolver<StaticBoundingBox> DEPLOYMENT_OBJECT_HITBOX_RESOLVER = new StaticBoundingBoxHitboxResolver();
 
-    private final Map<EntityType, HitboxProvider<? extends Entity>> entityHitboxProviders;
+    private final Map<EntityType, HitboxResolver<? extends Entity>> entityHitboxResolvers;
 
     public HitboxResolverRegistry() {
-        this.entityHitboxProviders = new HashMap<>();
+        this.entityHitboxResolvers = new HashMap<>();
     }
 
-    public void addEntityHitboxProvider(EntityType entityType, HitboxProvider<? extends Entity> hitboxProvider) {
-        entityHitboxProviders.put(entityType, hitboxProvider);
+    public void addEntityHitboxResolver(EntityType entityType, HitboxResolver<? extends Entity> hitboxResolver) {
+        entityHitboxResolvers.put(entityType, hitboxResolver);
     }
 
-    public HitboxProvider<StaticBoundingBox> resolveDeploymentObjectHitboxProvider() {
-        return DEPLOYMENT_OBJECT_HITBOX_PROVIDER;
+    public HitboxResolver<StaticBoundingBox> getDeploymentObjectHitboxResolver() {
+        return DEPLOYMENT_OBJECT_HITBOX_RESOLVER;
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends Entity> HitboxProvider<T> resolveHitboxProvider(T entity) {
-        if (!entityHitboxProviders.containsKey(entity.getType())) {
-            return (HitboxProvider<T>) FALLBACK_PROVIDER;
+    public <T extends Entity> HitboxResolver<T> getHitboxResolver(T entity) {
+        if (!entityHitboxResolvers.containsKey(entity.getType())) {
+            return new DefaultEntityHitboxResolver<>();
         }
 
-        return (HitboxProvider<T>) entityHitboxProviders.get(entity.getType());
+        return (HitboxResolver<T>) entityHitboxResolvers.get(entity.getType());
     }
 }

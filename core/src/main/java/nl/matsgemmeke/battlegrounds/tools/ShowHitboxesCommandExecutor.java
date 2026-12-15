@@ -5,7 +5,7 @@ import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponent;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.i18n.Replacement;
 import nl.matsgemmeke.battlegrounds.i18n.TranslationKey;
 import nl.matsgemmeke.battlegrounds.i18n.Translator;
@@ -70,8 +70,8 @@ public class ShowHitboxesCommandExecutor {
         World world = player.getWorld();
 
         for (Entity entity : world.getNearbyEntities(playerLocation, range, range, range)) {
-            HitboxProvider<Entity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(entity);
-            Hitbox hitbox = hitboxProvider.provideHitbox(entity);
+            HitboxResolver<Entity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(entity);
+            Hitbox hitbox = hitboxResolver.resolveHitbox(entity);
 
             for (HitboxComponent component : hitbox.getComponents()) {
                 Location componentBaseLocation = hitbox.getBaseLocation().clone();

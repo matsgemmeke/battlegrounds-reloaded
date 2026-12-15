@@ -1,22 +1,24 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.util.BoundingBox;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-class DefaultEntityHitboxProviderTest {
+class DefaultEntityHitboxResolverTest {
 
-    private final DefaultEntityHitboxProvider hitboxProvider = new DefaultEntityHitboxProvider();
+    private final DefaultEntityHitboxResolver<Entity> hitboxResolver = new DefaultEntityHitboxResolver<>();
 
     @Test
-    void provideHitboxReturnsHitboxBasedOnBoundingBoxOfGivenEntity() {
+    @DisplayName("resolveHitbox returns hitbox based on bounding box of given entity")
+    void resolveHitbox() {
         Location baseLocation = new Location(null, 0.5, 0, 0.5);
 
         Location corner1 = new Location(null, 0, 0, 0);
@@ -27,7 +29,7 @@ class DefaultEntityHitboxProviderTest {
         when(entity.getLocation()).thenReturn(baseLocation);
         when(entity.getBoundingBox()).thenReturn(boundingBox);
 
-        Hitbox hitbox = hitboxProvider.provideHitbox(entity);
+        Hitbox hitbox = hitboxResolver.resolveHitbox(entity);
 
         assertThat(hitbox.getComponents()).satisfiesExactly(component -> {
            assertThat(component.type()).isEqualTo(HitboxComponentType.TORSO);

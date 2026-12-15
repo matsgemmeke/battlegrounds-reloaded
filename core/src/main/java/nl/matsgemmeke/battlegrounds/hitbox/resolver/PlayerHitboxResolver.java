@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxUtil;
@@ -7,20 +7,20 @@ import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Pose;
 
-public class PlayerHitboxProvider implements HitboxProvider<Player> {
+public class PlayerHitboxResolver implements HitboxResolver<Player> {
 
     private final RelativeHitbox standingHitbox;
     private final RelativeHitbox sneakingHitbox;
     private final RelativeHitbox sleepingHitbox;
 
-    public PlayerHitboxProvider(RelativeHitbox standingHitbox, RelativeHitbox sneakingHitbox, RelativeHitbox sleepingHitbox) {
+    public PlayerHitboxResolver(RelativeHitbox standingHitbox, RelativeHitbox sneakingHitbox, RelativeHitbox sleepingHitbox) {
         this.standingHitbox = standingHitbox;
         this.sneakingHitbox = sneakingHitbox;
         this.sleepingHitbox = sleepingHitbox;
     }
 
     @Override
-    public Hitbox provideHitbox(Player player) {
+    public Hitbox resolveHitbox(Player player) {
         Location baseLocation = player.getLocation();
 
         if (player.getPose() == Pose.SNEAKING) {

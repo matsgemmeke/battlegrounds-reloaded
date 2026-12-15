@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxUtil;
@@ -8,12 +8,12 @@ import org.bukkit.entity.Entity;
 import org.bukkit.util.BoundingBox;
 
 /**
- * A fallback hitbox provider that creates a hitbox based on the entity's bounding box.
+ * A fallback hitbox resolver that creates a hitbox based on the entity's bounding box.
  */
-public class DefaultEntityHitboxProvider implements HitboxProvider<Entity> {
+public class DefaultEntityHitboxResolver<T extends Entity> implements HitboxResolver<T> {
 
     @Override
-    public Hitbox provideHitbox(Entity entity) {
+    public Hitbox resolveHitbox(Entity entity) {
         Location baseLocation = entity.getLocation();
         BoundingBox boundingBox = entity.getBoundingBox();
         StaticBoundingBox staticBoundingBox = new StaticBoundingBox(baseLocation, boundingBox.getWidthX(), boundingBox.getHeight(), boundingBox.getWidthZ());

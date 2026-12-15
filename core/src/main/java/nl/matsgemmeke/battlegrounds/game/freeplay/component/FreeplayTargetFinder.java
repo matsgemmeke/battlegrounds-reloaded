@@ -10,7 +10,7 @@ import nl.matsgemmeke.battlegrounds.game.component.targeting.TargetFinder;
 import nl.matsgemmeke.battlegrounds.game.component.targeting.TargetQuery;
 import nl.matsgemmeke.battlegrounds.game.component.targeting.condition.TargetCondition;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
@@ -54,8 +54,8 @@ public class FreeplayTargetFinder implements TargetFinder {
 
             if (entity.getType() != EntityType.PLAYER && entity instanceof LivingEntity livingEntity) {
                 EntityKey entityKey = EntityKey.fromEntityType(livingEntity.getType());
-                HitboxProvider<LivingEntity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(livingEntity);
-                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxProvider);
+                HitboxResolver<LivingEntity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(livingEntity);
+                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxResolver);
 
                 targets.add(target);
             }
@@ -129,8 +129,8 @@ public class FreeplayTargetFinder implements TargetFinder {
 
             if (entity.getType() != EntityType.PLAYER && entity instanceof LivingEntity livingEntity) {
                 EntityKey entityKey = EntityKey.fromEntityType(livingEntity.getType());
-                HitboxProvider<LivingEntity> hitboxProvider = hitboxResolverRegistry.resolveHitboxProvider(livingEntity);
-                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxProvider);
+                HitboxResolver<LivingEntity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(livingEntity);
+                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxResolver);
 
                 targets.add(target);
             }

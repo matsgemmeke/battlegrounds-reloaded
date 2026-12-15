@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxUtil;
@@ -6,14 +6,14 @@ import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
 import org.bukkit.Location;
 import org.bukkit.entity.Villager;
 
-public class VillagerHitboxProvider implements HitboxProvider<Villager> {
+public class VillagerHitboxResolver implements HitboxResolver<Villager> {
 
     private final RelativeHitbox adultStandingHitbox;
     private final RelativeHitbox adultSleepingHitbox;
     private final RelativeHitbox babyStandingHitbox;
     private final RelativeHitbox babySleepingHitbox;
 
-    public VillagerHitboxProvider(RelativeHitbox adultStandingHitbox, RelativeHitbox adultSleepingHitbox, RelativeHitbox babyStandingHitbox, RelativeHitbox babySleepingHitbox) {
+    public VillagerHitboxResolver(RelativeHitbox adultStandingHitbox, RelativeHitbox adultSleepingHitbox, RelativeHitbox babyStandingHitbox, RelativeHitbox babySleepingHitbox) {
         this.adultStandingHitbox = adultStandingHitbox;
         this.adultSleepingHitbox = adultSleepingHitbox;
         this.babyStandingHitbox = babyStandingHitbox;
@@ -21,7 +21,7 @@ public class VillagerHitboxProvider implements HitboxProvider<Villager> {
     }
 
     @Override
-    public Hitbox provideHitbox(Villager villager) {
+    public Hitbox resolveHitbox(Villager villager) {
         Location baseLocation = villager.getLocation();
 
         if (villager.isAdult()) {

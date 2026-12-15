@@ -1,22 +1,22 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
 import org.bukkit.entity.Entity;
 
 /**
- * Hitbox provider for entities with only a standing pose.
+ * Hitbox resolver for entities with only a standing pose.
  */
-public class SimpleEntityHitboxProvider implements HitboxProvider<Entity> {
+public class SimpleEntityHitboxResolver implements HitboxResolver<Entity> {
 
     private final RelativeHitbox standingHitbox;
 
-    public SimpleEntityHitboxProvider(RelativeHitbox standingHitbox) {
+    public SimpleEntityHitboxResolver(RelativeHitbox standingHitbox) {
         this.standingHitbox = standingHitbox;
     }
 
     @Override
-    public Hitbox provideHitbox(Entity entity) {
+    public Hitbox resolveHitbox(Entity entity) {
         return new Hitbox(entity.getLocation(), standingHitbox);
     }
 }

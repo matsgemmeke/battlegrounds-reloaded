@@ -5,7 +5,7 @@ import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
 import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.deploy.DestructionListener;
 import org.assertj.core.data.Offset;
 import org.bukkit.Location;
@@ -39,7 +39,7 @@ class ItemDeploymentObjectTest {
     @Mock
     private DestructionListener destructionListener;
     @Mock
-    private HitboxProvider<StaticBoundingBox> hitboxProvider;
+    private HitboxResolver<StaticBoundingBox> hitboxResolver;
     @Mock
     private Item item;
     @InjectMocks
@@ -214,14 +214,14 @@ class ItemDeploymentObjectTest {
         BoundingBox boundingBox = BoundingBox.of(itemLocation, 0.1, 0.1, 0.1);
         Hitbox hitbox = new Hitbox(null, null);
 
-        when(hitboxProvider.provideHitbox(any(StaticBoundingBox.class))).thenReturn(hitbox);
+        when(hitboxResolver.resolveHitbox(any(StaticBoundingBox.class))).thenReturn(hitbox);
         when(item.getBoundingBox()).thenReturn(boundingBox);
         when(item.getLocation()).thenReturn(itemLocation);
 
         Hitbox result = deploymentObject.getHitbox();
 
         ArgumentCaptor<StaticBoundingBox> staticBoundingBoxCaptor = ArgumentCaptor.forClass(StaticBoundingBox.class);
-        verify(hitboxProvider).provideHitbox(staticBoundingBoxCaptor.capture());
+        verify(hitboxResolver).resolveHitbox(staticBoundingBoxCaptor.capture());
 
         assertThat(staticBoundingBoxCaptor.getValue()).satisfies(staticBoundingBox -> {
             assertThat(staticBoundingBox.baseLocation()).isEqualTo(itemLocation);

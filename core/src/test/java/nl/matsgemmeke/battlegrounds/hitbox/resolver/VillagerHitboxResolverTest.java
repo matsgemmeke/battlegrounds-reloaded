@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.hitbox.provider;
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
 
 import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
 import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
@@ -8,6 +8,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.type.Bed;
 import org.bukkit.block.data.type.Sign;
 import org.bukkit.entity.Villager;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -22,14 +23,14 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-class VillagerHitboxProviderTest {
+class VillagerHitboxResolverTest {
 
     private static final RelativeHitbox ADULT_STANDING_HITBOX = new RelativeHitbox(new HashSet<>());
     private static final RelativeHitbox ADULT_SLEEPING_HITBOX = new RelativeHitbox(new HashSet<>());
     private static final RelativeHitbox BABY_STANDING_HITBOX = new RelativeHitbox(new HashSet<>());
     private static final RelativeHitbox BABY_SLEEPING_HITBOX = new RelativeHitbox(new HashSet<>());
 
-    private final VillagerHitboxProvider hitboxProvider = new VillagerHitboxProvider(ADULT_STANDING_HITBOX, ADULT_SLEEPING_HITBOX, BABY_STANDING_HITBOX, BABY_SLEEPING_HITBOX);
+    private final VillagerHitboxResolver hitboxResolver = new VillagerHitboxResolver(ADULT_STANDING_HITBOX, ADULT_SLEEPING_HITBOX, BABY_STANDING_HITBOX, BABY_SLEEPING_HITBOX);
 
     static List<Arguments> standingScenarios() {
         return List.of(arguments(true, ADULT_STANDING_HITBOX), arguments(false, BABY_STANDING_HITBOX));
@@ -37,12 +38,13 @@ class VillagerHitboxProviderTest {
 
     @ParameterizedTest
     @MethodSource("standingScenarios")
-    void provideHitboxReturnsStandingHitboxWhenEntityIsStanding(boolean adult, RelativeHitbox expectedRelativeHitbox) {
+    @DisplayName("resolveHitbox returns standing hitbox when entity is standing")
+    void resolveHitbox_standing(boolean adult, RelativeHitbox expectedRelativeHitbox) {
         Villager villager = mock(Villager.class);
         when(villager.isAdult()).thenReturn(adult);
         when(villager.isSleeping()).thenReturn(false);
 
-        Hitbox hitbox = hitboxProvider.provideHitbox(villager);
+        Hitbox hitbox = hitboxResolver.resolveHitbox(villager);
 
         assertThat(hitbox.getComponents()).isSameAs(expectedRelativeHitbox.components());
     }
@@ -53,7 +55,8 @@ class VillagerHitboxProviderTest {
 
     @ParameterizedTest
     @MethodSource("sleepingScenarios")
-    void provideHitboxReturnsSleepingHitboxWhenEntityIsSleeping(boolean adult, RelativeHitbox expectedRelativeHitbox) {
+    @DisplayName("resolveHitbox returns sleeping hitbox when entity is sleeping")
+    void resolveHitbox_sleeping(boolean adult, RelativeHitbox expectedRelativeHitbox) {
         Location villagerLocation = new Location(null, 1, 1, 1);
 
         Bed bed = mock(Bed.class);
@@ -69,13 +72,14 @@ class VillagerHitboxProviderTest {
         when(villager.isAdult()).thenReturn(adult);
         when(villager.isSleeping()).thenReturn(true);
 
-        Hitbox hitbox = hitboxProvider.provideHitbox(villager);
+        Hitbox hitbox = hitboxResolver.resolveHitbox(villager);
 
         assertThat(hitbox.getComponents()).isSameAs(expectedRelativeHitbox.components());
     }
 
     @Test
-    void provideHitboxReturnsStandingHitboxWhenEntityIsSleepingButTheirLocationIsNoBed() {
+    @DisplayName("resolveHitbox returns standing hitbox when entity is sleeping but their location is not a bed")
+    void resolveHitbox_sleepingWithoutBed() {
         Location villagerLocation = new Location(null, 1, 1, 1);
 
         World world = mock(World.class, Mockito.RETURNS_DEEP_STUBS);
@@ -88,7 +92,7 @@ class VillagerHitboxProviderTest {
         when(villager.isAdult()).thenReturn(true);
         when(villager.isSleeping()).thenReturn(true);
 
-        Hitbox hitbox = hitboxProvider.provideHitbox(villager);
+        Hitbox hitbox = hitboxResolver.resolveHitbox(villager);
 
         assertThat(hitbox.getComponents()).isSameAs(ADULT_STANDING_HITBOX.components());
     }

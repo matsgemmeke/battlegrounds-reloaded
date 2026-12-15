@@ -5,8 +5,8 @@ import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinitionResult;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxComponentDefinition;
 import nl.matsgemmeke.battlegrounds.hitbox.configuration.HitboxDefinition;
 import nl.matsgemmeke.battlegrounds.hitbox.mapper.HitboxMapper;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.DefaultEntityHitboxProvider;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.PlayerHitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.DefaultEntityHitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.PlayerHitboxResolver;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.DisplayName;
@@ -41,7 +41,7 @@ class HitboxResolverRegistryProviderTest {
     private HitboxResolverRegistryProvider provider;
 
     @Test
-    @DisplayName("get returns HitboxResolver with fallback hitbox providers when hitbox definitions are not found")
+    @DisplayName("get returns HitboxResolverRegistry with fallback hitbox providers when hitbox definitions are not found")
     void get_hitboxDefinitionsNotFound() {
         Player player = mock(Player.class);
 
@@ -49,13 +49,13 @@ class HitboxResolverRegistryProviderTest {
 
         HitboxResolverRegistry hitboxResolverRegistry = provider.get();
 
-        assertThat(hitboxResolverRegistry.resolveHitboxProvider(player)).isInstanceOf(DefaultEntityHitboxProvider.class);
+        assertThat(hitboxResolverRegistry.getHitboxResolver(player)).isInstanceOf(DefaultEntityHitboxResolver.class);
 
         verify(logger).severe("Missing hitbox for player.standing; falling back to default");
     }
 
     @Test
-    @DisplayName("get returns HitboxResolver with fallback hitbox providers when hitbox definitions are invalid")
+    @DisplayName("get returns HitboxResolverRegistry with fallback hitbox providers when hitbox definitions are invalid")
     void get_hitboxDefinitionsInvalid() {
         Player player = mock(Player.class);
 
@@ -63,14 +63,14 @@ class HitboxResolverRegistryProviderTest {
 
         HitboxResolverRegistry hitboxResolverRegistry = provider.get();
 
-        assertThat(hitboxResolverRegistry.resolveHitboxProvider(player)).isInstanceOf(DefaultEntityHitboxProvider.class);
+        assertThat(hitboxResolverRegistry.getHitboxResolver(player)).isInstanceOf(DefaultEntityHitboxResolver.class);
 
         verify(logger).severe("Invalid hitbox for player.standing: error");
     }
 
     @Test
-    @DisplayName("get returns HitboxResolver with preset hitbox providers")
-    void get_returnsPresetHitboxResolver() {
+    @DisplayName("get returns HitboxResolverRegistry with preset hitbox providers")
+    void get_returnsPresetHitboxResolverRegistry() {
         HitboxDefinition hitboxDefinition = createHitboxDefinition();
 
         Player player = mock(Player.class);
@@ -81,7 +81,7 @@ class HitboxResolverRegistryProviderTest {
 
         HitboxResolverRegistry hitboxResolverRegistry = provider.get();
 
-        assertThat(hitboxResolverRegistry.resolveHitboxProvider(player)).isInstanceOf(PlayerHitboxProvider.class);
+        assertThat(hitboxResolverRegistry.getHitboxResolver(player)).isInstanceOf(PlayerHitboxResolver.class);
     }
 
     private static HitboxDefinition createHitboxDefinition() {

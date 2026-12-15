@@ -4,7 +4,7 @@ import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
-import nl.matsgemmeke.battlegrounds.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.actor.BlockActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.*;
 import nl.matsgemmeke.battlegrounds.item.deploy.object.BlockDeploymentObject;
@@ -63,10 +63,10 @@ public class PlaceDeploymentAction implements DeploymentAction {
         this.placeBlock(adjacentBlock, targetBlockFace, properties.material());
 
         EntityKey entityKey = EntityKey.custom(context.itemName());
-        HitboxProvider<StaticBoundingBox> hitboxProvider = hitboxResolverRegistry.resolveDeploymentObjectHitboxProvider();
+        HitboxResolver<StaticBoundingBox> hitboxResolver = hitboxResolverRegistry.getDeploymentObjectHitboxResolver();
         DestructionListener destructionListener = context.destructionListener();
 
-        BlockDeploymentObject deploymentObject = new BlockDeploymentObject(adjacentBlock, entityKey, hitboxProvider, destructionListener);
+        BlockDeploymentObject deploymentObject = new BlockDeploymentObject(adjacentBlock, entityKey, hitboxResolver, destructionListener);
         deploymentObject.setHealth(properties.health());
 
         properties.resistances().forEach(deploymentObject::addResistance);
