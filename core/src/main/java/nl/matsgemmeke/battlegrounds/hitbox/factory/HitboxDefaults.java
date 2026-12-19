@@ -1,4 +1,8 @@
-package nl.matsgemmeke.battlegrounds.hitbox;
+package nl.matsgemmeke.battlegrounds.hitbox.factory;
+
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponent;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
+import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
 
 import java.util.Set;
 

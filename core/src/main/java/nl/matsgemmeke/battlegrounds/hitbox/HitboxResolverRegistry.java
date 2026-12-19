@@ -22,6 +22,10 @@ public class HitboxResolverRegistry {
         entityHitboxResolvers.put(entityType, hitboxResolver);
     }
 
+    public void clear() {
+        entityHitboxResolvers.clear();
+    }
+
     public HitboxResolver<StaticBoundingBox> getDeploymentObjectHitboxResolver() {
         return DEPLOYMENT_OBJECT_HITBOX_RESOLVER;
     }
