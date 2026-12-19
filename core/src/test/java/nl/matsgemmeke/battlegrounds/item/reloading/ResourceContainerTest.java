@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.reload;
+package nl.matsgemmeke.battlegrounds.item.reloading;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

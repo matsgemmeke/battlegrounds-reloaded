@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.reload;
+package nl.matsgemmeke.battlegrounds.item.reloading;
 
 /**
  * Describes how many resources a reloadable item can store.

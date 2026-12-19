@@ -1,10 +1,10 @@
-package nl.matsgemmeke.battlegrounds.item.reload;
+package nl.matsgemmeke.battlegrounds.item.reloading;
 
 import nl.matsgemmeke.battlegrounds.configuration.item.gun.ReloadingSpec;
-import nl.matsgemmeke.battlegrounds.item.reload.magazine.MagazineReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reload.magazine.MagazineReloadSystemFactory;
-import nl.matsgemmeke.battlegrounds.item.reload.manual.ManualInsertionReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reload.manual.ManualInsertionReloadSystemFactory;
+import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystem;
+import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystemFactory;
+import nl.matsgemmeke.battlegrounds.item.reloading.manual.ManualInsertionReloadSystem;
+import nl.matsgemmeke.battlegrounds.item.reloading.manual.ManualInsertionReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import nl.matsgemmeke.battlegrounds.sound.SoundService;
 import org.junit.jupiter.api.DisplayName;

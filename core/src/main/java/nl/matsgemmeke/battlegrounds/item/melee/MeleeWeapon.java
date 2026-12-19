@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.melee;
 
 import nl.matsgemmeke.battlegrounds.item.Weapon;
-import nl.matsgemmeke.battlegrounds.item.reload.Reloadable;
+import nl.matsgemmeke.battlegrounds.item.reloading.Reloadable;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowableItem;
 
 import java.util.Optional;

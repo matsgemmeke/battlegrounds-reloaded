@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.reload;
+package nl.matsgemmeke.battlegrounds.item.reloading;
 
 public class ReloadSystemCreationException extends RuntimeException {
 

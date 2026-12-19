@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.reload;
+package nl.matsgemmeke.battlegrounds.item.reloading;
 
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;
 import org.jetbrains.annotations.Nullable;

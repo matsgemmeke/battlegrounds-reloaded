@@ -1,10 +1,10 @@
-package nl.matsgemmeke.battlegrounds.item.reload.manual;
+package nl.matsgemmeke.battlegrounds.item.reloading.manual;
 
 import nl.matsgemmeke.battlegrounds.MockUtils;
-import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
-import nl.matsgemmeke.battlegrounds.item.reload.ReloadProperties;
-import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
-import nl.matsgemmeke.battlegrounds.item.reload.magazine.MagazineReloadSystem;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadPerformer;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadProperties;
+import nl.matsgemmeke.battlegrounds.item.reloading.ResourceContainer;
+import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystem;
 import nl.matsgemmeke.battlegrounds.scheduling.Schedule;
 import nl.matsgemmeke.battlegrounds.scheduling.ScheduleTask;
 import nl.matsgemmeke.battlegrounds.scheduling.Scheduler;

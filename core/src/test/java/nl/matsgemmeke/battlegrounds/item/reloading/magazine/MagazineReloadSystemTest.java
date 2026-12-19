@@ -1,9 +1,9 @@
-package nl.matsgemmeke.battlegrounds.item.reload.magazine;
+package nl.matsgemmeke.battlegrounds.item.reloading.magazine;
 
 import nl.matsgemmeke.battlegrounds.MockUtils;
-import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
-import nl.matsgemmeke.battlegrounds.item.reload.ReloadProperties;
-import nl.matsgemmeke.battlegrounds.item.reload.ResourceContainer;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadPerformer;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadProperties;
+import nl.matsgemmeke.battlegrounds.item.reloading.ResourceContainer;
 import nl.matsgemmeke.battlegrounds.scheduling.Schedule;
 import nl.matsgemmeke.battlegrounds.scheduling.ScheduleTask;
 import nl.matsgemmeke.battlegrounds.scheduling.Scheduler;
@@ -19,7 +19,6 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 import static org.assertj.core.api.Assertions.assertThat;

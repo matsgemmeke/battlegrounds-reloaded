@@ -1,8 +1,11 @@
-package nl.matsgemmeke.battlegrounds.item.reload.magazine;
+package nl.matsgemmeke.battlegrounds.item.reloading.magazine;
 
 import com.google.inject.Inject;
 import com.google.inject.assistedinject.Assisted;
-import nl.matsgemmeke.battlegrounds.item.reload.*;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadPerformer;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadProperties;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadSystem;
+import nl.matsgemmeke.battlegrounds.item.reloading.ResourceContainer;
 import nl.matsgemmeke.battlegrounds.scheduling.Schedule;
 import nl.matsgemmeke.battlegrounds.scheduling.Scheduler;
 import nl.matsgemmeke.battlegrounds.sound.SoundEmitter;
