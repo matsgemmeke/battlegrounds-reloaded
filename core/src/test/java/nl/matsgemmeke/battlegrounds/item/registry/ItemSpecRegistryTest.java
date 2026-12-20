@@ -28,6 +28,23 @@ class ItemSpecRegistryTest {
         registry = new ItemSpecRegistry();
     }
 
+    @Test
+    @DisplayName("clear clears registered item specifications")
+    void clear() {
+        GunSpec gunSpec = this.createGunSpec();
+        EquipmentSpec equipmentSpec = this.createEquipmentSpec();
+        MeleeWeaponSpec meleeWeaponSpec = this.createMeleeWeaponSpec();
+
+        registry.addGunSpec(GUN_NAME, gunSpec);
+        registry.addEquipmentSpec(EQUIPMENT_NAME, equipmentSpec);
+        registry.addMeleeWeaponSpec(MELEE_WEAPON_NAME, meleeWeaponSpec);
+        registry.clear();
+
+        assertThat(registry.exists(GUN_NAME)).isFalse();
+        assertThat(registry.exists(EQUIPMENT_NAME)).isFalse();
+        assertThat(registry.exists(MELEE_WEAPON_NAME)).isFalse();
+    }
+
     @ParameterizedTest
     @CsvSource({ "MP5,true", "Unknown,false" })
     @DisplayName("exists returns whether one of the specifications is registered by the given name")
