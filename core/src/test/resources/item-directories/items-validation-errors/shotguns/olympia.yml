@@ -1,0 +1,83 @@
+gun-type: SHOTGUN
+description: Double-barrel over/under shotgun. Effective at medium to close range.
+level-unlocked: 1
+price: 1100
+controls:
+  shoot:
+    action: RIGHT_CLICK
+    blocking: true
+    cancels-event: true
+  reload:
+    action: LEFT_CLICK
+    blocking: true
+    cancels-event: true
+ammo:
+  magazine-size: 2
+  default-magazine-amount: 9
+  max-magazine-amount: 19
+item:
+  material: IRON_HOE
+  display-name: '<white><!italic>Olympia <magazine-ammo>/<reserve-ammo>'
+  damage: 23
+  item-flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_UNBREAKABLE
+  data:
+    weapon-type:
+      key: weapon-type
+      type: STRING
+      value: GUN
+    weapon-name:
+      key: weapon-name
+      type: STRING
+      value: Olympia
+  unbreakable: true
+reloading:
+  type: MANUAL_INSERTION
+  duration: 25
+  sound-sequence: shotgun-reload-1
+shooting:
+  fire-mode:
+    type: SEMI_AUTOMATIC
+    cycle-cooldown: 6
+  projectile:
+    type: HITSCAN
+    sound-sequence: shotgun-shoot-1
+    sound-suppressed-sequence: shotgun-shoot-suppressed-1
+    effect:
+      type: DAMAGE
+      damage-type: BULLET_DAMAGE
+      range:
+        short-range:
+          damage: 50.0
+          distance: 10.0
+        medium-range:
+          damage: 20.0
+          distance: 25.0
+        long-range:
+          damage: 10.0
+          distance: 50.0
+      hitbox-damage-profile:
+        head: 1.1
+        torso: 1
+        limbs: 0.5
+    trajectory-particle-effect:
+      particle: DUST
+      count: 1
+      offset-x: 0.0
+      offset-y: 0.0
+      offset-z: 0.0
+      extra: 0
+      dust-options:
+        color: '#ffffff'
+        size: 0.25
+  recoil:
+    type: CAMERA_MOVEMENT
+    horizontal: [-2.0, 0.5, 2.0]
+    vertical: [-8.0, -10.0, -12.0]
+    kickback-duration: 300
+  spread-pattern:
+    type: BUCKSHOT
+    projectile-amount: 8
+    horizontal-spread: 1.5
+    vertical-spread: 1.5
