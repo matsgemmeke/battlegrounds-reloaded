@@ -1,8 +1,6 @@
 package nl.matsgemmeke.battlegrounds.item.configuration;
 
 import nl.matsgemmeke.battlegrounds.configuration.ResourceLoader;
-import nl.matsgemmeke.battlegrounds.item.configuration.gun.ItemsDirectoryException;
-import nl.matsgemmeke.battlegrounds.item.configuration.gun.ItemsDirectoryInitializer;
 import nl.matsgemmeke.battlegrounds.resource.ResourceLocator;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.configuration.gun;
+package nl.matsgemmeke.battlegrounds.item.configuration;
 
 public class ItemsDirectoryException extends RuntimeException {
 

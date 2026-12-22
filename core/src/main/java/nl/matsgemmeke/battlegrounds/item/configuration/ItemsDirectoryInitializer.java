@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.configuration.gun;
+package nl.matsgemmeke.battlegrounds.item.configuration;
 
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
