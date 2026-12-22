@@ -4,6 +4,7 @@ import com.google.inject.Binder;
 import com.google.inject.Module;
 import com.google.inject.Singleton;
 import com.google.inject.assistedinject.FactoryModuleBuilder;
+import com.google.inject.name.Names;
 import nl.matsgemmeke.battlegrounds.item.collision.CollisionDetector;
 import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
 import nl.matsgemmeke.battlegrounds.item.display.ItemRenderer;
@@ -15,11 +16,15 @@ import nl.matsgemmeke.battlegrounds.item.scope.ScopeAttachment;
 
 public class ItemModule implements Module {
 
+    private static final String ITEMS_RESOURCE_PATH = "/items";
+
     @Override
     public void configure(Binder binder) {
         binder.bind(CollisionDetector.class).in(Singleton.class);
         binder.bind(ItemRenderer.class).in(Singleton.class);
         binder.bind(ItemsReloader.class).toProvider(ItemsReloaderProvider.class).asEagerSingleton();
+
+        binder.bind(String.class).annotatedWith(Names.named("itemsResourcePath")).toInstance(ITEMS_RESOURCE_PATH);
 
         binder.install(new FactoryModuleBuilder().build(ItemPresenterFactory.class));
         binder.install(new FactoryModuleBuilder()
