@@ -61,6 +61,7 @@ import nl.matsgemmeke.battlegrounds.game.freeplay.component.spawn.FreeplayRespaw
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.storage.FreeplayStatePersistenceHandler;
 import nl.matsgemmeke.battlegrounds.hitbox.HitboxModule;
 import nl.matsgemmeke.battlegrounds.i18n.I18nModule;
+import nl.matsgemmeke.battlegrounds.item.ItemModule;
 import nl.matsgemmeke.battlegrounds.item.controls.ItemController;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentFactory;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectPerformance;
@@ -90,11 +91,6 @@ import nl.matsgemmeke.battlegrounds.item.projectile.effect.trail.TrailEffect;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.trail.TrailEffectFactory;
 import nl.matsgemmeke.battlegrounds.item.registry.ItemSpecRegistry;
 import nl.matsgemmeke.battlegrounds.item.registry.ItemSpecRegistryProvider;
-import nl.matsgemmeke.battlegrounds.item.reloading.ReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystemFactory;
-import nl.matsgemmeke.battlegrounds.item.reloading.manual.ManualInsertionReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reloading.manual.ManualInsertionReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncherFactory;
@@ -163,6 +159,7 @@ public class BattlegroundsModule implements Module {
         binder.install(new ConfigurationModule());
         binder.install(new HitboxModule());
         binder.install(new I18nModule());
+        binder.install(new ItemModule());
         binder.install(new ReloadModule());
         binder.install(new UtilModule());
 
@@ -311,13 +308,6 @@ public class BattlegroundsModule implements Module {
         binder.install(new FactoryModuleBuilder()
                 .implement(ProjectileLauncher.class, ItemLauncher.class)
                 .build(ItemLauncherFactory.class));
-
-        binder.install(new FactoryModuleBuilder()
-                .implement(ReloadSystem.class, MagazineReloadSystem.class)
-                .build(MagazineReloadSystemFactory.class));
-        binder.install(new FactoryModuleBuilder()
-                .implement(ReloadSystem.class, ManualInsertionReloadSystem.class)
-                .build(ManualInsertionReloadSystemFactory.class));
 
         // File bindings
         binder.bind(File.class).annotatedWith(Names.named("ArenasFolder")).toInstance(new File(dataFolder.getAbsoluteFile(), "arenas"));
