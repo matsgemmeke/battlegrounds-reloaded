@@ -31,6 +31,12 @@ public class ItemSpecRegistry {
         meleeWeaponSpecs.put(id.toUpperCase(), spec);
     }
 
+    public void clear() {
+        equipmentSpecs.clear();
+        gunSpecs.clear();
+        meleeWeaponSpecs.clear();
+    }
+
     /**
      * Gets whether an item specification exists by the given item name.
      *

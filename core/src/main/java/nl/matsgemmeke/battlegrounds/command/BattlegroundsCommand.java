@@ -15,20 +15,13 @@ import java.util.List;
 public class BattlegroundsCommand extends BaseCommand {
 
     private final GiveWeaponCommandExecutor giveWeaponCommandExecutor;
-    private final ReloadCommandExecutor reloadCommandExecutor;
     private final HelpMenu helpMenu;
     private final List<CommandInfo> commandInfoList;
     private final Translator translator;
 
     @Inject
-    public BattlegroundsCommand(
-            GiveWeaponCommandExecutor giveWeaponCommandExecutor,
-            ReloadCommandExecutor reloadCommandExecutor,
-            HelpMenu helpMenu,
-            Translator translator
-    ) {
+    public BattlegroundsCommand(GiveWeaponCommandExecutor giveWeaponCommandExecutor, HelpMenu helpMenu, Translator translator) {
         this.giveWeaponCommandExecutor = giveWeaponCommandExecutor;
-        this.reloadCommandExecutor = reloadCommandExecutor;
         this.helpMenu = helpMenu;
         this.translator = translator;
         this.commandInfoList = new ArrayList<>();
@@ -59,11 +52,5 @@ public class BattlegroundsCommand extends BaseCommand {
     @Subcommand("giveweapon")
     public void onGiveWeapon(Player player, @Conditions("existent-weapon") String weapon) {
         giveWeaponCommandExecutor.execute(player, weapon);
-    }
-
-    @CommandPermission("battlegrounds.reload")
-    @Subcommand("reload")
-    public void onReload(CommandSender sender) {
-        reloadCommandExecutor.execute(sender);
     }
 }

@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.deploy.action;
 
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
 import nl.matsgemmeke.battlegrounds.item.actor.BlockActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
@@ -55,7 +55,7 @@ class PlaceDeploymentActionTest {
     @Mock
     private DestructionListener destructionListener;
     @Mock
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
     @Mock
     private SoundEmitter soundEmitter;
     @InjectMocks

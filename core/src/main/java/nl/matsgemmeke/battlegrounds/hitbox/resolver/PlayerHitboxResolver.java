@@ -1,0 +1,47 @@
+package nl.matsgemmeke.battlegrounds.hitbox.resolver;
+
+import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxUtil;
+import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
+import org.bukkit.entity.Pose;
+
+public class PlayerHitboxResolver implements HitboxResolver<Player> {
+
+    private final RelativeHitbox standingHitbox;
+    private final RelativeHitbox sneakingHitbox;
+    private final RelativeHitbox sleepingHitbox;
+
+    public PlayerHitboxResolver(RelativeHitbox standingHitbox, RelativeHitbox sneakingHitbox, RelativeHitbox sleepingHitbox) {
+        this.standingHitbox = standingHitbox;
+        this.sneakingHitbox = sneakingHitbox;
+        this.sleepingHitbox = sleepingHitbox;
+    }
+
+    @Override
+    public Hitbox resolveHitbox(Player player) {
+        Location baseLocation = player.getLocation();
+
+        if (player.getPose() == Pose.SNEAKING) {
+            return new Hitbox(baseLocation, sneakingHitbox);
+        }
+
+        if (player.getPose() == Pose.SLEEPING) {
+            return this.createSleepingPoseHitbox(baseLocation);
+        }
+
+        return new Hitbox(baseLocation, standingHitbox);
+    }
+
+    private Hitbox createSleepingPoseHitbox(Location baseLocation) {
+        Location bedBaseLocation = HitboxUtil.getBedBaseLocation(baseLocation).orElse(null);
+
+        if (bedBaseLocation == null) {
+            // Fall back to the standing hitbox if the base location is not a bed
+            return new Hitbox(baseLocation, standingHitbox);
+        }
+
+        return new Hitbox(bedBaseLocation, sleepingHitbox);
+    }
+}

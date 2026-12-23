@@ -2,9 +2,9 @@ package nl.matsgemmeke.battlegrounds.entity;
 
 import nl.matsgemmeke.battlegrounds.entity.damage.Damage;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.Hitbox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxComponentType;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
@@ -31,7 +31,7 @@ import static org.mockito.Mockito.*;
 class FreeplayMobTest {
 
     @Mock
-    private HitboxProvider<LivingEntity> hitboxProvider;
+    private HitboxResolver<LivingEntity> hitboxResolver;
     @Mock
     private LivingEntity entity;
     @InjectMocks
@@ -144,10 +144,11 @@ class FreeplayMobTest {
     }
 
     @Test
-    void getHitboxReturnsHitboxInstanceCreatedFromHitboxProvider() {
+    @DisplayName("getHitbox returns hitbox instance created by hitbox resolver")
+    void getHitbox() {
         Hitbox hitbox = mock(Hitbox.class);
 
-        when(hitboxProvider.provideHitbox(entity)).thenReturn(hitbox);
+        when(hitboxResolver.resolveHitbox(entity)).thenReturn(hitbox);
 
         Hitbox result = freeplayMob.getHitbox();
 

@@ -3,10 +3,10 @@ package nl.matsgemmeke.battlegrounds.game.component.entity;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayerFactory;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.game.GameContextProvider;
 import nl.matsgemmeke.battlegrounds.game.GameKey;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.DisplayName;
@@ -35,9 +35,9 @@ class DefaultPlayerRegistryTest {
     @Spy
     private GameKey gameKey = GAME_KEY;
     @Mock
-    private HitboxProvider<Player> hitboxProvider;
+    private HitboxResolver<Player> hitboxResolver;
     @Mock
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
     @InjectMocks
     private DefaultPlayerRegistry playerRegistry;
 
@@ -59,8 +59,8 @@ class DefaultPlayerRegistryTest {
         GamePlayer gamePlayer = mock(GamePlayer.class);
         when(gamePlayer.getUniqueId()).thenReturn(PLAYER_UNIQUE_ID);
 
-        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxProvider))).thenReturn(gamePlayer);
-        when(hitboxResolver.resolveHitboxProvider(player)).thenReturn(hitboxProvider);
+        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxResolver))).thenReturn(gamePlayer);
+        when(hitboxResolverRegistry.getHitboxResolver(player)).thenReturn(hitboxResolver);
 
         playerRegistry.register(player);
         Optional<GamePlayer> gamePlayerOptional = playerRegistry.findByUniqueId(PLAYER_UNIQUE_ID);
@@ -77,8 +77,8 @@ class DefaultPlayerRegistryTest {
         GamePlayer gamePlayer = mock(GamePlayer.class);
         when(gamePlayer.getUniqueId()).thenReturn(PLAYER_UNIQUE_ID);
 
-        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxProvider))).thenReturn(gamePlayer);
-        when(hitboxResolver.resolveHitboxProvider(player)).thenReturn(hitboxProvider);
+        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxResolver))).thenReturn(gamePlayer);
+        when(hitboxResolverRegistry.getHitboxResolver(player)).thenReturn(hitboxResolver);
 
         playerRegistry.register(player);
         Collection<GamePlayer> gamePlayers = playerRegistry.getAll();
@@ -104,8 +104,8 @@ class DefaultPlayerRegistryTest {
         GamePlayer gamePlayer = mock(GamePlayer.class);
         when(gamePlayer.getUniqueId()).thenReturn(PLAYER_UNIQUE_ID);
 
-        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxProvider))).thenReturn(gamePlayer);
-        when(hitboxResolver.resolveHitboxProvider(player)).thenReturn(hitboxProvider);
+        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxResolver))).thenReturn(gamePlayer);
+        when(hitboxResolverRegistry.getHitboxResolver(player)).thenReturn(hitboxResolver);
 
         playerRegistry.register(player);
         boolean registered = playerRegistry.isRegistered(PLAYER_UNIQUE_ID);
@@ -122,8 +122,8 @@ class DefaultPlayerRegistryTest {
         when(player.getUniqueId()).thenReturn(PLAYER_UNIQUE_ID);
         when(player.getType()).thenReturn(EntityType.PLAYER);
 
-        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxProvider))).thenReturn(gamePlayer);
-        when(hitboxResolver.resolveHitboxProvider(player)).thenReturn(hitboxProvider);
+        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxResolver))).thenReturn(gamePlayer);
+        when(hitboxResolverRegistry.getHitboxResolver(player)).thenReturn(hitboxResolver);
 
         playerRegistry.register(player);
         playerRegistry.deregister(PLAYER_UNIQUE_ID);
@@ -142,13 +142,13 @@ class DefaultPlayerRegistryTest {
         when(player.getUniqueId()).thenReturn(PLAYER_UNIQUE_ID);
         when(player.getType()).thenReturn(EntityType.PLAYER);
 
-        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxProvider))).thenReturn(gamePlayer);
-        when(hitboxResolver.resolveHitboxProvider(player)).thenReturn(hitboxProvider);
+        when(gamePlayerFactory.create(eq(player), any(EntityKey.class), eq(hitboxResolver))).thenReturn(gamePlayer);
+        when(hitboxResolverRegistry.getHitboxResolver(player)).thenReturn(hitboxResolver);
 
         GamePlayer createdGamePlayer = playerRegistry.register(player);
 
         ArgumentCaptor<EntityKey> entityKeyCaptor = ArgumentCaptor.forClass(EntityKey.class);
-        verify(gamePlayerFactory).create(eq(player), entityKeyCaptor.capture(), eq(hitboxProvider));
+        verify(gamePlayerFactory).create(eq(player), entityKeyCaptor.capture(), eq(hitboxResolver));
 
         assertThat(createdGamePlayer).isEqualTo(gamePlayer);
         assertThat(entityKeyCaptor.getValue().getValue()).isEqualTo("minecraft:player");

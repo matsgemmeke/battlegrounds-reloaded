@@ -4,11 +4,11 @@ import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayerFactory;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.game.EntityContainer;
 import nl.matsgemmeke.battlegrounds.game.GameContextProvider;
 import nl.matsgemmeke.battlegrounds.game.GameKey;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.Player;
 
 import java.util.Collection;
@@ -21,14 +21,14 @@ public class DefaultPlayerRegistry implements PlayerRegistry {
     private final EntityContainer<GamePlayer> playerContainer;
     private final GameContextProvider gameContextProvider;
     private final GameKey gameKey;
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
 
     @Inject
-    public DefaultPlayerRegistry(DefaultGamePlayerFactory gamePlayerFactory, GameContextProvider gameContextProvider, GameKey gameKey, HitboxResolver hitboxResolver) {
+    public DefaultPlayerRegistry(DefaultGamePlayerFactory gamePlayerFactory, GameContextProvider gameContextProvider, GameKey gameKey, HitboxResolverRegistry hitboxResolverRegistry) {
         this.gamePlayerFactory = gamePlayerFactory;
         this.gameContextProvider = gameContextProvider;
         this.gameKey = gameKey;
-        this.hitboxResolver = hitboxResolver;
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.playerContainer = new EntityContainer<>();
     }
 
@@ -56,12 +56,12 @@ public class DefaultPlayerRegistry implements PlayerRegistry {
     @Override
     public GamePlayer register(Player player) {
         EntityKey entityKey = EntityKey.fromEntityType(player.getType());
-        HitboxProvider<Player> hitboxProvider = hitboxResolver.resolveHitboxProvider(player);
+        HitboxResolver<Player> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(player);
         UUID playerId = player.getUniqueId();
 
         gameContextProvider.registerEntity(playerId, gameKey);
 
-        GamePlayer gamePlayer = gamePlayerFactory.create(player, entityKey, hitboxProvider);
+        GamePlayer gamePlayer = gamePlayerFactory.create(player, entityKey, hitboxResolver);
         playerContainer.addEntity(gamePlayer);
 
         return gamePlayer;

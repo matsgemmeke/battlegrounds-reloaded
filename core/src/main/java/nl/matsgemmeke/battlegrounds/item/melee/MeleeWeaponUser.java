@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.melee;
 
 import nl.matsgemmeke.battlegrounds.item.ItemUser;
-import nl.matsgemmeke.battlegrounds.item.reload.ReloadPerformer;
+import nl.matsgemmeke.battlegrounds.item.reloading.ReloadPerformer;
 import nl.matsgemmeke.battlegrounds.item.throwing.ThrowPerformer;
 
 public interface MeleeWeaponUser extends ItemUser, ReloadPerformer, ThrowPerformer {

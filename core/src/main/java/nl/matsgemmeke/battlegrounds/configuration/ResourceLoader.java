@@ -9,13 +9,11 @@ import java.util.*;
 public class ResourceLoader {
 
     public void copyResource(URI source, Path target) throws IOException {
-        Path path;
-
         try {
-            path = Paths.get(source);
+            Path path = Paths.get(source);
             this.copyResourcesTo(path, target);
         } catch (FileSystemNotFoundException e) {
-            path = this.createJarFilePath(source);
+            Path path = this.createJarFilePath(source);
             this.copyResourcesTo(path, target);
         }
     }

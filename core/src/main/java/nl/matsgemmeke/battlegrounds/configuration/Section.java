@@ -33,12 +33,28 @@ public interface Section {
     boolean exists(String path);
 
     /**
+     * Gets a boolean value inside the section. Returns an empty optional if the given path does not lead to a value.
+     *
+     * @param path the path to the value
+     * @return     an optional with the boolean value of the given path or empty if the path does not lead to a value
+     */
+    Optional<Boolean> getBoolean(String path);
+
+    /**
      * Gets a double value inside the section. Returns an empty optional if the given path does not lead to a value.
      *
      * @param path the path to the value
      * @return     an optional with the double value of the given path or empty if the path does not lead to a value
      */
     Optional<Double> getDouble(String path);
+
+    /**
+     * Gets the requested list of Double by the given path. If the path does not exist, this will return an empty list.
+     *
+     * @param path the path to the list
+     * @return     the list of Double values at the given path
+     */
+    List<Double> getDoubleList(String path);
 
     /**
      * Gets an integer value inside the section. Returns an empty optional if the given path does not lead to a value.
@@ -56,6 +72,14 @@ public interface Section {
     Set<String> getKeys();
 
     /**
+     * Gets a long value inside the section. Returns an empty optional if the given path does not lead to a value.
+     *
+     * @param path the path to the value
+     * @return     an optional with the long value of the given path or empty if the path does not lead to a value
+     */
+    Optional<Long> getLong(String path);
+
+    /**
      * Gets an inner section from the section. Returns an empty optional if the given path does not lead to an inner
      * section.
      *
@@ -64,6 +88,13 @@ public interface Section {
      *             section
      */
     Optional<Section> getSection(String path);
+
+    /**
+     * Gets a list of sections that reside inside this section.
+     *
+     * @return a list of sections inside the section
+     */
+    List<Section> getSections();
 
     /**
      * Gets a string value inside the section. Returns an empty optional if the given path does not lead to a value.

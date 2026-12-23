@@ -2,9 +2,9 @@ package nl.matsgemmeke.battlegrounds.item.deploy.action;
 
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.StaticBoundingBox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.actor.ItemActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployer;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentContext;
@@ -26,13 +26,13 @@ public class DropDeploymentAction implements DeploymentAction {
     private static final int DEFAULT_PICKUP_DELAY = 100000;
     private static final long COOLDOWN = 0L;
 
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
     @Nullable
     private DropDeploymentProperties properties;
 
     @Inject
-    public DropDeploymentAction(HitboxResolver hitboxResolver) {
-        this.hitboxResolver = hitboxResolver;
+    public DropDeploymentAction(HitboxResolverRegistry hitboxResolverRegistry) {
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
     }
 
     public void configureProperties(DropDeploymentProperties properties) {
@@ -56,10 +56,10 @@ public class DropDeploymentAction implements DeploymentAction {
         item.setVelocity(velocity);
 
         EntityKey entityKey = EntityKey.custom(context.itemName());
-        HitboxProvider<StaticBoundingBox> hitboxProvider = hitboxResolver.resolveDeploymentObjectHitboxProvider();
+        HitboxResolver<StaticBoundingBox> hitboxResolver = hitboxResolverRegistry.getDeploymentObjectHitboxResolver();
         DestructionListener destructionListener = context.destructionListener();
 
-        ItemDeploymentObject deploymentObject = new ItemDeploymentObject(item, entityKey, hitboxProvider, destructionListener);
+        ItemDeploymentObject deploymentObject = new ItemDeploymentObject(item, entityKey, hitboxResolver, destructionListener);
         deploymentObject.setHealth(properties.health());
         properties.resistances().forEach(deploymentObject::addResistance);
 

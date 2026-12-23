@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.game.freeplay.component.entity;
 
 import nl.matsgemmeke.battlegrounds.entity.GameMob;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.junit.jupiter.api.DisplayName;
@@ -24,7 +24,7 @@ class FreeplayMobRegistryTest {
     private static final UUID UNIQUE_ID = UUID.randomUUID();
 
     @Mock
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
     @InjectMocks
     private FreeplayMobRegistry mobRegistry;
 
@@ -39,13 +39,13 @@ class FreeplayMobRegistryTest {
     @Test
     @DisplayName("findByUniqueId returns optional with matching mob")
     void findByUniqueId_registered() {
-        HitboxProvider<LivingEntity> hitboxProvider = mock();
+        HitboxResolver<LivingEntity> hitboxResolver = mock();
 
         LivingEntity livingEntity = mock(LivingEntity.class);
         when(livingEntity.getUniqueId()).thenReturn(UNIQUE_ID);
         when(livingEntity.getType()).thenReturn(EntityType.ZOMBIE);
 
-        when(hitboxResolver.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.getHitboxResolver(livingEntity)).thenReturn(hitboxResolver);
 
         mobRegistry.register(livingEntity);
         Optional<GameMob> gameMobOptional = mobRegistry.findByUniqueId(UNIQUE_ID);
@@ -58,13 +58,13 @@ class FreeplayMobRegistryTest {
     @Test
     @DisplayName("register returns matching mob instance for given entity when already registered")
     void register_alreadyRegistered() {
-        HitboxProvider<LivingEntity> hitboxProvider = mock();
+        HitboxResolver<LivingEntity> hitboxResolver = mock();
 
         LivingEntity livingEntity = mock(LivingEntity.class);
         when(livingEntity.getUniqueId()).thenReturn(UNIQUE_ID);
         when(livingEntity.getType()).thenReturn(EntityType.ZOMBIE);
 
-        when(hitboxResolver.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.getHitboxResolver(livingEntity)).thenReturn(hitboxResolver);
 
         GameMob gameMob1 = mobRegistry.register(livingEntity);
         GameMob gameMob2 = mobRegistry.register(livingEntity);
@@ -76,13 +76,13 @@ class FreeplayMobRegistryTest {
     @Test
     @DisplayName("register returns new GameMob instance for given entity")
     void register_successful() {
-        HitboxProvider<LivingEntity> hitboxProvider = mock();
+        HitboxResolver<LivingEntity> hitboxResolver = mock();
 
         LivingEntity livingEntity = mock(LivingEntity.class);
         when(livingEntity.getUniqueId()).thenReturn(UNIQUE_ID);
         when(livingEntity.getType()).thenReturn(EntityType.ZOMBIE);
 
-        when(hitboxResolver.resolveHitboxProvider(livingEntity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.getHitboxResolver(livingEntity)).thenReturn(hitboxResolver);
 
         GameMob gameMob = mobRegistry.register(livingEntity);
 

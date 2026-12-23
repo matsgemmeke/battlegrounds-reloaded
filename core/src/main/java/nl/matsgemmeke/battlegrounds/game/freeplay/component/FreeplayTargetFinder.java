@@ -3,14 +3,14 @@ package nl.matsgemmeke.battlegrounds.game.freeplay.component;
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.*;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageTarget;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
 import nl.matsgemmeke.battlegrounds.game.component.deploy.DeploymentObjectRegistry;
 import nl.matsgemmeke.battlegrounds.game.component.entity.MobRegistry;
 import nl.matsgemmeke.battlegrounds.game.component.entity.PlayerRegistry;
 import nl.matsgemmeke.battlegrounds.game.component.targeting.TargetFinder;
 import nl.matsgemmeke.battlegrounds.game.component.targeting.TargetQuery;
 import nl.matsgemmeke.battlegrounds.game.component.targeting.condition.TargetCondition;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Entity;
@@ -24,14 +24,14 @@ public class FreeplayTargetFinder implements TargetFinder {
     private static final double ENTITY_FINDING_RANGE = 10.0;
 
     private final DeploymentObjectRegistry deploymentObjectRegistry;
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
     private final MobRegistry mobRegistry;
     private final PlayerRegistry playerRegistry;
 
     @Inject
-    public FreeplayTargetFinder(DeploymentObjectRegistry deploymentObjectRegistry, HitboxResolver hitboxResolver, MobRegistry mobRegistry, PlayerRegistry playerRegistry) {
+    public FreeplayTargetFinder(DeploymentObjectRegistry deploymentObjectRegistry, HitboxResolverRegistry hitboxResolverRegistry, MobRegistry mobRegistry, PlayerRegistry playerRegistry) {
         this.deploymentObjectRegistry = deploymentObjectRegistry;
-        this.hitboxResolver = hitboxResolver;
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.mobRegistry = mobRegistry;
         this.playerRegistry = playerRegistry;
     }
@@ -54,8 +54,8 @@ public class FreeplayTargetFinder implements TargetFinder {
 
             if (entity.getType() != EntityType.PLAYER && entity instanceof LivingEntity livingEntity) {
                 EntityKey entityKey = EntityKey.fromEntityType(livingEntity.getType());
-                HitboxProvider<LivingEntity> hitboxProvider = hitboxResolver.resolveHitboxProvider(livingEntity);
-                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxProvider);
+                HitboxResolver<LivingEntity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(livingEntity);
+                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxResolver);
 
                 targets.add(target);
             }
@@ -129,8 +129,8 @@ public class FreeplayTargetFinder implements TargetFinder {
 
             if (entity.getType() != EntityType.PLAYER && entity instanceof LivingEntity livingEntity) {
                 EntityKey entityKey = EntityKey.fromEntityType(livingEntity.getType());
-                HitboxProvider<LivingEntity> hitboxProvider = hitboxResolver.resolveHitboxProvider(livingEntity);
-                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxProvider);
+                HitboxResolver<LivingEntity> hitboxResolver = hitboxResolverRegistry.getHitboxResolver(livingEntity);
+                GameEntity target = new FreeplayMob(livingEntity, entityKey, hitboxResolver);
 
                 targets.add(target);
             }

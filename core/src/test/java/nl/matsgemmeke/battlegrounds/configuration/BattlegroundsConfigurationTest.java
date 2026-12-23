@@ -1,80 +1,68 @@
 package nl.matsgemmeke.battlegrounds.configuration;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.mockito.Answers;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStream;
+import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class BattlegroundsConfigurationTest {
 
-    @Mock
-    private File configFile;
-    @Mock
-    private InputStream resource;
+    @Mock(answer = Answers.RETURNS_DEEP_STUBS)
+    private ConfigurationFile configurationFile;
+    @InjectMocks
+    private BattlegroundsConfiguration battlegroundsConfiguration;
 
-    private BattlegroundsConfiguration configuration;
+    @ParameterizedTest
+    @CsvSource(value = { "50,50", "null,20" }, nullValues = "null")
+    @DisplayName("getCameraMovementRecoilDurationMillis returns corresponding value from configuration file")
+    void getCameraMovementRecoilDurationMillis(Long value, Long expectedResult) {
+        when(configurationFile.getRootSection().getLong("item-camera-movement-recoil-duration-millis")).thenReturn(Optional.ofNullable(value));
 
-    @BeforeEach
-    void setUp(@TempDir File tempDir) throws IOException {
-        File resourceFile = new File("src/main/resources/config.yml");
+        long cameraMovementRecoilDurationMillis = battlegroundsConfiguration.getCameraMovementRecoilDurationMillis();
 
-        this.configFile = new File(tempDir, "config.yml");
-        this.resource = new FileInputStream(resourceFile);
-
-        configFile.delete();
-
-        configuration = new BattlegroundsConfiguration(configFile, resource);
-        configuration.load();
+        assertThat(cameraMovementRecoilDurationMillis).isEqualTo(expectedResult);
     }
 
-    @Test
-    @DisplayName("isReadOnly always returns true")
-    void isReadOnly() {
-        boolean readOnly = configuration.isReadOnly();
+    @ParameterizedTest
+    @CsvSource(value = { "fr,fr", "null,en" }, nullValues = "null")
+    @DisplayName("getLanguage returns corresponding value from configuration file")
+    void getLanguage(String value, String expectedResult) {
+        when(configurationFile.getRootSection().getString("language")).thenReturn(Optional.ofNullable(value));
 
-        assertThat(readOnly).isTrue();
+        String language = battlegroundsConfiguration.getLanguage();
+
+        assertThat(language).isEqualTo(expectedResult);
     }
 
-    @Test
-    @DisplayName("getLanguage returns value from configuration")
-    void getLanguage() {
-        String language = configuration.getLanguage();
+    @ParameterizedTest
+    @CsvSource(value = { "10000,10000", "null,60000" }, nullValues = "null")
+    @DisplayName("getSaveDamageEventsJobPeriodMillis returns corresponding value from configuration file")
+    void getSaveDamageEventsJobPeriodMillis(Long value, Long expectedResult) {
+        when(configurationFile.getRootSection().getLong("job-save-damage-events-period-millis")).thenReturn(Optional.ofNullable(value));
 
-        assertThat(language).isEqualTo("en");
+        long saveDamageEventsJobPeriodMillis = battlegroundsConfiguration.getSaveDamageEventsJobPeriodMillis();
+
+        assertThat(saveDamageEventsJobPeriodMillis).isEqualTo(expectedResult);
     }
 
-    @Test
-    @DisplayName("getCameraMovementRecoilDurationInMilliseconds returns value from configuration")
-    void getCameraMovementRecoilDurationInMilliseconds() {
-        long cameraMovementRecoilDurationMillis = configuration.getCameraMovementRecoilDurationMillis();
+    @ParameterizedTest
+    @CsvSource(value = { "true,true", "null,false" }, nullValues = "null")
+    @DisplayName("isEnabledRegisterPlayersAsPassive returns corresponding value from configuration file")
+    void isEnabledRegisterPlayersAsPassive(Boolean value, Boolean expectedResult) {
+        when(configurationFile.getRootSection().getBoolean("freeplay-mode-register-players-as-passive")).thenReturn(Optional.ofNullable(value));
 
-        assertThat(cameraMovementRecoilDurationMillis).isEqualTo(20L);
-    }
+        boolean enabledRegisterPlayersAsPassive = battlegroundsConfiguration.isEnabledRegisterPlayersAsPassive();
 
-    @Test
-    @DisplayName("getSaveDamageEventsJobPeriodMillis returns value from configuration")
-    void getSaveDamageEventsJobPeriodMillis() {
-        long saveDamageEventJobPeriodMillis = configuration.getSaveDamageEventsJobPeriodMillis();
-
-        assertThat(saveDamageEventJobPeriodMillis).isEqualTo(60000L);
-    }
-
-    @Test
-    @DisplayName("isEnabledRegisterPlayersAsPassive returns value from configuration")
-    void isEnabledRegisterPlayersAsPassive() {
-        boolean enabledRegisterPlayersAsPassive = configuration.isEnabledRegisterPlayersAsPassive();
-
-        assertThat(enabledRegisterPlayersAsPassive).isFalse();
+        assertThat(enabledRegisterPlayersAsPassive).isEqualTo(expectedResult);
     }
 }

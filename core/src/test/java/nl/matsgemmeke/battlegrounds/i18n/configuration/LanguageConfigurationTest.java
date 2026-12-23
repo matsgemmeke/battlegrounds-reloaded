@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Answers;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -26,12 +27,17 @@ class LanguageConfigurationTest {
     private ConfigurationFile mainConfigurationFile;
     @Mock(answer = Answers.RETURNS_DEEP_STUBS)
     private ConfigurationFile fallbackConfigurationFile;
-
+    @Mock
+    private LanguageFileLoader languageFileLoader;
+    @InjectMocks
     private LanguageConfiguration languageConfiguration;
 
     @BeforeEach
     void setUp() {
-        languageConfiguration = new LanguageConfiguration(mainConfigurationFile, fallbackConfigurationFile);
+        LanguageFiles languageFiles = new LanguageFiles(mainConfigurationFile, fallbackConfigurationFile);
+        when(languageFileLoader.load()).thenReturn(languageFiles);
+
+        languageConfiguration.load();
     }
 
     @Test

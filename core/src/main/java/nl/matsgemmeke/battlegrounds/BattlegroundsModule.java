@@ -19,15 +19,10 @@ import nl.matsgemmeke.battlegrounds.arena.configuration.setup.element.ElementDat
 import nl.matsgemmeke.battlegrounds.arena.map.selection.ArenaMapSelector;
 import nl.matsgemmeke.battlegrounds.command.BattlegroundsCommandExtension;
 import nl.matsgemmeke.battlegrounds.command.CommandExtension;
-import nl.matsgemmeke.battlegrounds.configuration.BattlegroundsConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.BattlegroundsConfigurationProvider;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.hitbox.HitboxConfigurationProvider;
+import nl.matsgemmeke.battlegrounds.configuration.ConfigurationModule;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayer;
 import nl.matsgemmeke.battlegrounds.entity.DefaultGamePlayerFactory;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolverProvider;
 import nl.matsgemmeke.battlegrounds.event.EventDispatcher;
 import nl.matsgemmeke.battlegrounds.game.*;
 import nl.matsgemmeke.battlegrounds.game.component.controls.*;
@@ -64,7 +59,9 @@ import nl.matsgemmeke.battlegrounds.game.freeplay.component.entity.FreeplayMobRe
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.player.FreeplayPlayerLifecycleHandler;
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.spawn.FreeplayRespawnHandler;
 import nl.matsgemmeke.battlegrounds.game.freeplay.component.storage.FreeplayStatePersistenceHandler;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxModule;
 import nl.matsgemmeke.battlegrounds.i18n.I18nModule;
+import nl.matsgemmeke.battlegrounds.item.ItemModule;
 import nl.matsgemmeke.battlegrounds.item.controls.ItemController;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentFactory;
 import nl.matsgemmeke.battlegrounds.item.effect.ItemEffectPerformance;
@@ -94,11 +91,6 @@ import nl.matsgemmeke.battlegrounds.item.projectile.effect.trail.TrailEffect;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.trail.TrailEffectFactory;
 import nl.matsgemmeke.battlegrounds.item.registry.ItemSpecRegistry;
 import nl.matsgemmeke.battlegrounds.item.registry.ItemSpecRegistryProvider;
-import nl.matsgemmeke.battlegrounds.item.reload.ReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reload.magazine.MagazineReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reload.magazine.MagazineReloadSystemFactory;
-import nl.matsgemmeke.battlegrounds.item.reload.manual.ManualInsertionReloadSystem;
-import nl.matsgemmeke.battlegrounds.item.reload.manual.ManualInsertionReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.ProjectileLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.arrow.ArrowLauncherFactory;
@@ -108,6 +100,7 @@ import nl.matsgemmeke.battlegrounds.item.shoot.launcher.hitscan.HitscanLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.hitscan.HitscanLauncherFactory;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.item.ItemLauncher;
 import nl.matsgemmeke.battlegrounds.item.shoot.launcher.item.ItemLauncherFactory;
+import nl.matsgemmeke.battlegrounds.reload.ReloadModule;
 import nl.matsgemmeke.battlegrounds.scheduling.Scheduler;
 import nl.matsgemmeke.battlegrounds.storage.state.equipment.EquipmentStateRepository;
 import nl.matsgemmeke.battlegrounds.storage.state.equipment.sqlite.SqliteEquipmentStateRepositoryProvider;
@@ -162,7 +155,12 @@ public class BattlegroundsModule implements Module {
 
     @Override
     public void configure(Binder binder) {
+        // Install other modules
+        binder.install(new ConfigurationModule());
+        binder.install(new HitboxModule());
         binder.install(new I18nModule());
+        binder.install(new ItemModule());
+        binder.install(new ReloadModule());
         binder.install(new UtilModule());
 
         // Instance bindings
@@ -194,13 +192,10 @@ public class BattlegroundsModule implements Module {
         commandExtensionBinder.addBinding().to(ToolsCommandExtension.class).in(Singleton.class);
 
         // Provider bindings
-        binder.bind(BattlegroundsConfiguration.class).toProvider(BattlegroundsConfigurationProvider.class);
         binder.bind(DamageEventRepository.class).toProvider(SqliteDamageEventRepositoryProvider.class).in(Singleton.class);
         binder.bind(ElementDataFactory.class).toProvider(ElementDataFactoryProvider.class).in(Singleton.class);
         binder.bind(EquipmentStateRepository.class).toProvider(SqliteEquipmentStateRepositoryProvider.class).in(Singleton.class);
         binder.bind(GunStateRepository.class).toProvider(SqliteGunStateRepositoryProvider.class).in(Singleton.class);
-        binder.bind(HitboxConfiguration.class).toProvider(HitboxConfigurationProvider.class).in(Singleton.class);
-        binder.bind(HitboxResolver.class).toProvider(HitboxResolverProvider.class).asEagerSingleton();
         binder.bind(ItemSpecRegistry.class).toProvider(ItemSpecRegistryProvider.class).in(Singleton.class);
         binder.bind(MeleeWeaponStateRepository.class).toProvider(SqliteMeleeWeaponStateRepositoryProvider.class).in(Singleton.class);
         binder.bind(ScheduledExecutorService.class).toProvider(Executors::newSingleThreadScheduledExecutor);
@@ -313,13 +308,6 @@ public class BattlegroundsModule implements Module {
         binder.install(new FactoryModuleBuilder()
                 .implement(ProjectileLauncher.class, ItemLauncher.class)
                 .build(ItemLauncherFactory.class));
-
-        binder.install(new FactoryModuleBuilder()
-                .implement(ReloadSystem.class, MagazineReloadSystem.class)
-                .build(MagazineReloadSystemFactory.class));
-        binder.install(new FactoryModuleBuilder()
-                .implement(ReloadSystem.class, ManualInsertionReloadSystem.class)
-                .build(ManualInsertionReloadSystemFactory.class));
 
         // File bindings
         binder.bind(File.class).annotatedWith(Names.named("ArenasFolder")).toInstance(new File(dataFolder.getAbsoluteFile(), "arenas"));

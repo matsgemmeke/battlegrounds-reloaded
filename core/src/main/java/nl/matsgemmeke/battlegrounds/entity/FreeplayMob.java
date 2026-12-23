@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.entity;
 
 import nl.matsgemmeke.battlegrounds.entity.damage.Damage;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.Hitbox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.LivingEntity;
@@ -16,13 +16,13 @@ import java.util.UUID;
 public class FreeplayMob implements GameMob {
 
     private final EntityKey entityKey;
-    private final HitboxProvider<LivingEntity> hitboxProvider;
+    private final HitboxResolver<LivingEntity> hitboxResolver;
     private final LivingEntity entity;
 
-    public FreeplayMob(LivingEntity entity, EntityKey entityKey, HitboxProvider<LivingEntity> hitboxProvider) {
+    public FreeplayMob(LivingEntity entity, EntityKey entityKey, HitboxResolver<LivingEntity> hitboxResolver) {
         this.entity = entity;
         this.entityKey = entityKey;
-        this.hitboxProvider = hitboxProvider;
+        this.hitboxResolver = hitboxResolver;
     }
 
     @Override
@@ -104,6 +104,6 @@ public class FreeplayMob implements GameMob {
 
     @Override
     public Hitbox getHitbox() {
-        return hitboxProvider.provideHitbox(entity);
+        return hitboxResolver.resolveHitbox(entity);
     }
 }

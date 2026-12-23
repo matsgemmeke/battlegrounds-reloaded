@@ -1,11 +1,11 @@
 package nl.matsgemmeke.battlegrounds.tools;
 
-import nl.matsgemmeke.battlegrounds.entity.hitbox.Hitbox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxComponent;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxComponentType;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.RelativeHitbox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponent;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxComponentType;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.RelativeHitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.i18n.Message;
 import nl.matsgemmeke.battlegrounds.i18n.Replacement;
 import nl.matsgemmeke.battlegrounds.i18n.TranslationKey;
@@ -42,7 +42,7 @@ class ShowHitboxesCommandExecutorTest {
     private static final double RANGE = 20.0;
 
     @Mock
-    private HitboxResolver hitboxResolver;
+    private HitboxResolverRegistry hitboxResolverRegistry;
     @Mock
     private Scheduler scheduler;
     @Mock
@@ -74,10 +74,10 @@ class ShowHitboxesCommandExecutorTest {
         when(player.getLocation()).thenReturn(playerLocation);
         when(player.getWorld()).thenReturn(world);
 
-        HitboxProvider<Entity> hitboxProvider = mock();
-        when(hitboxProvider.provideHitbox(entity)).thenReturn(hitbox);
+        HitboxResolver<Entity> hitboxResolver = mock();
+        when(hitboxResolver.resolveHitbox(entity)).thenReturn(hitbox);
 
-        when(hitboxResolver.resolveHitboxProvider(entity)).thenReturn(hitboxProvider);
+        when(hitboxResolverRegistry.getHitboxResolver(entity)).thenReturn(hitboxResolver);
         when(scheduler.createRepeatingSchedule(0L, 1L, 200L)).thenReturn(schedule);
         when(translator.translateMessage(eq(TranslationKey.TOOL_HITBOX_SUCCESS.getPath()), any(Replacement[].class))).thenReturn(Optional.of(toolHitboxSuccessMessage));
 

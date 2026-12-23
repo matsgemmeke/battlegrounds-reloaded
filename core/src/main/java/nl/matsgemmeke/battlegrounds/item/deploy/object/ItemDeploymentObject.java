@@ -4,9 +4,9 @@ import nl.matsgemmeke.battlegrounds.entity.EntityKey;
 import nl.matsgemmeke.battlegrounds.entity.damage.Damage;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageTarget;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.Hitbox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.StaticBoundingBox;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
+import nl.matsgemmeke.battlegrounds.hitbox.Hitbox;
+import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.deploy.DestructionListener;
 import nl.matsgemmeke.battlegrounds.item.projectile.Projectile;
 import org.bukkit.Location;
@@ -30,17 +30,17 @@ public class ItemDeploymentObject implements DeploymentObject, DamageTarget, Pro
 
     private final DestructionListener destructionListener;
     private final EntityKey entityKey;
-    private final HitboxProvider<StaticBoundingBox> hitboxProvider;
+    private final HitboxResolver<StaticBoundingBox> hitboxResolver;
     private final Item item;
     private final Map<DamageType, Double> resistances;
     private final UUID uniqueId;
     private double entityHealth;
     private double health;
 
-    public ItemDeploymentObject(Item item, EntityKey entityKey, HitboxProvider<StaticBoundingBox> hitboxProvider, DestructionListener destructionListener) {
+    public ItemDeploymentObject(Item item, EntityKey entityKey, HitboxResolver<StaticBoundingBox> hitboxResolver, DestructionListener destructionListener) {
         this.item = item;
         this.entityKey = entityKey;
-        this.hitboxProvider = hitboxProvider;
+        this.hitboxResolver = hitboxResolver;
         this.destructionListener = destructionListener;
         this.entityHealth = ENTITY_HEALTH;
         this.resistances = new HashMap<>();
@@ -150,7 +150,7 @@ public class ItemDeploymentObject implements DeploymentObject, DamageTarget, Pro
         BoundingBox boundingBox = item.getBoundingBox();
         StaticBoundingBox staticBoundingBox = new StaticBoundingBox(baseLocation, boundingBox.getWidthX(), boundingBox.getHeight(), boundingBox.getWidthZ());
 
-        return hitboxProvider.provideHitbox(staticBoundingBox);
+        return hitboxResolver.resolveHitbox(staticBoundingBox);
     }
 
     @Override

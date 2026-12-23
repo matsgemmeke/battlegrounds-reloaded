@@ -2,9 +2,9 @@ package nl.matsgemmeke.battlegrounds.item.deploy.action;
 
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.entity.EntityKey;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.HitboxResolver;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.provider.HitboxProvider;
-import nl.matsgemmeke.battlegrounds.entity.hitbox.StaticBoundingBox;
+import nl.matsgemmeke.battlegrounds.hitbox.HitboxResolverRegistry;
+import nl.matsgemmeke.battlegrounds.hitbox.StaticBoundingBox;
+import nl.matsgemmeke.battlegrounds.hitbox.resolver.HitboxResolver;
 import nl.matsgemmeke.battlegrounds.item.actor.BlockActor;
 import nl.matsgemmeke.battlegrounds.item.deploy.*;
 import nl.matsgemmeke.battlegrounds.item.deploy.object.BlockDeploymentObject;
@@ -24,14 +24,14 @@ public class PlaceDeploymentAction implements DeploymentAction {
 
     private static final int TARGET_BLOCK_SCAN_DISTANCE = 4;
 
-    private final HitboxResolver hitboxResolver;
+    private final HitboxResolverRegistry hitboxResolverRegistry;
     private final SoundEmitter soundEmitter;
     @Nullable
     private PlaceDeploymentProperties properties;
 
     @Inject
-    public PlaceDeploymentAction(HitboxResolver hitboxResolver, SoundEmitter soundEmitter) {
-        this.hitboxResolver = hitboxResolver;
+    public PlaceDeploymentAction(HitboxResolverRegistry hitboxResolverRegistry, SoundEmitter soundEmitter) {
+        this.hitboxResolverRegistry = hitboxResolverRegistry;
         this.soundEmitter = soundEmitter;
     }
 
@@ -63,10 +63,10 @@ public class PlaceDeploymentAction implements DeploymentAction {
         this.placeBlock(adjacentBlock, targetBlockFace, properties.material());
 
         EntityKey entityKey = EntityKey.custom(context.itemName());
-        HitboxProvider<StaticBoundingBox> hitboxProvider = hitboxResolver.resolveDeploymentObjectHitboxProvider();
+        HitboxResolver<StaticBoundingBox> hitboxResolver = hitboxResolverRegistry.getDeploymentObjectHitboxResolver();
         DestructionListener destructionListener = context.destructionListener();
 
-        BlockDeploymentObject deploymentObject = new BlockDeploymentObject(adjacentBlock, entityKey, hitboxProvider, destructionListener);
+        BlockDeploymentObject deploymentObject = new BlockDeploymentObject(adjacentBlock, entityKey, hitboxResolver, destructionListener);
         deploymentObject.setHealth(properties.health());
 
         properties.resistances().forEach(deploymentObject::addResistance);
