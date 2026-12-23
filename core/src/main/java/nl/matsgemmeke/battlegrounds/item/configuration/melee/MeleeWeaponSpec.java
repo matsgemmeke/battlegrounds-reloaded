@@ -1,8 +1,12 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.melee;
+package nl.matsgemmeke.battlegrounds.item.configuration.melee;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.gun.ReloadingSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.melee.AmmoSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.melee.ControlsSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.melee.DamageSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.melee.ThrowingSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class MeleeWeaponSpec {
