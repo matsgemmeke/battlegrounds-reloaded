@@ -1,11 +1,11 @@
 package nl.matsgemmeke.battlegrounds.item.shoot.launcher;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.*;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.BlockImpactTriggerSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.ItemSpec;
 import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
 import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;

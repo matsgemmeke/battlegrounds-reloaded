@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.display;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.DataSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.DataSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.ItemSpec;
 import nl.matsgemmeke.battlegrounds.util.NamespacedKeyCreator;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;

@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.configuration.item.projectile;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.ItemSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class ItemProjectileSpec extends ProjectileSpec {
