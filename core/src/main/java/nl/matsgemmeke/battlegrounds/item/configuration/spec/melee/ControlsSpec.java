@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.melee;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.melee;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.controls.ControlSpec;

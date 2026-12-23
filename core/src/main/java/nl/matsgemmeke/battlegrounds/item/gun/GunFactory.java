@@ -6,7 +6,7 @@ import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunFireSimulationInfo;
 import nl.matsgemmeke.battlegrounds.game.component.info.gun.GunInfoProvider;
 import nl.matsgemmeke.battlegrounds.game.component.item.GunRegistry;
-import nl.matsgemmeke.battlegrounds.item.configuration.gun.GunSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.GunSpec;
 import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.display.ItemPresenterFactory;
 import nl.matsgemmeke.battlegrounds.item.display.ItemTemplate;

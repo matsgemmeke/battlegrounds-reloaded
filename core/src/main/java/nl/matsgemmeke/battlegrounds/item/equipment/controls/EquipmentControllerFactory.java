@@ -10,7 +10,7 @@ import nl.matsgemmeke.battlegrounds.configuration.item.equipment.deploy.DropProp
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.ProjectileEffectSpec;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.game.component.controls.ItemControllerRegistry;
-import nl.matsgemmeke.battlegrounds.item.configuration.equipment.EquipmentSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.EquipmentSpec;
 import nl.matsgemmeke.battlegrounds.item.controls.Action;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBinding;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBindingMapper;

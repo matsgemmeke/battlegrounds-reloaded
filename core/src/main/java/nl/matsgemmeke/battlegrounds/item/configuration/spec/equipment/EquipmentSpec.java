@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.item.configuration.equipment;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;

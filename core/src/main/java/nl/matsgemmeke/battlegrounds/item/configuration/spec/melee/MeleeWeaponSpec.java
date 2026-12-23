@@ -1,25 +1,19 @@
-package nl.matsgemmeke.battlegrounds.item.configuration.gun;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.melee;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.gun.*;
+import nl.matsgemmeke.battlegrounds.configuration.item.gun.ReloadingSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
-public class GunSpec {
+public class MeleeWeaponSpec {
 
     @Required
     public String name;
 
     public String description;
 
-    @Required
-    public String gunType;
-
-    @Required
-    public Integer levelUnlocked;
-
-    @Required
-    public Integer price;
+    @Valid
+    public ControlsSpec controls;
 
     @Required
     @Valid
@@ -27,20 +21,15 @@ public class GunSpec {
 
     @Required
     @Valid
-    public ControlsSpec controls;
+    public DamageSpec damage;
 
     @Required
     @Valid
     public ItemSpec item;
 
-    @Required
     @Valid
     public ReloadingSpec reloading;
 
     @Valid
-    public ScopeSpec scope;
-
-    @Required
-    @Valid
-    public ShootingSpec shooting;
+    public ThrowingSpec throwing;
 }

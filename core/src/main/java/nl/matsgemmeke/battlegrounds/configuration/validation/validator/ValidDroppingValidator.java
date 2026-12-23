@@ -3,7 +3,7 @@ package nl.matsgemmeke.battlegrounds.configuration.validation.validator;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import nl.matsgemmeke.battlegrounds.configuration.validation.constraint.ValidDropping;
-import nl.matsgemmeke.battlegrounds.item.configuration.equipment.EquipmentSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.EquipmentSpec;
 
 public class ValidDroppingValidator implements ConstraintValidator<ValidDropping, EquipmentSpec> {
 

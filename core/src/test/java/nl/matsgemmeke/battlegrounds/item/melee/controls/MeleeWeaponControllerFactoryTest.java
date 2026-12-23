@@ -2,7 +2,7 @@ package nl.matsgemmeke.battlegrounds.item.melee.controls;
 
 import nl.matsgemmeke.battlegrounds.configuration.spec.SpecDeserializer;
 import nl.matsgemmeke.battlegrounds.game.component.controls.ItemControllerRegistry;
-import nl.matsgemmeke.battlegrounds.item.configuration.melee.MeleeWeaponSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.melee.MeleeWeaponSpec;
 import nl.matsgemmeke.battlegrounds.item.controls.Action;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBinding;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBindingMapper;
