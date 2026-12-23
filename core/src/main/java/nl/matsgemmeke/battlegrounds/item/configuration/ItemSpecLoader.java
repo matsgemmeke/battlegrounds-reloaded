@@ -2,8 +2,8 @@ package nl.matsgemmeke.battlegrounds.item.configuration;
 
 import com.google.inject.Inject;
 import com.google.inject.name.Named;
-import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentSpec;
 import nl.matsgemmeke.battlegrounds.configuration.spec.SpecDeserializer;
+import nl.matsgemmeke.battlegrounds.item.configuration.equipment.EquipmentSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.gun.GunSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.melee.MeleeWeaponSpec;
 import nl.matsgemmeke.battlegrounds.util.TextUtil;

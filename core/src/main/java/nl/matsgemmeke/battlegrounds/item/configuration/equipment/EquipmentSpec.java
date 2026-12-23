@@ -1,7 +1,10 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.equipment;
+package nl.matsgemmeke.battlegrounds.item.configuration.equipment;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.equipment.ControlsSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.equipment.DeploymentSpec;
+import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentItemsSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.ProjectileEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.validation.constraint.ValidDropping;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
