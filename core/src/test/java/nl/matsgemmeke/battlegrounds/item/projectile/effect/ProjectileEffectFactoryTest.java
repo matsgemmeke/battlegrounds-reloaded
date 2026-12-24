@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.item.projectile.effect;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.FloorHitTriggerSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.BounceEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.SoundEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.StickEffectSpec;

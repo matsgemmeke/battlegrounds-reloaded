@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.particle;
 
 import nl.matsgemmeke.battlegrounds.validation.constraint.HexColor;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;

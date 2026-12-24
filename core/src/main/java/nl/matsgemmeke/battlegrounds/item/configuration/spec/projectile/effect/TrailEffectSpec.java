@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class TrailEffectSpec extends ProjectileEffectSpec {
