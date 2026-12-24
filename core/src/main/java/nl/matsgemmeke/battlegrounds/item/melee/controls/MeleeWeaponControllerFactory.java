@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.item.melee.controls;
 
 import com.google.inject.Inject;
-import nl.matsgemmeke.battlegrounds.configuration.item.controls.ControlSpec;
 import nl.matsgemmeke.battlegrounds.game.component.controls.ItemControllerRegistry;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.controls.ControlSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.melee.ControlsSpec;
 import nl.matsgemmeke.battlegrounds.item.controls.Action;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBinding;

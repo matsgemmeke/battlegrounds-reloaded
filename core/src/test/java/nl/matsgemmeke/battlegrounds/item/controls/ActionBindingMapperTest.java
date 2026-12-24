@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.item.controls;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.controls.ControlSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.controls.ControlSpec;
 import nl.matsgemmeke.battlegrounds.item.gun.GunUser;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.controls;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.controls;
 
 import jakarta.validation.constraints.Min;
 import nl.matsgemmeke.battlegrounds.validation.constraint.EnumValue;
@@ -18,4 +18,9 @@ public class ControlSpec {
     public boolean blocking = false;
 
     public boolean cancelsEvent = false;
+
+    private enum Action {
+
+        CHANGE_FROM, CHANGE_TO, DROP_ITEM, LEFT_CLICK, PICKUP_ITEM, RIGHT_CLICK, SWAP_FROM, SWAP_TO
+    }
 }

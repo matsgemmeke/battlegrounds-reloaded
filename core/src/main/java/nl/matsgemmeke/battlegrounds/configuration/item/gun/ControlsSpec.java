@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.configuration.item.gun;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.controls.ControlSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.controls.ControlSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class ControlsSpec {
