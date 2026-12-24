@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.gun;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.reloading;
 
 import jakarta.validation.constraints.NotNull;
 import nl.matsgemmeke.battlegrounds.validation.constraint.EnumValue;

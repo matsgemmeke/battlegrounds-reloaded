@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.reloading;
 
 import com.google.inject.Inject;
-import nl.matsgemmeke.battlegrounds.configuration.item.gun.ReloadingSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.reloading.ReloadingSpec;
 import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.reloading.manual.ManualInsertionReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.sound.SoundSequence;

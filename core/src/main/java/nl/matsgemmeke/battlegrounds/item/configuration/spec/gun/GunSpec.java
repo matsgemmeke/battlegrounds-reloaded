@@ -3,6 +3,7 @@ package nl.matsgemmeke.battlegrounds.item.configuration.spec.gun;
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.gun.*;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.ItemSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.reloading.ReloadingSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class GunSpec {
