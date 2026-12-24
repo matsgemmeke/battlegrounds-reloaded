@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.projectile;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;

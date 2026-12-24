@@ -1,10 +1,10 @@
 package nl.matsgemmeke.battlegrounds.configuration.item.gun;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.projectile.ProjectileSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.recoil.RecoilSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.FireModeSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.SpreadPatternSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.ProjectileSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class ShootingSpec {

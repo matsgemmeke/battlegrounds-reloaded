@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
@@ -15,4 +15,9 @@ public abstract class ProjectileEffectSpec {
     public String type;
 
     public Map<String, @Valid TriggerSpec> triggers = new HashMap<>();
+
+    private enum ProjectileEffectType {
+
+        BOUNCE, SOUND, STICK, TRAIL
+    }
 }

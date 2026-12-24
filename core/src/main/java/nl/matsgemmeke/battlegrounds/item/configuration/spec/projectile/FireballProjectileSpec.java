@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.projectile;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile;
 
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 

@@ -1,12 +1,12 @@
 package nl.matsgemmeke.battlegrounds.item.projectile.effect;
 
 import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.BounceEffectSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.SoundEffectSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.StickEffectSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.projectile.effect.TrailEffectSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.FloorHitTriggerSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.BounceEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.SoundEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.StickEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.TrailEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.mapper.particle.ParticleEffectMapper;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.bounce.BounceEffect;
 import nl.matsgemmeke.battlegrounds.item.projectile.effect.bounce.BounceProperties;
