@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.effect;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.PotionEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.potion.PotionEffectSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 public class FlashEffectSpec extends ItemEffectSpec {

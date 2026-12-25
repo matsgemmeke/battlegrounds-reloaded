@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.potion;
 
 import nl.matsgemmeke.battlegrounds.validation.constraint.EnumValue;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
@@ -25,6 +25,7 @@ public class PotionEffectSpec {
     public Boolean icon;
 
     private enum PotionEffectType {
+
         SPEED,
         SLOW,
         FAST_DIGGING,
