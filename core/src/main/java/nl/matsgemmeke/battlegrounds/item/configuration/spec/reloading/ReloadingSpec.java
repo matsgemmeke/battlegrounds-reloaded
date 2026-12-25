@@ -15,6 +15,7 @@ public class ReloadingSpec {
     public String soundSequence;
 
     private enum ReloadType {
+
         MAGAZINE, MANUAL_INSERTION
     }
 }

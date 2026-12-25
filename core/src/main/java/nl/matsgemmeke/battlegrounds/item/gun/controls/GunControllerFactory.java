@@ -1,9 +1,9 @@
 package nl.matsgemmeke.battlegrounds.item.gun.controls;
 
 import com.google.inject.Inject;
-import nl.matsgemmeke.battlegrounds.configuration.item.gun.ControlsSpec;
 import nl.matsgemmeke.battlegrounds.game.component.controls.ItemControllerRegistry;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.controls.ControlSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.ControlsSpec;
 import nl.matsgemmeke.battlegrounds.item.controls.Action;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBinding;
 import nl.matsgemmeke.battlegrounds.item.controls.ActionBindingMapper;

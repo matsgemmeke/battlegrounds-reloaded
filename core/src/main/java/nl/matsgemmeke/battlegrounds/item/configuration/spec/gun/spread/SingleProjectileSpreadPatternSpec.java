@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.spread;
 
 public class SingleProjectileSpreadPatternSpec extends SpreadPatternSpec {
 }

@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.gun;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.gun;
 
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
