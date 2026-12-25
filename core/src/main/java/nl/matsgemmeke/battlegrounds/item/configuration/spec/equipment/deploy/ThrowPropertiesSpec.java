@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.equipment;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.deploy;
 
 import jakarta.validation.constraints.NotNull;
 

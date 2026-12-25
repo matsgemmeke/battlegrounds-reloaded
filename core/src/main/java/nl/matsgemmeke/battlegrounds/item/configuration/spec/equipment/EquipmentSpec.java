@@ -1,11 +1,9 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.equipment.ControlsSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.equipment.DeploymentSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentItemsSpec;
 import nl.matsgemmeke.battlegrounds.configuration.validation.constraint.ValidDropping;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.ItemEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.deploy.DeploymentSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.ProjectileEffectSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
@@ -25,10 +23,6 @@ public class EquipmentSpec {
 
     @Required
     @Valid
-    public EquipmentItemsSpec items;
-
-    @Required
-    @Valid
     public ControlsSpec controls;
 
     @Required
@@ -38,6 +32,10 @@ public class EquipmentSpec {
     @Required
     @Valid
     public ItemEffectSpec effect;
+
+    @Required
+    @Valid
+    public EquipmentItemsSpec items;
 
     public Map<String, @Valid ProjectileEffectSpec> projectileEffects = new HashMap<>();
 }
