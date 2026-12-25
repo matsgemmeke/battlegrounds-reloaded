@@ -2,7 +2,7 @@ package nl.matsgemmeke.battlegrounds.item.recoil;
 
 import com.google.inject.Inject;
 import nl.matsgemmeke.battlegrounds.configuration.BattlegroundsConfiguration;
-import nl.matsgemmeke.battlegrounds.configuration.item.recoil.RecoilSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.RecoilSpec;
 
 import java.util.Optional;
 import java.util.Timer;

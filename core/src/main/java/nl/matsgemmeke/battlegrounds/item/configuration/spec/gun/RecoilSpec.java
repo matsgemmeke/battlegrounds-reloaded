@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.recoil;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.gun;
 
 import nl.matsgemmeke.battlegrounds.validation.constraint.EnumValue;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
@@ -20,4 +20,9 @@ public class RecoilSpec {
     public Float recoveryRate;
 
     public Long recoveryDuration;
+
+    private enum RecoilType {
+
+        CAMERA_MOVEMENT, RANDOM_SPREAD
+    }
 }

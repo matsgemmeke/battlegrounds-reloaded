@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.shoot;
 
 import jakarta.inject.Inject;
-import nl.matsgemmeke.battlegrounds.configuration.item.recoil.RecoilSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.RecoilSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.ShootingSpec;
 import nl.matsgemmeke.battlegrounds.item.display.ItemPresenter;
 import nl.matsgemmeke.battlegrounds.item.recoil.Recoil;

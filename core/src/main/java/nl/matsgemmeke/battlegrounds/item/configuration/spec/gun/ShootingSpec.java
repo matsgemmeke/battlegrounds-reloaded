@@ -1,7 +1,6 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.gun;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.recoil.RecoilSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.firemode.FireModeSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.spread.SpreadPatternSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.ProjectileSpec;
