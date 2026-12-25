@@ -1,14 +1,14 @@
 package nl.matsgemmeke.battlegrounds.item.equipment;
 
 import com.google.inject.Inject;
-import nl.matsgemmeke.battlegrounds.configuration.item.ItemSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.equipment.DeploymentSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.equipment.EquipmentSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.trigger.TriggerSpec;
 import nl.matsgemmeke.battlegrounds.entity.GamePlayer;
 import nl.matsgemmeke.battlegrounds.game.component.item.EquipmentRegistry;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.ItemSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.ItemEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.EquipmentSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.deploy.DeploymentSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.ParticleEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.trigger.TriggerSpec;
 import nl.matsgemmeke.battlegrounds.item.data.ParticleEffect;
 import nl.matsgemmeke.battlegrounds.item.deploy.Deployment;
 import nl.matsgemmeke.battlegrounds.item.deploy.DeploymentFactory;

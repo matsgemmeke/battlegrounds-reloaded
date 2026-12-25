@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.mapper.particle;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.DustOptionsSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.ParticleEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.DustOptionsSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.data.ParticleEffect;
 import org.bukkit.Color;
 import org.bukkit.Material;

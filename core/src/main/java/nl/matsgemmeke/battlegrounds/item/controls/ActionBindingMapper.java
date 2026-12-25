@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.controls;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.controls.ControlSpec;
 import nl.matsgemmeke.battlegrounds.item.ItemUser;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.controls.ControlSpec;
 
 public class ActionBindingMapper {
 

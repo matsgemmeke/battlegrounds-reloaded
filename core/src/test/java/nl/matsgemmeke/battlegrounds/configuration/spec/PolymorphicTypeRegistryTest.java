@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.configuration.spec;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.ItemEffectSpec;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

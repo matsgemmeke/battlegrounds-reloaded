@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.item.mapper;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.HitboxDamageProfileSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.HitboxDamageProfileSpec;
 import nl.matsgemmeke.battlegrounds.item.effect.damage.HitboxDamageProfile;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;

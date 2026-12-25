@@ -1,6 +1,6 @@
 package nl.matsgemmeke.battlegrounds.item.reloading;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.gun.ReloadingSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.reloading.ReloadingSpec;
 import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystem;
 import nl.matsgemmeke.battlegrounds.item.reloading.magazine.MagazineReloadSystemFactory;
 import nl.matsgemmeke.battlegrounds.item.reloading.manual.ManualInsertionReloadSystem;

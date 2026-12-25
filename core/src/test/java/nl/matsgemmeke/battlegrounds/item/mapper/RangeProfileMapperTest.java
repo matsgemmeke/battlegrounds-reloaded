@@ -1,16 +1,20 @@
 package nl.matsgemmeke.battlegrounds.item.mapper;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.DamageDistanceSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.RangeProfileSpec;
 import nl.matsgemmeke.battlegrounds.item.RangeProfile;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.DamageDistanceSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.RangeProfileSpec;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class RangeProfileMapperTest {
+class RangeProfileMapperTest {
+
+    private final RangeProfileMapper rangeProfileMapper = new RangeProfileMapper();
 
     @Test
-    public void mapReturnsRangeProfileContrainingValuesFromGivenSpec() {
+    @DisplayName("map returns range profile containing values from given specification")
+    void map() {
         DamageDistanceSpec shortRangeSpec = new DamageDistanceSpec();
         shortRangeSpec.damage = 10.0;
         shortRangeSpec.distance = 3.0;
@@ -28,8 +32,7 @@ public class RangeProfileMapperTest {
         spec.mediumRange = mediumRangeSpec;
         spec.longRange = longRangeSpec;
 
-        RangeProfileMapper mapper = new RangeProfileMapper();
-        RangeProfile rangeProfile = mapper.map(spec);
+        RangeProfile rangeProfile = rangeProfileMapper.map(spec);
 
         assertThat(rangeProfile.shortRangeDamage()).isEqualTo(shortRangeSpec.damage);
         assertThat(rangeProfile.shortRangeDistance()).isEqualTo(shortRangeSpec.distance);

@@ -2,7 +2,7 @@ package nl.matsgemmeke.battlegrounds.item.trigger;
 
 import com.google.inject.Inject;
 import com.google.inject.Provider;
-import nl.matsgemmeke.battlegrounds.configuration.item.trigger.*;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.trigger.*;
 import nl.matsgemmeke.battlegrounds.item.trigger.enemy.EnemyProximityTrigger;
 import nl.matsgemmeke.battlegrounds.item.trigger.floor.FloorHitTrigger;
 import nl.matsgemmeke.battlegrounds.item.trigger.impl.BlockImpactTrigger;

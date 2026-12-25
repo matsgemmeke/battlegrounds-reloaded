@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.shoot.spread;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.BuckshotSpreadPatternSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.SpreadPatternSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.spread.BuckshotSpreadPatternSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.spread.SpreadPatternSpec;
 
 public class SpreadPatternFactory {
 

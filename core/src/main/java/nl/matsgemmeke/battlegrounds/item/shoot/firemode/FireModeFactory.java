@@ -1,10 +1,10 @@
 package nl.matsgemmeke.battlegrounds.item.shoot.firemode;
 
 import com.google.inject.Inject;
-import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.BurstModeSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.FireModeSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.FullyAutomaticModeSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.SemiAutomaticSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.firemode.BurstModeSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.firemode.FireModeSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.firemode.FullyAutomaticModeSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.gun.firemode.SemiAutomaticSpec;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.burst.BurstMode;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.fullauto.FullyAutomaticMode;
 import nl.matsgemmeke.battlegrounds.item.shoot.firemode.semiauto.SemiAutomaticMode;
