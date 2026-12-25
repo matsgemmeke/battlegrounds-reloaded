@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.effect.ItemEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.ItemEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.trigger.TriggerSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.EnumValue;

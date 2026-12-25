@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.item.effect;
+package nl.matsgemmeke.battlegrounds.item.configuration.spec.effect;
 
 import jakarta.validation.Valid;
 import nl.matsgemmeke.battlegrounds.configuration.item.PotionEffectSpec;

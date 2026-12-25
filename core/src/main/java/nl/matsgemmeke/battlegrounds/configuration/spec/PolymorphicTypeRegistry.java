@@ -1,6 +1,5 @@
 package nl.matsgemmeke.battlegrounds.configuration.spec;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.effect.*;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.BurstModeSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.FireModeSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.FullyAutomaticModeSpec;
@@ -8,6 +7,7 @@ import nl.matsgemmeke.battlegrounds.configuration.item.shoot.firemode.SemiAutoma
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.BuckshotSpreadPatternSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.SingleProjectileSpreadPatternSpec;
 import nl.matsgemmeke.battlegrounds.configuration.item.shoot.spread.SpreadPatternSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.*;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.*;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.*;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.trigger.*;
