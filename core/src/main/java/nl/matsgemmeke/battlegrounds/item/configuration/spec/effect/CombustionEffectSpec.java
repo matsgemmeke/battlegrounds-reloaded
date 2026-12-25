@@ -2,7 +2,7 @@ package nl.matsgemmeke.battlegrounds.item.configuration.spec.effect;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import nl.matsgemmeke.battlegrounds.configuration.item.RangeProfileSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.RangeProfileSpec;
 
 public class CombustionEffectSpec extends ItemEffectSpec {
 

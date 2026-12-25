@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.mapper;
 
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.HitboxDamageProfileSpec;
 import nl.matsgemmeke.battlegrounds.item.effect.damage.HitboxDamageProfile;
-import nl.matsgemmeke.battlegrounds.configuration.item.HitboxDamageProfileSpec;
 
 public class HitboxDamageProfileMapper {
 

@@ -6,6 +6,7 @@ import nl.matsgemmeke.battlegrounds.configuration.item.*;
 import nl.matsgemmeke.battlegrounds.entity.damage.DamageType;
 import nl.matsgemmeke.battlegrounds.item.PotionEffectProperties;
 import nl.matsgemmeke.battlegrounds.item.RangeProfile;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.RangeProfileSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.*;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.particle.ParticleEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.data.ParticleEffect;

@@ -1,8 +1,8 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.effect;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.item.HitboxDamageProfileSpec;
-import nl.matsgemmeke.battlegrounds.configuration.item.RangeProfileSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.HitboxDamageProfileSpec;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.RangeProfileSpec;
 import nl.matsgemmeke.battlegrounds.validation.constraint.EnumValue;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 

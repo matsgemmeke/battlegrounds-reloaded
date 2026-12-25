@@ -1,7 +1,7 @@
 package nl.matsgemmeke.battlegrounds.item.mapper;
 
-import nl.matsgemmeke.battlegrounds.configuration.item.RangeProfileSpec;
 import nl.matsgemmeke.battlegrounds.item.RangeProfile;
+import nl.matsgemmeke.battlegrounds.item.configuration.spec.damage.RangeProfileSpec;
 
 public class RangeProfileMapper {
 
