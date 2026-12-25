@@ -1,9 +1,9 @@
-package nl.matsgemmeke.battlegrounds.configuration.validation.validator;
+package nl.matsgemmeke.battlegrounds.item.validation.validator;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
-import nl.matsgemmeke.battlegrounds.configuration.validation.constraint.ValidDropping;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.EquipmentSpec;
+import nl.matsgemmeke.battlegrounds.item.validation.constraint.ValidDropping;
 
 public class ValidDroppingValidator implements ConstraintValidator<ValidDropping, EquipmentSpec> {
 

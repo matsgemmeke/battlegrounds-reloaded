@@ -1,10 +1,10 @@
 package nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment;
 
 import jakarta.validation.Valid;
-import nl.matsgemmeke.battlegrounds.configuration.validation.constraint.ValidDropping;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.effect.ItemEffectSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.equipment.deploy.DeploymentSpec;
 import nl.matsgemmeke.battlegrounds.item.configuration.spec.projectile.effect.ProjectileEffectSpec;
+import nl.matsgemmeke.battlegrounds.item.validation.constraint.ValidDropping;
 import nl.matsgemmeke.battlegrounds.validation.constraint.Required;
 
 import java.util.HashMap;

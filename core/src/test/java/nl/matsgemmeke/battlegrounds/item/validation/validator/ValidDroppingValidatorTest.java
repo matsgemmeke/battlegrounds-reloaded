@@ -1,4 +1,4 @@
-package nl.matsgemmeke.battlegrounds.configuration.validation.validator;
+package nl.matsgemmeke.battlegrounds.item.validation.validator;
 
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;

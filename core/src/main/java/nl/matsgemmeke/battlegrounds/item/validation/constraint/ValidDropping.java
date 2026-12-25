@@ -1,8 +1,8 @@
-package nl.matsgemmeke.battlegrounds.configuration.validation.constraint;
+package nl.matsgemmeke.battlegrounds.item.validation.constraint;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
-import nl.matsgemmeke.battlegrounds.configuration.validation.validator.ValidDroppingValidator;
+import nl.matsgemmeke.battlegrounds.item.validation.validator.ValidDroppingValidator;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
